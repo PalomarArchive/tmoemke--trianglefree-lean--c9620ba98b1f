@@ -182,58 +182,350 @@ private theorem lpFeasible_eq {p r : ℕ} (A : TriangleFree.Lp p r) :
 
 private theorem weightBits_eq (w : Vec m) : weightBits w = TriangleFree.weightBits w := rfl
 
+/-! The driver is fixed independently of its lift matrices. Its only
+responses from the service come through the two encoded LP query forms.
+The interpreter, not the driver, constructs the request transcript. -/
+namespace Driver
+abbrev Bits := List Bool
+variable {n m d r : ℕ} (edge : Fin m → Fin n × Fin n)
+variable (A : Word m → Fin r → Vec m) (B : Word m → Fin r → Vec d)
+variable (w : Vec m)
+
+def lower (e : Fin m) : Vec m := fun i => if i = e then -1 else 0
+def sign (M : Word m) : Vec m := fun i => if M i then -1 else 1
+
+def elementary (M : Word m) : Fin m ⊕ Fin n → Vec m
+  | .inl i => if M i = false then lower i else 0
+  | .inr v => if degree edge M v = 2 then incidence edge v else 0
+
+abbrev Rows (p r : ℕ) := Fin r → Vec p × ℚ
+
+def equality {p : ℕ} (a : Vec p) (b : ℚ) : Rows p 2 :=
+  Fin.append (fun _ : Fin 1 => (a,b)) (fun _ : Fin 1 => (-a,-b))
+
+def zeros {p t : ℕ} (a : Fin t → Vec p) : Rows p (2*t) :=
+  Fin.append (fun i => (a i, (0 : ℚ))) (fun i => (-a i, (0 : ℚ))) ∘ Fin.cast (two_mul t)
+
+def coneRows (M : Word m) : Rows (m+d) (r+(m+n)) :=
+  Fin.append (fun i => (Fin.append (A M i) (B M i), 0))
+    (fun j => (Fin.append (elementary edge M (Fin.append Sum.inl Sum.inr j)) (0 : Vec d), 0))
+
+def normalRows (M : Word m) : Rows (m+d) (r+(m+n)+2) :=
+  Fin.append (coneRows edge A B M) (equality (Fin.append (sign M) (0 : Vec d)) 1)
+
+def zeroRow (d : ℕ) (Z : Finset (Fin m)) (i : Fin m) : Vec (m+d) :=
+  Fin.append (if i ∈ Z then lower i else (0 : Vec m)) (0 : Vec d)
+
+def encodeRows {p t : ℕ} (R : Rows p t) (obj : Vec p) : Bits :=
+  encodeLP (fun i => (R i).1) (fun i => (R i).2) obj
+
+/-- Maximize the improvement on the normalized cone section. -/
+def sectionCode (M : Word m) : Bits :=
+  false :: encodeRows (normalRows edge A B M) (Fin.append w (0 : Vec d))
+
+/-- Keep the normalized optimum fixed and test coordinate zeros. -/
+def faceCode (M : Word m) (v : ℚ) (Z : Finset (Fin m)) : Bits :=
+  true :: encodeRows (Fin.append (normalRows edge A B M)
+    (Fin.append (equality (Fin.append w (0 : Vec d)) v) (zeros (zeroRow d Z)))) 0
+
+def decodeNat : Bits → Option (ℕ × Bits)
+  | false :: s => some (0,s)
+  | true :: b :: s => (decodeNat s).map fun p => (2 * p.1 + b.toNat,p.2)
+  | _ => none
+
+def decodeRat : Bits → Option (ℚ × Bits)
+  | [] => none
+  | neg :: s => do
+    let (a,t) ← decodeNat s
+    let (d,u) ← decodeNat t
+    if d = 0 then none
+    else some ((((if neg then -(a : ℤ) else (a : ℤ)) : ℤ) : ℚ) / d, u)
+
+def readMaxCode : Bits → Option (Option ℚ × Bits)
+  | [] => none
+  | false :: s => some (none,s)
+  | true :: s => (decodeRat s).map (fun p => (some p.1,p.2))
+
+def parse (b : Bits) : Option ℚ :=
+  match readMaxCode b with
+  | some (v,[]) => v
+  | _ => none
+
+inductive Protocol (α : Type) where
+  | done (a : α)
+  | ask (q : Bits) (next : Bits → Protocol α)
+
+variable {α : Type}
+def run (s : Service) : Protocol α → List Bits → α × List Bits
+  | .done a, log => (a, log)
+  | .ask q next, log => run s (next (s q)) (q :: log)
+
+def execute (p : Protocol α) (s : Service) : α × List Bits :=
+  let r := run s p []
+  (r.1, r.2.reverse)
+
+def flipOutside (M : Word m) (Z : Finset (Fin m)) : Word m :=
+  fun i => if i ∈ Z then M i else !(M i)
+
+def emptyWord : Word m := fun _ => false
+def rounds (m : ℕ) := min (2 * m) (4 * (m.log2 + 1)) * m * m
+
+/-- Try each coordinate in order, even when feasibility is refused. -/
+def sweep (M : Word m) (v : ℚ) (finish : Finset (Fin m) → Protocol α) :
+    List (Fin m) → Finset (Fin m) → Protocol α
+  | [], Z => finish Z
+  | i :: is, Z =>
+    let trial := insert i Z
+    .ask (faceCode edge A B w M v trial) fun b =>
+      sweep M v finish is (if b == [true] then trial else Z)
+
+def step (x : Vector Bool m) (finish : Vector Bool m → Protocol α) : Protocol α :=
+  let M := x.get
+  .ask (sectionCode edge A B w M) fun b =>
+    match parse b with
+    | none => finish (Vector.ofFn M)
+    | some v =>
+      if 0 < v then
+        sweep edge A B w M v (fun Z => finish (Vector.ofFn (flipOutside M Z)))
+          (List.finRange m) ∅
+      else finish (Vector.ofFn M)
+
+def loop (finish : Vector Bool m → Protocol α) : ℕ → Vector Bool m → Protocol α
+  | 0, x => finish x
+  | k+1, x => step edge A B w x fun y =>
+      if y = x then finish x else loop finish k y
+
+def solve (finish : Word m → α) : Protocol α :=
+  loop edge A B w (fun x => .done (finish x.get)) (rounds m) (Vector.ofFn emptyWord)
+
+def matching : Protocol (Word m) := solve edge A B w id
+def factorWeights : Vec m :=
+  fun i => w i + (1 + ∑ j, |w j|) * ∑ v, incidence edge v i
+def factor : Protocol (Option (Word m)) :=
+  solve edge A B (factorWeights edge w)
+    fun X => if ∀ v, degree edge X v = 2 then some X else none
+
+end Driver
+
+namespace Driver
+variable {n m : ℕ} (G : TriangleFree.Graph n m)
+
+abbrev modelA (M : Word m) := (G.build 3391 M).edgeRow
+abbrev modelB (M : Word m) := (G.build 3391 M).auxRow
+
+private theorem eq_normalRows {d r : ℕ} (L : Word m → TriangleFree.Lift m d r)
+    (M : Word m) :
+    normalRows G.edge (fun M => (L M).edgeRow) (fun M => (L M).auxRow) M =
+      G.normalRows M (L M) := by
+  rfl
+
+private theorem encodeRows_eq {p r : ℕ} (R : Rows p r) (w : Vec p) :
+    encodeRows R w = (TriangleFree.Lp.ofRows R w).encode :=
+  encodeLP_eq (TriangleFree.Lp.ofRows R w)
+
+private theorem sectionCode_eq_aux {d r : ℕ} (L : Word m → TriangleFree.Lift m d r)
+    (w : Vec m) (M : Word m) :
+    sectionCode G.edge (fun M => (L M).edgeRow) (fun M => (L M).auxRow) w M =
+      G.callBits L w (.sectionLP M) := by
+  rw [sectionCode, eq_normalRows, encodeRows_eq]
+  rfl
+
+private theorem faceCode_eq_aux {d r : ℕ} (L : Word m → TriangleFree.Lift m d r)
+    (w : Vec m) (M : Word m) (v : ℚ) (Z : Finset (Fin m)) :
+    faceCode G.edge (fun M => (L M).edgeRow) (fun M => (L M).auxRow) w M v Z =
+      G.callBits L w (.faceLP M v Z) := by
+  rw [faceCode, eq_normalRows, encodeRows_eq]
+  rfl
+
+private theorem sectionCode_eq (w : Vec m) (M : Word m) :
+    sectionCode G.edge (modelA G) (modelB G) w M =
+      G.callBits (G.build 3391) w (.sectionLP M) :=
+  sectionCode_eq_aux G (G.build 3391) w M
+
+private theorem faceCode_eq (w : Vec m) (M : Word m) (v : ℚ) (Z : Finset (Fin m)) :
+    faceCode G.edge (modelA G) (modelB G) w M v Z =
+      G.callBits (G.build 3391) w (.faceLP M v Z) :=
+  faceCode_eq_aux G (G.build 3391) w M v Z
+
+private theorem decodeNat_eq (b : List Bool) : decodeNat b = TriangleFree.decodeNat b := by
+  induction b using decodeNat.induct with
+  | case1 => rfl
+  | case2 b s ih => simp only [decodeNat, TriangleFree.decodeNat, ih]
+  | case3 => simp only [decodeNat, TriangleFree.decodeNat]
+
+private theorem decodeRat_eq (b : List Bool) : decodeRat b = TriangleFree.decodeRat b := by
+  cases b <;> simp only [decodeRat, TriangleFree.decodeRat, decodeNat_eq]
+
+private theorem readMaxCode_eq (b : List Bool) : readMaxCode b = TriangleFree.readMaxCode b := by
+  cases b with
+  | nil => rfl
+  | cons hd s => cases hd <;> simp only [readMaxCode, TriangleFree.readMaxCode, decodeRat_eq]
+
+private theorem parse_eq (b : List Bool) :
+    parse b = (match TriangleFree.readMaxCode b with
+      | some (v,[]) => v
+      | _ => none) := by
+  rw [parse, readMaxCode_eq]
+  cases TriangleFree.readMaxCode b with
+  | none => rfl
+  | some p => obtain ⟨v,l⟩ := p; cases l <;> rfl
+
+private theorem factorWeights_eq (w : Vec m) :
+    factorWeights G.edge w = G.factorWeights w := by
+  rfl
+
+end Driver
+
+namespace Driver
+variable {n m : ℕ} (G : TriangleFree.Graph n m) (w : Vec m)
+variable {α : Type}
+
+private theorem sweep_run (s : Service) (M : Word m) (v : ℚ)
+    (finish : Finset (Fin m) → Protocol α)
+    (xs : List (Fin m)) (Z : Finset (Fin m)) (log : List (TriangleFree.Counted.Call m)) :
+    run s (sweep G.edge (modelA G) (modelB G) w M v finish xs Z)
+      (log.map (G.callBits (G.build 3391) w)) =
+      let r := TriangleFree.Counted.scan M v
+        (fun Y => s (G.callBits (G.build 3391) w (.faceLP M v Y)) == [true]) xs Z log
+      run s (finish r.1) (r.2.map (G.callBits (G.build 3391) w)) := by
+  induction xs generalizing Z log with
+  | nil => rfl
+  | cons i is ih =>
+    rw [sweep,run,faceCode_eq]
+    exact ih _ (.faceLP M v (insert i Z) :: log)
+
+private theorem step_run (s : Service) (x : Vector Bool m)
+    (finish : Vector Bool m → Protocol α) (log : List (TriangleFree.Counted.Call m)) :
+    run s (step G.edge (modelA G) (modelB G) w x finish)
+      (log.map (G.callBits (G.build 3391) w)) =
+      let r := TriangleFree.Counted.update (G.driver (TriangleFree.Service.oracle s) w 3391) x log
+      run s (finish r.1) (r.2.map (G.callBits (G.build 3391) w)) := by
+  let M := x.get
+  let q := G.callBits (G.build 3391) w (.sectionLP M)
+  let log' := TriangleFree.Counted.Call.sectionLP M :: log
+  simp only [step,run,sectionCode_eq,TriangleFree.Counted.update,TriangleFree.Graph.driver,
+    TriangleFree.Graph.oracleReply]
+  change _ = let r := TriangleFree.Counted.next M log' ((match TriangleFree.readMaxCode (s q) with
+    | some (v,[]) => v
+    | _ => none).map
+    (fun v => (v, fun Y => s (G.callBits (G.build 3391) w (.faceLP M v Y)) == [true])))
+    run s (finish r.1) (r.2.map (G.callBits (G.build 3391) w))
+  rw [← parse_eq]
+  cases parse (s q) with
+  | none => rfl
+  | some v =>
+    by_cases pos : 0 < v
+    · simp only [Option.map_some,TriangleFree.Counted.next,ite_eq_left pos]
+      exact sweep_run G w s M v _ _ _ log'
+    · simp only [Option.map_some,TriangleFree.Counted.next,ite_eq_right pos]
+      rfl
+
+private theorem loop_run (s : Service) (finish : Vector Bool m → Protocol α) (k : ℕ)
+    (x : Vector Bool m) (log : List (TriangleFree.Counted.Call m)) :
+    run s (loop G.edge (modelA G) (modelB G) w finish k x)
+      (log.map (G.callBits (G.build 3391) w)) =
+      let r := TriangleFree.Counted.untilFixed (G.driver (TriangleFree.Service.oracle s) w 3391)
+        k x log
+      run s (finish r.1) (r.2.map (G.callBits (G.build 3391) w)) := by
+  induction k generalizing x log with
+  | zero => rfl
+  | succ k ih =>
+    rw [loop,step_run]
+    simp only [TriangleFree.Counted.untilFixed]
+    split
+    · rfl
+    · exact ih _ _
+
+private theorem solve_run (finish : Word m → α) (s : Service) :
+    execute (solve G.edge (modelA G) (modelB G) w finish) s =
+      let result := G.matching (TriangleFree.Service.oracle s) w 3391
+      (finish result.1, result.2.map (G.callBits (G.build 3391) w)) := by
+  have e := loop_run G w s (fun x => Protocol.done (finish x.get)) (rounds m)
+    (Vector.ofFn emptyWord) []
+  simp only [List.map_nil,run] at e
+  simp only [solve,execute,e,TriangleFree.Graph.matching,TriangleFree.Counted.optimize,List.map_reverse]
+  rfl
+
+/-- The new independent driver executes the real reduction, for arbitrary
+reply strings; the interpreter log records precisely the original calls. -/
+theorem faithful_matching (s : Service) :
+    execute (matching G.edge (modelA G) (modelB G) w) s =
+      let result := G.matching (TriangleFree.Service.oracle s) w 3391
+      (result.1, result.2.map (G.callBits (G.build 3391) w)) := by
+  exact solve_run G w id s
+
+theorem faithful_factor (s : Service) :
+    execute (factor G.edge (modelA G) (modelB G) w) s =
+      let result := G.factor (TriangleFree.Service.oracle s) w 3391
+      (result.1, result.2.map (G.callBits (G.build 3391) (G.factorWeights w))) := by
+  unfold factor
+  rw [factorWeights_eq]
+  exact solve_run G (G.factorWeights w)
+    (fun X => if ∀ v, G.degree X v = 2 then some X else none) s
+
+end Driver
+
 /--
-There are functions returning an optimal matching and an optimal factor
-(or a correct infeasibility indication), with polynomially bounded
-recorded exact-LP request and response streams, for every correct service
-and every signed rational weight vector. The proof uses the executable
-graph reduction as the witnesses. The existence statement and the trace
-bounds do not constitute a formal machine-time or oracle-machine
-semantics theorem. The source also proves construction-test bounds and
-conditional total LP-subroutine time bounds.
+There is one bounded-size lift builder independent of weights and LP replies.
+It gives the exact cone at every feasible incumbent. With this very builder,
+the two explicitly specified LP-query programs, interpreted only against the
+binary LP service, return optimal matchings and factors (or detect factor
+infeasibility) with polynomially bounded actual requests and responses.
+This does not bound the time of elementary operations or of the LP service.
 -/
-theorem exact_optimization_with_bounded_traces
+theorem exact_optimization_with_lp_programs
     (ordered : ∀ i, (edge i).1 < (edge i).2)
     (simple : Function.Injective edge) :
-    ∃ (matching : Service → Vec m → Word m × List (List Bool))
-      (factor : Service → Vec m → Option (Word m) × List (List Bool)),
+    ∃ (d r : ℕ) (A : Word m → Fin r → Vec m) (B : Word m → Fin r → Vec d),
+      d ≤ 26244^3391 * (n+m+1)^(5*3391) ∧
+      r ≤ (4*26244^3391) * (n+m+1)^(5*3391+1) ∧
+      (∀ M i j, smallEntry 3391 (A M i j)) ∧
+      (∀ M i j, smallEntry 3391 (B M i j)) ∧
+      (∀ M, feasible edge M → ∀ y : Vec m,
+        (localRows edge M y ∧
+          ∃ z : Vec d, ∀ i, dot (A M i) y + dot (B M i) z ≤ 0) ↔
+        directionCone edge M y) ∧
       ∀ (s : Service) (w : Vec m), exactService s →
-      let X := matching s w
-      let F := factor s w
+      let X := Driver.execute (Driver.matching edge A B w) s
+      let F := Driver.execute (Driver.factor edge A B w) s
       (feasible edge X.1 ∧ (∀ Y, feasible edge Y → value w Y ≤ value w X.1) ∧
         traceBounds n s w X.2) ∧
       ((F.1 = none ↔ ¬ ∃ Y, factorFeasible edge Y) ∧
-        (∀ Y, F.1 = some Y →
-          factorFeasible edge Y ∧ ∀ Z, factorFeasible edge Z → value w Z ≤ value w Y) ∧
+        (∀ Y, F.1 = some Y → factorFeasible edge Y ∧
+          ∀ Z, factorFeasible edge Z → value w Z ≤ value w Y) ∧
         traceBounds n s w F.2) := by
   let G : TriangleFree.Graph n m := ⟨edge, ordered, simple⟩
-  let matching : Service → Vec m → Word m × List (List Bool) := fun s w =>
-    let run := G.matching (TriangleFree.Service.oracle s) w 3391
-    (run.1, run.2.map (G.callBits (G.build 3391) w))
-  let factor : Service → Vec m → Option (Word m) × List (List Bool) := fun s w =>
-    let run := G.factor (TriangleFree.Service.oracle s) w 3391
-    (run.1, run.2.map (G.callBits (G.build 3391) (G.factorWeights w)))
-  refine ⟨matching, factor, ?_⟩
-  intro s w h
-  have service : TriangleFree.Service.ExactLP s := by
-    constructor
-    · intro p r A ha
-      have ha' : ∃ v, lpAnswer A.row A.rhs A.obj v := by
-        simpa only [lpAnswer_eq] using ha
-      simpa only [lpAnswer_eq, encodeLP_eq, maxCode_eq] using
-        h.1 p r A.row A.rhs A.obj ha' 
-    · intro p r A
-      simpa only [lpFeasible_eq, encodeLP_eq] using h.2 p r A.row A.rhs A.obj
-  have opt := G.optimize_graph s w service
-  obtain ⟨⟨_, ht⟩, ⟨_, hf⟩⟩ := G.binary_reduction s w (k := 3391) le_rfl service
-  refine ⟨⟨opt.1.1, opt.1.2, ?_⟩, ⟨opt.2.1, opt.2.2, ?_⟩⟩
-  · refine ⟨?_, ?_, ?_⟩
-    · simpa only [matching, List.length_map] using ht.calls
-    · simpa only [matching, List.flatMap_map, id, weightBits_eq] using ht.requests
-    · simpa only [matching, List.flatMap_map, weightBits_eq] using ht.responses
-  · refine ⟨?_, ?_, ?_⟩
-    · simpa only [factor, List.length_map] using hf.calls
-    · simpa only [factor, List.flatMap_map, id, weightBits_eq] using hf.requests
-    · simpa only [factor, List.flatMap_map, weightBits_eq] using hf.responses
+  refine ⟨TriangleFree.Graph.indexedDim n m 3391,
+    TriangleFree.Graph.indexedRows n m 3391, Driver.modelA G, Driver.modelB G,
+    TriangleFree.Graph.indexedDim_poly n m 3391,
+    TriangleFree.Graph.indexedRows_poly n m 3391, ?_, ?_, ?_, ?_⟩
+  · intro M
+    exact (G.build_entries (by omega : 0 < 3391) M).1
+  · intro M
+    exact (G.build_entries (by omega : 0 < 3391) M).2
+  · intro M hm y
+    exact G.build_exact (k := 3391) le_rfl hm y
+  · intro s w h
+    have service : TriangleFree.Service.ExactLP s := by
+      constructor
+      · intro p r A ha
+        have ha' : ∃ v, lpAnswer A.row A.rhs A.obj v := by
+          simpa only [lpAnswer_eq] using ha
+        simpa only [lpAnswer_eq, encodeLP_eq, maxCode_eq] using
+          h.1 p r A.row A.rhs A.obj ha'
+      · intro p r A
+        simpa only [lpFeasible_eq, encodeLP_eq] using h.2 p r A.row A.rhs A.obj
+    rw [Driver.faithful_matching G w s, Driver.faithful_factor G w s]
+    have opt := G.optimize_graph s w service
+    obtain ⟨⟨_, ht⟩,⟨_, hf⟩⟩ := G.binary_reduction s w (k := 3391) le_rfl service
+    refine ⟨⟨opt.1.1, opt.1.2, ?_⟩, ⟨opt.2.1, opt.2.2, ?_⟩⟩
+    · refine ⟨?_, ?_, ?_⟩
+      · simpa only [List.length_map] using ht.calls
+      · simpa only [List.flatMap_map, id, weightBits_eq] using ht.requests
+      · simpa only [List.flatMap_map, weightBits_eq] using ht.responses
+    · refine ⟨?_, ?_, ?_⟩
+      · simpa only [List.length_map] using hf.calls
+      · simpa only [List.flatMap_map, id, weightBits_eq] using hf.requests
+      · simpa only [List.flatMap_map, weightBits_eq] using hf.responses
 
 end TriangleFreePublication

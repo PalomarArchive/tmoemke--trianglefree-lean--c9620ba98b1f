@@ -3,8 +3,12 @@
   "solution_module": "Solution",
   "theorem_names": [
     "TriangleFreePublication.exact_bounded_incumbent_cone",
-    "TriangleFreePublication.exact_optimization_with_bounded_traces"
+    "TriangleFreePublication.exact_optimization_with_lp_programs"
   ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }

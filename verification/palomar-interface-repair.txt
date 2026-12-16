@@ -1,0 +1,36 @@
+Local verification of the corrected independent interface — 2026-12-16
+Toolchain: leanprover/lean4:v4.35.0
+Base: verified Release 74 cached library, pinned dependency revisions.
+All 1258 original proof modules compared byte-for-byte against the reviewed
+publication package; no original proof module changed.
+
+Challenge.lean compiled (only the two intended challenge holes).
+Solution.lean, Protocol.lean and Manuscript.lean compiled with warnings as errors.
+The two selected theorem statements and independently specified Driver
+definitions are identical in Challenge and Solution.
+The original Lean executable regression guards and proof examples passed.
+Original axiom audit: 1258 modules, 9723 declarations, standard axioms only.
+Lean export of both modules for the two selected theorem names succeeded.
+The wrapper audit is reproduced below.
+No new independent Palomar/Comparator result is asserted here. The original
+Python finite checks were not repeated because their scripts and inputs did
+not change. This is a local check against the previously built library, not
+a fresh dependency build.
+
+'TriangleFreePublication.exact_bounded_incumbent_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFreePublication.exact_optimization_with_lp_programs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFreePublication.Driver.faithful_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFreePublication.Driver.faithful_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFreePublication.exactService_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFreePublication.exists_exactService' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFreePublication.concrete_optimization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFreePublication.Protocol.replay' depends on axioms: [propext, Quot.sound]
+'TriangleFreePublication.Protocol.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFreePublication.Protocol.first_request' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFreePublication.Protocol.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFreePublication.Protocol.service_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFree.Search.Position.Ordered.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFree.Search.laminar_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFree.Dual.terminal_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFree.Graph.nearest_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFree.Graph.all_restrictions' depends on axioms: [propext, Classical.choice, Quot.sound]

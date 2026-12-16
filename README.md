@@ -30,7 +30,8 @@ reconstruction of an optimal edge subset and factor infeasibility.
 | [Graph.build_exact](TriangleFree/Construct.lean) | The matrix constructed by the algorithm has this projection |
 | [Graph.optimize_graph](TriangleFree/ExactOptimization.lean) | Both optimization problems on the original input weights |
 | [Graph.binary_reduction](TriangleFree/ExactOptimization.lean) | The actual runs, with bounds on calls, requests, replies and construction tests |
-| [Protocol.correct](Protocol.lean) | Optimality, factor infeasibility and communication bounds for the two adaptive programs |
+| [exact_optimization_with_lp_programs](Solution.lean) | Independent specification of the incumbent-cone LP builder and the two deterministic LP-query programs; optimality, factor infeasibility and bounds on their executed queries |
+| [Protocol.correct](Protocol.lean) | Optimality, factor infeasibility and communication bounds for the two original adaptive programs |
 | [Protocol.faithful](Protocol.lean) | The interpreter and the original algorithms give identical results and ordered request lists for every service |
 | [Protocol.service_cost](Protocol.lean) | Sum of all LP costs under a supplied polynomial cost bound |
 | [Search.laminar_real](Manuscript.lean) | Theorem 10 with the row count bounded by the number of terminals and real local distributions |
@@ -48,13 +49,26 @@ Correctness uses a service that answers rational LP queries exactly.
 [Challenge.lean](Challenge.lean) contains two Mathlib-only statements
 with deliberate proof holes. [Solution.lean](Solution.lean) proves both
 without importing Challenge. The first statement specifies the exact
-cone and polynomial bounds on matrix dimensions. The second asks for
-optimal outputs and lists of bounded length. Those conditions alone
-would also allow an exhaustive search with empty lists. To check the
-algorithm and its communication bounds, use `Protocol.correct` and
-`Protocol.faithful` above. The comparator configuration selects only the two
-statements from Challenge. The local verifier also checks the results
-in Protocol and Manuscript.
+cone and polynomial bounds on matrix dimensions.
+
+The second, `TriangleFreePublication.exact_optimization_with_lp_programs`,
+specifies optimality and communication for the independently defined
+LP-query programs in `TriangleFreePublication.Driver`. The LP lift
+builder is fixed for the graph and incumbent, independent of the objective
+weights and LP service. The specification constrains it by the exact cone
+and its size and coefficient bounds. The adaptive driver performs the
+specified coordinate sweep, update step and bounded loop. A question/reply
+interpreter creates the request list from the questions actually sent.
+The compared statement ties both matching and factor outputs, detection
+of factor infeasibility and communication bounds to this execution.
+
+This interface replaces the former existential statement about optimal
+outputs and bounded lists of requests, which did not exclude exhaustive
+search with an empty list. That was a weakness of the selected statement,
+not a failure of the original formal proofs of the actual algorithms.
+The comparator configuration selects the two independent statements
+from Challenge. The local verifier also checks the results in Protocol
+and Manuscript.
 
 ### Verification boundary
 
@@ -91,19 +105,21 @@ python3 -B -S verify.py
 
 The cache step is optional (a source build takes longer). The Lean toolchain
 and every dependency revision are pinned in `lean-toolchain`,
-`lakefile.toml`, and `lake-manifest.json`. The verifier builds the library, Solution,
-Protocol and Manuscript. It runs the original 71 examples and 58
-executable guards, audits every original theorem declaration and 15
-public results, and runs two supplemental finite Python checks. The non-module
-test fixtures are copied to an ignored scratch directory before execution.
-The original Lean proofs are byte-for-byte identical to Release 74.
+`lakefile.toml`, and `lake-manifest.json`. The verifier builds the library and publication-facing modules.
+It runs the original 71 examples and 58 executable guards, audits the
+original theorem declarations and the public results, and runs two
+supplemental finite Python checks. The non-module test fixtures are copied
+to an ignored scratch directory before execution. The original Lean
+proofs are byte-for-byte identical to Release 74.
 
 The underlying Release 74 source and standalone export passed independently
 on 2026-12-16: 1,258 modules, 5,313 named theorems, and 9,723 theorem
 declarations audited, using only the standard axioms `propext`,
-`Classical.choice`, and `Quot.sound`. Both registry statements were compiled, exported
-and axiom-audited. The additional results were compiled and axiom-audited
-locally using the same pinned dependencies.
+`Classical.choice`, and `Quot.sound`. The initial publication package also
+passed Palomar's mechanical verification. The subsequent editorial review
+requested a stronger statement binding optimization to program execution.
+Version 1.0.1 is prepared for independent review with the strengthened
+interface.
 See [verification evidence](verification/README.md).
 
 ## Citation, license, and provenance

@@ -26,7 +26,7 @@ unchanged to `fixtures/*.lean.in` to satisfy the registry's module-source
 requirements while preserving the original private-declaration audit.
 The verifier stages them under `.lake/verification/` before invoking Lean.
 
-The new Challenge and Solution modules were checked with the pinned Lean
+The initial publication Challenge and Solution modules were checked with the pinned Lean
 toolchain and the previously verified Release 74 library. Both named
 theorems in Solution compiled with warnings treated as errors, and
 Lean exports of both modules succeeded. `#print axioms` reported only
@@ -36,13 +36,36 @@ previously verified build products and passed (9,723 declarations).
 
 ## Additional results for the manuscript
 
-The revised package adds Protocol and Manuscript. Challenge, Solution and
-the comparator configuration are unchanged. The local verifier passed for
+The first reviewed publication package added Protocol and Manuscript without
+changing its Challenge, Solution and comparator configuration. The local verifier passed for
 both the original publication package and the revised copy using the
 cached Release 74 build products and pinned dependencies. Lake compiled
 the additional modules with warnings treated as errors. The revised check
 covers the original audit, two registry statements and thirteen additional
 public results. See the [interface audit](interface-audit.txt).
 
-The registry's independent Comparator run remains pending. For a local
-build and verification, follow the root README.
+## Independent statement revision (version 1.0.1)
+
+The first submission passed Palomar's mechanical verification. Its
+editorial review identified that the old selected optimization statement
+allowed optimal outputs obtained by exhaustive search with an unrelated
+empty list of requests. The underlying core and Protocol proofs did not
+have that issue.
+
+The revised Challenge and Solution, and updated comparator configuration,
+are prepared for an independent resubmission. The selected theorem
+`TriangleFreePublication.exact_optimization_with_lp_programs` ties the
+correctness and communication of both optimization algorithms to execution
+of the specified LP-query programs. The graph/incumbent-only lift builder
+must satisfy exact cone and dimension/coefficient bounds and the
+interpreter constructs the logs from requests actually issued. The formal
+claim concerns LP-query communication, not machine-level local computation.
+
+Renewed Palomar verification and editorial review of this interface are
+pending. For a local build and verification, follow the root README.
+
+The revised modules compiled locally against the pinned, previously verified
+Release 74 build products. Both selected Lean exports succeeded; the original
+Lean tests and 9,723-declaration audit passed again. The 17 publication
+theorems use only the permitted standard axioms. See the [local revision
+check](palomar-interface-repair.txt).

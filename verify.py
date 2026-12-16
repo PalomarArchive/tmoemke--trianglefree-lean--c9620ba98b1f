@@ -79,9 +79,11 @@ print(f"Checked {len(modules)} modules and {audited[0]} theorem declarations inc
 # is a separate specification with deliberate holes, never imported here.
 wrapper_names = [
     "TriangleFreePublication.exact_bounded_incumbent_cone",
-    "TriangleFreePublication.exact_optimization_with_bounded_traces",
+    "TriangleFreePublication.exact_optimization_with_lp_programs",
 ]
 wrapper_names += [
+    "TriangleFreePublication.Driver.faithful_matching",
+    "TriangleFreePublication.Driver.faithful_factor",
     "TriangleFreePublication.exactService_iff",
     "TriangleFreePublication.exists_exactService",
     "TriangleFreePublication.concrete_optimization",

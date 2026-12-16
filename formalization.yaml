@@ -9,9 +9,9 @@ project:
     projection of a polynomial-size rational linear system. Lean verifies the
     cone equality for the six-test system with k ≥ 3391 and the reduction to
     rational linear programming for signed rational edge weights. The two
-    algorithms find an optimal matching and an optimal factor, with detection
-    of factor infeasibility. The formal proof bounds the number of LP calls
-    and the lengths of the requests and replies. The polynomial-time LP
+    specified LP-query programs find an optimal matching and an optimal factor,
+    with detection of factor infeasibility. The formal proof bounds the
+    number of LP calls and lengths of their executed requests and replies. The polynomial-time LP
     theorem and the caller's bit complexity are external to Lean.
   authors: ["Tobias Mömke"]
   license: Apache-2.0
@@ -45,7 +45,10 @@ status:
     conditional oracle-time bounds. No complete machine-level polynomial-time
     implementation or LP solver is formalized. Challenge contains two
     intentional theorem holes excluded from the proof count; Solution proves
-    both with only standard Lean axioms.
+    both with only standard Lean axioms. The selected optimization theorem
+    specifies a bounded exact lift builder depending on the graph and incumbent
+    alone, not the weights or service, and relates outputs and communication
+    bounds to the execution of the independently defined adaptive programs.
     The four-test refinement with k >= 751 (Proposition 43, Appendix D.3)
     and the optimization-separation equivalence used in the paper are
     outside the formalization; the Lean construction uses k >= 3391.
@@ -67,23 +70,28 @@ automation:
   notes: "Tobias Mömke directed the research project. AI substantially assisted the mathematics, formalization, verification, and documentation."
 fidelity:
   divergences: >-
-    Challenge gives an existential statement about optimal outputs and
-    lists of bounded length. It leaves the connection between the two
-    unspecified. Protocol.correct states the result for explicit adaptive
-    programs. Protocol.faithful identifies their interpreter logs with
-    those of the original drivers. The classical LP algorithm, the
-    caller's bit complexity and the optimization–separation equivalence
-    are external to Lean. The paper proves Proposition 43 (four tests,
-    k >= 751) by hand. The formalized cone theorem uses six tests and
-    k >= 3391.
+    Challenge specifies a graph/incumbent lift builder with exact cone
+    equality and size and coefficient bounds. Correctness, infeasibility
+    and communication are properties of the deterministic adaptive
+    programs in Driver; the interpreter generates their request logs
+    from their own questions. This replaces the original existential
+    formulation, in which outputs and a short list were not linked to
+    actual execution. Protocol.correct and Protocol.faithful concern the
+    original executable drivers. The classical LP algorithm, the caller's
+    bit complexity and the optimization–separation equivalence are external
+    to Lean. The paper proves Proposition 43 (four tests, k >= 751) by hand.
+    The formalized cone theorem uses six tests and k >= 3391.
+
 review:
   status: "self-assessed"
   reviewers: []
   notes: >-
-    Release 74 passed two local builds and full source theorem audits. The
-    two publication-facing theorems compiled separately, were exported,
-    and had their standard-axiom dependencies checked. Independent
-    mathematical review and Palomar Comparator verification are pending.
+    Release 74 passed two local builds and full source theorem audits.
+    The initial Palomar mechanical verification passed; editorial review
+    requested replacing the selected optimization statement with one tied
+    to specified LP-query program execution. The updated independent
+    statement is prepared for renewed verification and review.
+
 alignment:
   namespace: "TriangleFreePublication"
   statements:
@@ -92,11 +100,11 @@ alignment:
       module: Solution
       status: proved
       note: "Independent graph and cone definitions; polynomial bounds for fixed k >= 3391."
-    - source: "Existence of optimal answers and bounded lists of requests"
-      lean: "TriangleFreePublication.exact_optimization_with_bounded_traces"
+    - source: "Corollary 2, specified LP-query program execution"
+      lean: "TriangleFreePublication.exact_optimization_with_lp_programs"
       module: Solution
       status: proved
-      note: "The logical statement alone does not require the lists to be execution logs."
+      note: "The independently defined adaptive driver uses a bounded exact cone lift; outputs and communication bounds concern the interpreter's actual request log."
     - source: "Corollary 2, reduction to rational linear programming"
       lean: "TriangleFreePublication.Protocol.correct"
       module: Protocol

@@ -6,7 +6,7 @@ authors:
   - family-names: "Mömke"
     given-names: "Tobias"
     affiliation: "University of Augsburg"
-version: "1.0.0"
+version: "1.0.1"
 license: Apache-2.0
 repository-code: "https://github.com/tmoemke/trianglefree-lean"
 abstract: >-
@@ -16,9 +16,9 @@ abstract: >-
   of a polynomial-size rational linear system. Lean verifies the cone
   equality for the six-test system with k ≥ 3391 and the reduction to
   rational linear programming for signed rational edge weights. The two
-  algorithms find an optimal matching and an optimal factor, with detection
-  of factor infeasibility. The formal proof bounds the number of LP calls and
-  the lengths of the requests and replies. The polynomial-time LP theorem and
+  specified LP-query programs find an optimal matching and an optimal factor,
+  with detection of factor infeasibility. The formal proof bounds the number
+  of calls and lengths of the requests and replies of their executions. The polynomial-time LP theorem and
   the caller's bit complexity are external to Lean.
 keywords:
   - triangle-free 2-matching
