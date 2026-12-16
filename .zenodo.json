@@ -1,0 +1,21 @@
+{
+  "title": "Weighted triangle-free 2-matchings and 2-factors in Lean",
+  "creators": [
+    {
+      "name": "Mömke, Tobias",
+      "affiliation": "University of Augsburg"
+    }
+  ],
+  "description": "A triangle-free 2-matching is a set of edges that contains no triangle and meets each vertex at most twice. For every such matching in any finite simple graph, we describe its cone of feasible directions as the projection of a polynomial-size rational linear system. Lean verifies the cone equality for the six-test system with k ≥ 3391 and the reduction to rational linear programming for signed rational edge weights. The two algorithms find an optimal matching and an optimal factor, with detection of factor infeasibility. The formal proof bounds the number of LP calls and the lengths of the requests and replies. The polynomial-time LP theorem and the caller's bit complexity are external to Lean. This archive accompanies Weighted Triangle-Free 2-Matchings. The paper derives separation by optimization–separation equivalence. Proposition 43 gives a four-test system for k ≥ 751 by a separate hand proof.",
+  "license": "Apache-2.0",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "keywords": [
+    "triangle-free 2-matching",
+    "triangle-free 2-factor",
+    "combinatorial optimization",
+    "linear programming",
+    "Lean",
+    "formal verification"
+  ]
+}

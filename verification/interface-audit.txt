@@ -1,0 +1,21 @@
+Verified 5313 named theorems with only the allowed standard axioms.
+Checked 1258 modules and 9723 theorem declarations including generated proofs.
+$ lake env lean -DwarningAsError=true .lake/verification/WrapperAudit.lean
+'TriangleFreePublication.exact_bounded_incumbent_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFreePublication.exact_optimization_with_bounded_traces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TriangleFreePublication.exactService_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFreePublication.exists_exactService' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFreePublication.concrete_optimization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFreePublication.Protocol.replay' depends on axioms: [propext, Quot.sound]
+'TriangleFreePublication.Protocol.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFreePublication.Protocol.first_request' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFreePublication.Protocol.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFreePublication.Protocol.service_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFree.Search.Position.Ordered.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFree.Search.laminar_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFree.Dual.terminal_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFree.Graph.nearest_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFree.Graph.all_restrictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified the dependencies of all 15 publication theorems.

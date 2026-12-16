@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Weighted triangle-free 2-matchings and 2-factors in Lean"
+  description: >-
+    A triangle-free 2-matching is a set of edges that contains no triangle and
+    meets each vertex at most twice. For every such matching in any finite
+    simple graph, we describe its cone of feasible directions as the
+    projection of a polynomial-size rational linear system. Lean verifies the
+    cone equality for the six-test system with k ≥ 3391 and the reduction to
+    rational linear programming for signed rational edge weights. The two
+    algorithms find an optimal matching and an optimal factor, with detection
+    of factor infeasibility. The formal proof bounds the number of LP calls
+    and the lengths of the requests and replies. The polynomial-time LP
+    theorem and the caller's bit complexity are external to Lean.
+  authors: ["Tobias Mömke"]
+  license: Apache-2.0
+  responsible_maintainers: ["Tobias Mömke"]
+classification:
+  arxiv: ["cs.DS", "math.CO"]
+  msc2020: ["90C27", "05C85", "03B35"]
+sources:
+  - title: "Weighted Triangle-Free 2-Matchings"
+    authors: ["Tobias Mömke"]
+    type: original-proof
+    relationship: other
+    note: "Original mathematical development and formalization. The accompanying manuscript describes the six-test construction and gives a further four-test refinement proved by hand."
+  - title: "Triangle-free 2-matchings"
+    authors: ["Katarzyna Paluch"]
+    id: "https://arxiv.org/abs/2311.13590v9"
+    type: article
+    relationship: background
+  - title: "Theory of Linear and Integer Programming"
+    authors: ["Alexander Schrijver"]
+    type: book
+    location: "Theorem 13.4 (1986)"
+    relationship: background
+    note: "External exact rational LP theorem; not asserted as a formalized solver."
+status:
+  scope: >-
+    The original library proves exact incumbent cones, explicit construction
+    bounds, and the correctness, reconstruction, infeasibility and polynomial
+    communication bounds of the reduction for arbitrary finite simple graphs
+    with signed rational weights. It also proves construction test counts and
+    conditional oracle-time bounds. No complete machine-level polynomial-time
+    implementation or LP solver is formalized. Challenge contains two
+    intentional theorem holes excluded from the proof count; Solution proves
+    both with only standard Lean axioms.
+    The four-test refinement with k >= 751 (Proposition 43, Appendix D.3)
+    and the optimization-separation equivalence used in the paper are
+    outside the formalization; the Lean construction uses k >= 3391.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI ChatGPT (GPT-6 family; exact model versions not consistently recorded)"]
+      framework: "ChatGPT and Codex"
+      tool_setup: "AI-assisted research, iterative Lean proof development, tactics, local Lake/Lean builds and axiom audits."
+      cost:
+        wall_time: "Not tracked"
+        spend_usd: "Subscription-based; project-specific spend not tracked"
+        hardware: "Cloud execution"
+      prompting_notes: "Target-driven exploration, proof decomposition, repeated local verification and repair."
+  spend_usd: "Not tracked"
+  notes: "Tobias Mömke directed the research project. AI substantially assisted the mathematics, formalization, verification, and documentation."
+fidelity:
+  divergences: >-
+    Challenge gives an existential statement about optimal outputs and
+    lists of bounded length. It leaves the connection between the two
+    unspecified. Protocol.correct states the result for explicit adaptive
+    programs. Protocol.faithful identifies their interpreter logs with
+    those of the original drivers. The classical LP algorithm, the
+    caller's bit complexity and the optimization–separation equivalence
+    are external to Lean. The paper proves Proposition 43 (four tests,
+    k >= 751) by hand. The formalized cone theorem uses six tests and
+    k >= 3391.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Release 74 passed two local builds and full source theorem audits. The
+    two publication-facing theorems compiled separately, were exported,
+    and had their standard-axiom dependencies checked. Independent
+    mathematical review and Palomar Comparator verification are pending.
+alignment:
+  namespace: "TriangleFreePublication"
+  statements:
+    - source: "Exact lifted incumbent-cone theorem"
+      lean: "TriangleFreePublication.exact_bounded_incumbent_cone"
+      module: Solution
+      status: proved
+      note: "Independent graph and cone definitions; polynomial bounds for fixed k >= 3391."
+    - source: "Existence of optimal answers and bounded lists of requests"
+      lean: "TriangleFreePublication.exact_optimization_with_bounded_traces"
+      module: Solution
+      status: proved
+      note: "The logical statement alone does not require the lists to be execution logs."
+    - source: "Corollary 2, reduction to rational linear programming"
+      lean: "TriangleFreePublication.Protocol.correct"
+      module: Protocol
+      status: proved
+      note: "Correctness and communication for two specified programs. Protocol.faithful proves equality to the original drivers for every service."
+acknowledgements: "Lean, Mathlib and their contributors; OpenAI ChatGPT and Codex for substantial AI assistance."
