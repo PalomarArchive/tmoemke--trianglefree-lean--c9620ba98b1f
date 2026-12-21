@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.ScreenReach
-import BitMatch.ScreenSign
+module
+
+public import BitMatch.ScreenReach
+public import BitMatch.ScreenSign
+
+@[expose] public section
 
 /-! Scan the supplied reports for each vertex of each covered component.
 The aggregate test uses binary signed sums, including the sum over all

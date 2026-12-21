@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.CellsList
-import TriangleFree.IndexStars
+module
+
+public import BitMatch.CellsList
+public import TriangleFree.IndexStars
+
+@[expose] public section
 
 /-! The list generator gives exactly the answers and bounded columns of the
 indexed lift, with the same order. No search for a column permutation is

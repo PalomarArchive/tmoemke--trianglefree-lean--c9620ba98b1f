@@ -1,10 +1,14 @@
 -- SPDX-License-Identifier: Apache-2.0
-import RationalLP.RankMatrixData
-import RationalLP.RankRound
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Encodings.IntBinary
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Encodings.Length
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+module
+
+public import RationalLP.RankMatrixData
+public import RationalLP.RankRound
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Encodings.IntBinary
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Encodings.Length
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+
+@[expose] public section
 
 /-! Only the state matrix and the sum of rounded rows persist between
 iterations. Independently of the oracle answer, each step multiplies
@@ -13,7 +17,7 @@ The sign and the framing of both levels of lists are included below. -/
 namespace RationalLP.Strict
 open Turing.MultiTapeTM Matrix ComputableInPolyTime
 
-private def growth (m N : ℕ) : ℕ :=
+def growth (m N : ℕ) : ℕ :=
   2 + m * (denom m N + (scale m N)^2) + scale m N
 
 def limit (m N : ℕ) : ℕ :=

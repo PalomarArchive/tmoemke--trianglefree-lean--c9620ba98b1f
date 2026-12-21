@@ -1,5 +1,9 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.Outer
+module
+
+public import BitMatch.Outer
+
+@[expose] public section
 
 /-!
 Verification of the bit-string algorithms. The solver selected in the proof

@@ -1,8 +1,12 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.DecisionSpec
-import BitMatch.Normal
-import BitMatch.OuterSpec
-import TriangleFree.Existence
+module
+
+public import BitMatch.DecisionSpec
+public import BitMatch.Normal
+public import BitMatch.OuterSpec
+public import TriangleFree.Existence
+
+@[expose] public section
 
 /-!
 For any polynomially constructible exact lift, a complete round needs

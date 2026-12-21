@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import RationalLP.RankSize
-import RationalLP.RankProgress
+module
+
+public import RationalLP.RankSize
+public import RationalLP.RankProgress
+
+@[expose] public section
 
 /-! The search stops changing the state when the query succeeds.
 The guard keeps the state small on every input. It never discards

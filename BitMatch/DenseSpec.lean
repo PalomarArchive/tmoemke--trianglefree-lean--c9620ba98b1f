@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.DenseProof
-import TriangleFree.Construct
+module
+
+public import BitMatch.DenseProof
+public import TriangleFree.Construct
+
+@[expose] public section
 
 /-! Specialize the dense matrix construction to the lift used by the optimizer. -/
 namespace BitMatch.Dense

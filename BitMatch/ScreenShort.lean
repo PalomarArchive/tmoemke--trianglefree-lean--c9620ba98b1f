@@ -1,5 +1,9 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.ScreenTriangles
+module
+
+public import BitMatch.ScreenTriangles
+
+@[expose] public section
 
 /-! The common neighbors of a visible edge are precisely its tips. -/
 namespace BitMatch.Scan

@@ -1,5 +1,8 @@
 -- SPDX-License-Identifier: Apache-2.0
-import RationalLP
+module
+
+public import RationalLP
+meta import RationalLP
 
 /-! Regression checks for zero-dimensional and signed rational systems. -/
 namespace RationalLP.Tests

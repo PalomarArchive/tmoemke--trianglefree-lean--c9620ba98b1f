@@ -1,7 +1,11 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.RatSpec
-import BitMatch.Queries
-import BitMatch.SearchBounds
+module
+
+public import BitMatch.RatSpec
+public import BitMatch.Queries
+public import BitMatch.SearchBounds
+
+@[expose] public section
 
 namespace BitMatch.Caller
 open TriangleFree TriangleFree.Lp RationalLP

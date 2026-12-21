@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.ScreenTime
-import BitMatch.Cells
+module
+
+public import BitMatch.ScreenTime
+public import BitMatch.Cells
+
+@[expose] public section
 
 /-! Indexed graph tables and consistency checks on the two proposed stars.
 A report consists of a vertex address followed by the answer at that vertex.

@@ -1,13 +1,17 @@
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib.Analysis.LocallyConvex.Separation
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.Topology.Algebra.Order.Archimedean
-import Mathlib.Topology.NhdsWithin
-import Mathlib.Tactic.Linarith
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import Mathlib.Analysis.LocallyConvex.Separation
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.Topology.Algebra.Order.Archimedean
+public import Mathlib.Topology.NhdsWithin
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.BigOperators
+
+@[expose] public section
 
 /-!
 A finite family of strict sign conditions survives a rational-linear

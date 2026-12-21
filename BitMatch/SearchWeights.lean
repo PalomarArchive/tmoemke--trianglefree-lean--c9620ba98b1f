@@ -1,9 +1,13 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.Search
-import Mathlib.Data.Rat.Floor
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Rat.Sum
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat.ListProd
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat.Factorial
+module
+
+public import BitMatch.Search
+public import Mathlib.Data.Rat.Floor
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Rat.Sum
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat.ListProd
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat.Factorial
+
+@[expose] public section
 
 /-!
 A grid for signed rational objectives. Multiplication by the product of

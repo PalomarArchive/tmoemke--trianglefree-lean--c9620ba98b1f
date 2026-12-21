@@ -1,6 +1,11 @@
 -- SPDX-License-Identifier: Apache-2.0
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.List
-import Mathlib.Data.List.Sublists
+module
+
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.List
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat
+public import Mathlib.Data.List.Sublists
+
+@[expose] public section
 
 /-! Generating the star answers and transcript columns on a multitape Turing
 machine. The layer size is fixed independently of the input. We recurse on

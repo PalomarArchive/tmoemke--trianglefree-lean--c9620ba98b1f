@@ -1,9 +1,13 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.Screen
-import BitMatch.ScreenStarSpec
-import BitMatch.ScreenGroupSpec
-import BitMatch.ScreenShortSpec
-import TriangleFree.SurveyScreen
+module
+
+public import BitMatch.Screen
+public import BitMatch.ScreenStarSpec
+public import BitMatch.ScreenGroupSpec
+public import BitMatch.ScreenShortSpec
+public import TriangleFree.SurveyScreen
+
+@[expose] public section
 
 /-! The executable test agrees with the graph predicate for every
 incumbent and transcript, without a size restriction. -/

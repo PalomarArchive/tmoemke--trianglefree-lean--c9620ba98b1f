@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Build the released Lean sources in isolation and audit their theorem dependencies."""
+"""Build the Lean sources in isolation and audit their theorem dependencies."""
 
 import argparse
 import concurrent.futures as futures
@@ -14,23 +14,19 @@ import subprocess
 import sys
 import tempfile
 
+import compare as public_claims
+
 ROOT = Path(__file__).resolve().parent
 LEAN = "8ace68f13a4e75a6379035dc8cb6366221ca8c1d"
 FRONTIER = "f18cfe4f675c142f9502e3cc33191ad2d4212ee0"
 LP = ("RationalLP", "LPTests")
 FULL = LP + ("TriangleFree", "BitMatch", "Solution", "Protocol", "Manuscript",
-             "GraphTests", "GraphAudit", "MachineTests")
+             "GraphTests", "GraphAudit", "MachineTests", "StrongFace")
 LP_THEOREMS = ("RationalLP.qfeas_spec", "RationalLP.qfeas_time", "RationalLP.turing_machine")
 THEOREMS = LP_THEOREMS + (
     "BitMatch.turing_machine", "BitMatch.unconditional",
     "BitMatch.Rank.separator_spec", "BitMatch.Rank.separator_time",
-    "TriangleFreePublication.exact_bounded_incumbent_cone",
-    "TriangleFreePublication.exact_real_incumbent_cone",
-    "TriangleFreePublication.short_integral_prices",
-    "TriangleFreePublication.exact_optimization_with_real_prices",
-    "TriangleFreePublication.exact_optimization_with_lp_programs",
-    "TriangleFreePublication.exact_optimization_on_turing_machine",
-    "TriangleFreePublication.strong_separation_on_turing_machine")
+) + public_claims.CLAIMS
 IMPORT = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([\w.]+)\s*(?:--.*)?$")
 
 
@@ -208,6 +204,7 @@ def compile_local(work, env, lean, deps, jobs):
 
 def stage_comparison(folder):
     """The statement file lives outside the compiled proof's import path."""
+    public_claims.check_config()
     hashes, external = {}, set()
     for name in ("Challenge.lean", "compare.py", "comparator.json"):
         data = (ROOT / name).read_bytes()
@@ -288,7 +285,7 @@ def main():
     compile_local(work, env, lean, deps, args.jobs)
     if not args.lp_only:
         compare(work, env, lean)
-    print("Verified RationalLP" if args.lp_only else "Verified RationalLP, triangle-free optimization and strong separation")
+    print("Verified RationalLP" if args.lp_only else "Verified RationalLP, triangle-free optimization, separation and StrongFace")
 
 
 if __name__ == "__main__":

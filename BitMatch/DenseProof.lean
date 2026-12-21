@@ -1,9 +1,14 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.Dense
-import BitMatch.CellsSpec
-import TriangleFree.IndexVector
-import Mathlib.Data.List.GetD
-import Mathlib.Data.List.OfFn
+module
+
+public import BitMatch.Dense
+public import CslibFrontier.Foundations.Data.List.Lookup
+public import BitMatch.CellsSpec
+public import TriangleFree.IndexVector
+public import Mathlib.Data.List.GetD
+public import Mathlib.Data.List.OfFn
+
+@[expose] public section
 
 /-!
 The bit-level construction generates precisely the indexed matrix.
@@ -108,7 +113,7 @@ private theorem edgeBlock_spec (i : Fin m) (b : Bool) :
 
 variable (test : Record n m → Prop) (acc : Record n m → Bool)
 
-private def row (r : Row n m k) : List ℚ :=
+def row (r : Row n m k) : List ℚ :=
   List.ofFn (Query.edge r) ++ List.ofFn
     ((table n m k).entriesAux (Graph.starTable m) (G.starSpec test) M acc r)
 

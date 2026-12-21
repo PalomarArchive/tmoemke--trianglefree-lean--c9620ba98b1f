@@ -1,4 +1,4 @@
-Audited 10765 theorem declarations across 1325 local modules
+Audited 12515 theorem declarations across 1361 local modules
 'RationalLP.qfeas_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RationalLP.qfeas_time' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RationalLP.turing_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -15,3 +15,16 @@ Audited 10765 theorem declarations across 1325 local modules
  Classical.choice,
  Quot.sound]
 'TriangleFreePublication.strong_separation_on_turing_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFace.binary_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFace.graph_exposure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFace.real_optimization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFace.exact_real_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFace.graph_registers_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFace.optimize_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFace.Code.eval_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFace.Code.size_compiled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFace.compiled_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFace.solve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFace.solve_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFace.clipped_registers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFace.metered_graph_optimization' depends on axioms: [propext, Classical.choice, Quot.sound]

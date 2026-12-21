@@ -1,8 +1,12 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.ScreenGroup
-import BitMatch.ScreenReachSpec
-import BitMatch.ScreenSignSpec
-import TriangleFree.SurveyScreen
+module
+
+public import BitMatch.ScreenGroup
+public import BitMatch.ScreenReachSpec
+public import BitMatch.ScreenSignSpec
+public import TriangleFree.SurveyScreen
+
+@[expose] public section
 
 namespace BitMatch.Scan
 open TriangleFree Graph Finset

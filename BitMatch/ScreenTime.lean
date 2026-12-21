@@ -1,7 +1,11 @@
 -- SPDX-License-Identifier: Apache-2.0
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Int.Binary
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat.Div
-import Lean.Elab.Tactic
+module
+
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Int.Binary
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat.Div
+public import Lean.Elab.Tactic
+
+@[expose] public section
 
 /-! Composition rules for the graph scans. The input and output types
 fix one encoding each, so all natural addresses are unary, and signed

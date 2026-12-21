@@ -10,24 +10,22 @@ version: "2.0.0"
 license: Apache-2.0
 repository-code: "https://github.com/tmoemke/trianglefree-lean"
 abstract: >-
-  A triangle-free simple 2-matching is a set of edges that contains no
-  triangle and meets each vertex at most twice. In a 2-factor every
-  vertex has degree two. For every finite simple graph with signed rational
-  edge weights, one deterministic multitape Turing machine finds a
-  maximum-weight triangle-free simple 2-matching or a maximum-weight
-  triangle-free 2-factor, according to a task bit. It reports infeasibility
-  if no such factor exists. Lean verifies the entire algorithm and its
-  polynomial time and space bounds, including the construction and
-  solution of the linear systems. The package also provides a reusable
-  proof of polynomial-time feasibility testing for rational linear
-  inequalities in unrestricted variables.
-  The same bounded integer formulation describes the full cone of feasible
-  directions over the real numbers. Every real weighting admits integral
-  prices of magnitude at most (m+1)! preserving all comparisons and ties between edge sets, where m is the number of edges.
-  A second deterministic multitape Turing machine performs strong
-  separation for both real polytopes at any rational query point. It
-  either certifies membership or returns a valid integer inequality that
-  the query point violates strictly.
+  On any finite simple graph with arbitrary signed real edge weights, the
+  algorithm finds a maximum-weight triangle-free simple 2-matching or a
+  maximum-weight triangle-free 2-factor. It detects infeasibility in the
+  factor case. A simple 2-matching is a set of edges meeting each vertex at
+  most twice. A 2-factor meets each vertex exactly twice.
+  The algorithm uses exact addition, subtraction and comparison with zero on
+  real inputs. The arithmetic operation count is polynomial in the numbers
+  of vertices and edges alone. A reduction for any nonempty family of binary
+  vectors uses an integer optimization oracle to construct an integer
+  objective with exactly the same maximizers as the real objective,
+  including all ties.
+  For signed rational weights, Lean also verifies a deterministic multitape
+  Turing machine that solves both graph problems in polynomial time and
+  space in the input length, including rational linear feasibility. A second
+  machine performs strong separation for both polytopes at rational query
+  points.
 keywords:
   - strong separation
   - triangle-free 2-matching
@@ -35,6 +33,8 @@ keywords:
   - combinatorial optimization
   - linear programming
   - polynomial time
+  - exact real arithmetic
+  - strongly polynomial algorithms
   - Turing machines
   - Lean
   - formal verification

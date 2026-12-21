@@ -1,8 +1,12 @@
 -- SPDX-License-Identifier: Apache-2.0
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Rat.Sum
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat.Gcd
-import Mathlib.Data.List.GetD
-import Mathlib.Data.List.OfFn
+module
+
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Rat.Sum
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat.Gcd
+public import Mathlib.Data.List.GetD
+public import Mathlib.Data.List.OfFn
+
+@[expose] public section
 
 /-! Addressing and exact common denominators for rational row encodings. -/
 namespace RationalLP.Codec

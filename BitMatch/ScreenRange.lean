@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.CellsList
-import BitMatch.ScreenTime
+module
+
+public import BitMatch.CellsList
+public import BitMatch.ScreenTime
+
+@[expose] public section
 
 /-! Quantifiers, cardinalities and signed sums over unary addresses. -/
 namespace BitMatch.Scan

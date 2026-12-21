@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.RankOracleSpec
-import BitMatch.Theorem
+module
+
+public import BitMatch.RankOracleSpec
+public import BitMatch.Theorem
+
+@[expose] public section
 
 /-! A true response contains an integer right-hand side followed by
 the coefficients of a separating inequality. A false response gives a

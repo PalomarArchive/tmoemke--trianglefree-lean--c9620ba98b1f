@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import RationalLP.RankLoop
-import BitMatch.RankOracleCore
+module
+
+public import RationalLP.RankLoop
+public import BitMatch.RankOracleCore
+
+@[expose] public section
 
 /-! The exact optimizer implements the strict-system query for all edge
 incidence vectors, including an empty family or no edge coordinates. -/

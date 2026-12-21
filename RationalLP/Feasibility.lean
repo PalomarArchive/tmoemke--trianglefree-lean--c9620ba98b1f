@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import RationalLP.StrictSpec
-import RationalLP.RatRows
+module
+
+public import RationalLP.StrictSpec
+public import RationalLP.RatRows
+
+@[expose] public section
 
 /-! Exact feasibility of rational systems of weak linear inequalities. -/
 namespace RationalLP

@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Membership
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Rat.Sum
+module
+
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Membership
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Rat.Sum
+
+@[expose] public section
 
 /-!
 The stored label of an auxiliary variable is a list of vertex-answer pairs.

@@ -1,7 +1,14 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.Dispatch
-import BitMatch.QuerySpec
-import BitMatch.Screen
+module
+
+public import BitMatch.Dispatch
+public import BitMatch.QuerySpec
+public import BitMatch.Screen
+meta import BitMatch.Dispatch
+meta import BitMatch.QuerySpec
+meta import BitMatch.Screen
+
+@[expose] public section
 
 /-! Boundary cases for the specification and small checks on the computed reductions. -/
 namespace BitMatch.Regression

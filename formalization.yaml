@@ -3,22 +3,22 @@ version: "v0.4"
 project:
   name: "Weighted triangle-free 2-matchings and 2-factors in Lean"
   description: >-
-    A triangle-free simple 2-matching is a set of edges that contains no
-    triangle and meets each vertex at most twice. In a 2-factor every
-    vertex has degree two. For every finite simple graph with signed rational
-    edge weights, one deterministic multitape Turing machine finds a
-    maximum-weight triangle-free simple 2-matching or a maximum-weight
-    triangle-free 2-factor, according to a task bit. It reports infeasibility
-    if no such factor exists. Lean verifies the entire algorithm and its
-    polynomial time and space bounds, including the construction and
-    solution of the linear systems. The package also provides a reusable
-    proof of polynomial-time feasibility testing for rational linear
-    inequalities in unrestricted variables.
-    The same bounded integer formulation describes the full cone of feasible
-    directions over the real numbers. Every real weighting admits integral
-    prices of magnitude at most (m+1)! preserving all comparisons and ties between edge sets, where m is the number of edges. A second
-    machine solves strong separation for both real polytopes at rational
-    points and returns an integer inequality for every exterior point.
+    On any finite simple graph with arbitrary signed real edge weights, the
+    algorithm finds a maximum-weight triangle-free simple 2-matching or a
+    maximum-weight triangle-free 2-factor. It detects infeasibility in the
+    factor case. A simple 2-matching is a set of edges meeting each vertex
+    at most twice. A 2-factor meets each vertex exactly twice.
+    The algorithm uses exact addition, subtraction and comparison with zero
+    on real inputs. The arithmetic operation count is polynomial in the
+    numbers of vertices and edges alone. A reduction for any nonempty family
+    of binary vectors uses an integer optimization oracle to construct an
+    integer objective with exactly the same maximizers as the real
+    objective, including all ties.
+    For signed rational weights, Lean also verifies a deterministic
+    multitape Turing machine that solves both graph problems in polynomial
+    time and space in the input length, including rational linear
+    feasibility. A second machine performs strong separation for both
+    polytopes at rational query points.
   authors: ["Tobias Mömke"]
   license: Apache-2.0
   responsible_maintainers: ["Tobias Mömke"]
@@ -28,14 +28,26 @@ classification:
 sources:
   - title: "Weighted Triangle-Free 2-Matchings"
     authors: ["Tobias Mömke"]
-    type: original-proof
+    id: "https://arxiv.org/abs/2612.28292v1"
+    type: paper
     relationship: formalizes
     author_endorsement: participated
-    note: "The formalization verifies the four-test construction in the appendix and signed-weight optimization algorithms."
+    note: >-
+      The proof uses the four tests of Proposition 43 with a smaller
+      budget. It extends the paper with machine-level time and space
+      bounds and strong separation for both polytopes.
+  - title: "Real edge weights for triangle-free 2-matchings and 2-factors"
+    type: research note
+    relationship: other
+    location: "RealObjectives.tex, Theorems 1 and 2 and Sections 1–5"
+    note: >-
+      This accompanying note explains the extension to real weights and
+      identifies the parts of the cost analysis proved in Lean. Section 6
+      gives further mathematical consequences outside the formalization.
   - title: "Triangle-free 2-matchings"
     authors: ["Katarzyna Paluch"]
     id: "https://arxiv.org/abs/2311.13590v9"
-    type: article
+    type: paper
     relationship: background
   - title: "Theory of Linear and Integer Programming"
     authors: ["Alexander Schrijver"]
@@ -46,31 +58,43 @@ sources:
   - title: "A polynomial projection algorithm for linear feasibility problems"
     authors: ["Sergei Chubanov"]
     id: "https://doi.org/10.1007/s10107-014-0823-8"
-    type: article
+    type: paper
     relationship: background
     note: "Background on rescaling. Both feasibility and strong separation use a direct integer update proved in this package."
   - title: "CSLib Frontier"
     id: "https://github.com/cslib-community/cslib-frontier/tree/f18cfe4f675c142f9502e3cc33191ad2d4212ee0"
-    type: software
+    type: other
     relationship: other
     license: Apache-2.0
     note: "Imported Lean libraries for machine complexity, binary arithmetic, small solutions, bounded Farkas certificates and Cramer’s rule. DEPENDENCIES.md gives the source files and their provenance."
+related_formalizations:
+  - id: "https://github.com/tmoemke/trianglefree-lean/tree/60849eef8f9b49407b5c4b0c07acba9b738c694e"
+    relationship: builds-on
+    note: "Version 1.0.1 proves the rational incumbent cone and the adaptive LP-query results."
 status:
   scope: >-
-    Lean verifies equality of the real incumbent cone with the
-    projection of the four-test system for every fixed k at least 462.
-    The two adaptive LP-query programs have verified correctness and
-    polynomial communication bounds. The machine theorem separately
-    verifies the entire computation for k = 462, including rational LP
-    feasibility, with no oracle assumption. The separation machine has
-    verified polynomial time and space bounds on all inputs.
-    The counts exclude the seven
-    deliberate statement placeholders in Challenge.lean. Solution.lean
-    proves all seven theorems.
+    Lean verifies the reduction to integer optimization, equality of
+    maximizer sets, and polynomial bounds on the numbers of queries
+    and the bit lengths of integer coefficients. For the graph problems
+    it verifies the array controller's instruction bound, the two-register
+    sign program and the bit machine for integer objectives. It also
+    bounds the register lengths for rational data.
+    The four-test system describes the rational and real incumbent cones
+    for each fixed k at least 462. The rational optimization machine
+    uses k = 462 and requires no oracle. Both it and the separation
+    machine have polynomial time and space bounds on all bit strings.
+    The counts exclude the twenty theorem placeholders and three
+    definition placeholders in the isolated Challenge.lean file.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
+    - declaration: "TriangleFreePublication.exact_bounded_incumbent_cone"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
     - declaration: "TriangleFreePublication.exact_real_incumbent_cone"
       file: "Solution.lean"
       sorry_count: 0
@@ -89,6 +113,12 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
+    - declaration: "TriangleFreePublication.exact_optimization_with_lp_programs"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
     - declaration: "TriangleFreePublication.exact_optimization_on_turing_machine"
       file: "Solution.lean"
       sorry_count: 0
@@ -101,14 +131,80 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "TriangleFreePublication.exact_bounded_incumbent_cone"
-      file: "Solution.lean"
+    - declaration: "StrongFace.binary_reduction"
+      file: "StrongFace/FaceMain.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "TriangleFreePublication.exact_optimization_with_lp_programs"
-      file: "Solution.lean"
+    - declaration: "StrongFace.graph_exposure"
+      file: "StrongFace/RealOptimization.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "StrongFace.real_optimization"
+      file: "StrongFace/RealOptimization.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "StrongFace.exact_real_reduction"
+      file: "StrongFace/FaceSchedule.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "StrongFace.graph_registers_rational"
+      file: "StrongFace/FaceRational.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "StrongFace.optimize_rational"
+      file: "StrongFace/FaceRational.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "StrongFace.Code.eval_cost"
+      file: "StrongFace/FaceCodeCost.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "StrongFace.Code.size_compiled"
+      file: "StrongFace/FaceCodeMain.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "StrongFace.compiled_reduction"
+      file: "StrongFace/FaceCodeMain.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "StrongFace.solve_correct"
+      file: "StrongFace/FaceStrong.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "StrongFace.solve_rational"
+      file: "StrongFace/FaceStrong.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "StrongFace.clipped_registers"
+      file: "StrongFace/FaceStrong.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "StrongFace.metered_graph_optimization"
+      file: "StrongFace/FaceStrong.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
@@ -126,20 +222,29 @@ fidelity:
   divergences: >-
     The graph construction uses the four tests of the appendix. The
     separation proof uses integer rescaling with the verified optimizer.
-    The optimization machine recovers the optimal objective by testing rational thresholds.
+    The optimization machine uses rational threshold tests to find an
+    improving direction whenever one exists.
     The bounds for the earlier LP-query programs apply to those programs.
     The machine theorem gives polynomial time and space without specifying
     a numerical degree. It guarantees optimal answers on valid graph
     encodings and polynomial running time on all raw bit strings.
+    The real-weight algorithm uses exact arithmetic. The accompanying
+    note supplies the bounds for constructing the program and dimension
+    tables, formatting requests, and implementing integer operations
+    with polynomial bit complexity. The separate theorem on integral
+    prices of magnitude at most (m+1)! is existential and preserves
+    all subset comparisons. The constructive reduction preserves the
+    maximizers of the chosen family.
 review:
   status: "self-assessed"
   reviewers: []
   notes: >-
     The verification procedure checks proof dependencies transitively.
-    The comparison file pairs the seven independent statements in
-    Challenge.lean with the proofs in Solution.lean.
+    The comparator pairs twenty statements in Challenge.lean with
+    proofs imported by StrongFace.lean. It checks the types of three
+    implementations left open in the specification.
 alignment:
-  namespace: "TriangleFreePublication"
+  namespaces: ["TriangleFreePublication", "StrongFace", "RationalLP", "BitMatch"]
   statements:
     - source: "Integer representation of all subset comparisons"
       lean: "TriangleFreePublication.short_integral_prices"
@@ -156,7 +261,7 @@ alignment:
       module: Solution
       status: proved
       note: "The same bounded integer matrix describes the real and rational cones."
-    - source: "Real edge weights"
+    - source: "Existence of rational prices for real objectives"
       lean: "TriangleFreePublication.exact_optimization_with_real_prices"
       module: Solution
       status: proved
@@ -176,6 +281,71 @@ alignment:
       module: Solution
       status: proved
       note: "The theorem concerns the outputs and communication of the specified executions."
+    - source: "Exact reduction for nonempty binary families"
+      lean: "StrongFace.binary_reduction"
+      module: StrongFace.FaceMain
+      status: proved
+      note: "The integer objective exposes all real maximizers and no other feasible vectors. The reduction bounds both kinds of queries and their coefficients."
+    - source: "Preservation of all optimal graph solutions"
+      lean: "StrongFace.graph_exposure"
+      module: StrongFace.RealOptimization
+      status: proved
+      note: "The prices preserve every optimum for the chosen task whenever its feasible family is nonempty."
+    - source: "Optimization with signed real weights"
+      lean: "StrongFace.real_optimization"
+      module: StrongFace.RealOptimization
+      status: proved
+      note: "The optimizer returns an optimal incidence vector or reports that no triangle-free 2-factor exists."
+    - source: "Costs of the real-weight query sequence"
+      lean: "StrongFace.exact_real_reduction"
+      module: StrongFace.FaceSchedule
+      status: proved
+      note: "The bound covers sign programs and bit-machine calls along the batched execution."
+    - source: "Register lengths for rational graph weights"
+      lean: "StrongFace.graph_registers_rational"
+      module: StrongFace.FaceRational
+      status: proved
+      note: "Both register values have short rational encodings after each prefix of any scheduled sign query."
+    - source: "Rational implementation of sign queries"
+      lean: "StrongFace.optimize_rational"
+      module: StrongFace.FaceRational
+      status: proved
+      note: "Exact rational evaluation gives the same answer as evaluation over the reals."
+    - source: "Instruction cost of an array program"
+      lean: "StrongFace.Code.eval_cost"
+      module: StrongFace.FaceCodeCost
+      status: proved
+      note: "The interpreter returns the specified value and bounds the cost by the program size times a polynomial in the dimension."
+    - source: "Size of the compiled controller"
+      lean: "StrongFace.Code.size_compiled"
+      module: StrongFace.FaceCodeMain
+      status: proved
+      note: "An explicit polynomial gives the size of the array program."
+    - source: "Compiled reduction for binary families"
+      lean: "StrongFace.compiled_reduction"
+      module: StrongFace.FaceCodeMain
+      status: proved
+      note: "The bounded controller computes the same integer objective as the query protocol."
+    - source: "Agreement of the compiled graph algorithm"
+      lean: "StrongFace.solve_correct"
+      module: StrongFace.FaceStrong
+      status: proved
+      note: "The controller returns the same answer as the graph optimizer on every valid instance."
+    - source: "Compiled graph algorithm on rational inputs"
+      lean: "StrongFace.solve_rational"
+      module: StrongFace.FaceStrong
+      status: proved
+      note: "Rational sign computations preserve the output of the real-weight algorithm."
+    - source: "Register lengths for all clipped sign requests"
+      lean: "StrongFace.clipped_registers"
+      module: StrongFace.FaceStrong
+      status: proved
+      note: "The rational encoding bounds hold at every instruction after clipping, even for requests outside the original range."
+    - source: "Full graph optimization in the array model"
+      lean: "StrongFace.metered_graph_optimization"
+      module: StrongFace.FaceStrong
+      status: proved
+      note: "The theorem proves optimality or justified failure, and bounds the controller steps, the work of each sign test and the time and space for each integer optimization call."
     - source: "Correctness of the LP-query protocol"
       lean: "TriangleFreePublication.Protocol.correct"
       module: Protocol

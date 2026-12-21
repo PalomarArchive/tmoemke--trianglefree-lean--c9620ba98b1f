@@ -1,5 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Rat.Sum
+module
+
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Rat.Sum
+meta import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Rat.Sum
+
+@[expose] public section
 
 /-!
 Input words contain a unary number of vertices, a list of pairs of unary

@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import TriangleFree.SeparateRows
-import Mathlib.Data.List.OfFn
+module
+
+public import TriangleFree.SeparateRows
+public import Mathlib.Data.List.OfFn
+
+@[expose] public section
 
 /-! Given a maximizing word at integral prices, either its weight supplies
 a valid integer right-hand side or the scaled difference from the query

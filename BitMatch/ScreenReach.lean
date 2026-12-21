@@ -1,5 +1,9 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.ScreenTriangles
+module
+
+public import BitMatch.ScreenTriangles
+
+@[expose] public section
 
 /-! Thirty-eight rounds of triangle adjacency. A round filters the original
 table using the preceding table. A final vertex scan removes repetitions

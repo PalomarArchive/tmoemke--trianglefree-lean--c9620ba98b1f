@@ -1,5 +1,9 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.ScreenBase
+module
+
+public import BitMatch.ScreenBase
+
+@[expose] public section
 
 /-! Reading a signed local configuration. The two ordinary stars in the
 incumbent agree. Its slack flags are recomputed from its degree. A label

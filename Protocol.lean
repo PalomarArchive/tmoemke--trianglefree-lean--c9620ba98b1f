@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
+module
 
-import Solution
+
+public import Solution
+
+@[expose] public section
 
 /-!
 Expose the concrete graph algorithm and its bit streams in the notation

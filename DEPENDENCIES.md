@@ -28,6 +28,12 @@ updates an integer matrix and a running sum of rounded rows.
 The [proof](LP_GUIDE.md) covers feasibility without any assumption
 about an external solver.
 
+The [real-weight reduction](StrongFace/FaceMain.lean) uses the graph
+optimizer on integer objectives and a [two-register program](StrongFace/FaceRealAdd.lean)
+for signs of linear forms. Its [proof note](RealObjectives.pdf) identifies
+the cost estimates proved separately from Lean. The included
+[regression tests](stress.py) use the Python standard library.
+
 ## Pinned software
 
 [The toolchain](lean-toolchain), [Lake configuration](lakefile.toml) and

@@ -1,7 +1,11 @@
 -- SPDX-License-Identifier: Apache-2.0
-import RationalLP.RankCore
-import Mathlib.Data.List.GetD
-import Mathlib.Data.List.OfFn
+module
+
+public import RationalLP.RankCore
+public import Mathlib.Data.List.GetD
+public import Mathlib.Data.List.OfFn
+
+@[expose] public section
 
 /-! Integer row contractions for strict separation. The machine uses
 lists with unary indices. A transposed product gives the objective passed

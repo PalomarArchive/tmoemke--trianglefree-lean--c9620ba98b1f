@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.RankOracleTime
-import BitMatch.Dispatch
+module
+
+public import BitMatch.RankOracleTime
+public import BitMatch.Dispatch
+
+@[expose] public section
 
 /-! The two calls use the same pricing vector. The selector only changes
 the feasible family and the meaning of the first output bit. -/

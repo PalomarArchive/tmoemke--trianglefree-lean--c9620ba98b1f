@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.ScreenBaseSpec
-import TriangleFree.FilterStar
+module
+
+public import BitMatch.ScreenBaseSpec
+public import TriangleFree.FilterStar
+
+@[expose] public section
 
 /-! The two incidence lists in an answer are checked separately. For
 each list the machine scans one answer for local feasibility, two for
@@ -14,7 +18,7 @@ theorem coherent_spec : coherent (raw G M s) = checkCoherent s := by
   simp only [coherent, raw_s, all_cells, rep, imp_test, decide_eq_true_eq,
     Fin.val_inj, (starCode_inj m).eq_iff, checkCoherent, scanAll_iff]
 
-private def field (b : Bool) (a : Star m) : Small m := if b then a.2.1 else a.1
+def field (b : Bool) (a : Star m) : Small m := if b then a.2.1 else a.1
 
 private theorem side_spec (b : Bool) (a : Star m) :
     side (b,starCode a) = smallCode (field b a) := by

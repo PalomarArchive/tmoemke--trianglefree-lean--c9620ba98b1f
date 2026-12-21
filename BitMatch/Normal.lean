@@ -1,7 +1,11 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.NormalTime
-import BitMatch.QuerySpec
-import BitMatch.ScreenBaseSpec
+module
+
+public import BitMatch.NormalTime
+public import BitMatch.QuerySpec
+public import BitMatch.ScreenBaseSpec
+
+@[expose] public section
 
 /-! The plan used for all threshold and coordinate tests has precisely
 the rows of the normalized system, including the zero rows. -/
@@ -10,7 +14,7 @@ open TriangleFree RationalLP
 
 variable {n m d r : ℕ} (G : Graph n m) (M : Word m)
 
-private def datum : Dense.Input :=
+def datum : Dense.Input :=
   (n, List.ofFn (fun i => ((G.edge i).1.val, (G.edge i).2.val)), List.ofFn M)
 
 private theorem axis_eq (i : Fin m) :

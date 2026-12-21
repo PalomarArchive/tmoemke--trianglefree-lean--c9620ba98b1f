@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.Cells
-import BitMatch.DenseKernel
+module
+
+public import BitMatch.Cells
+public import BitMatch.DenseKernel
+
+@[expose] public section
 
 /-!
 Generate all four blocks of rows in the order of the indexed lift. Each row

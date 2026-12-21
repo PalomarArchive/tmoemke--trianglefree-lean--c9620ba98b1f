@@ -1,0 +1,411 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,microtype,fancyhdr,titlesec,hyperref}
+\usepackage[left=26mm,right=26mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{teal}{HTML}{006964}
+\definecolor{slate}{HTML}{425A67}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,
+ pdftitle={Exact real objectives for triangle-free 2-matchings and 2-factors}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Triangle-free 2-matchings and 2-factors}
+\fancyhead[R]{\small\sffamily\color{teal}Research note}
+\fancyfoot[L]{\small\sffamily\color{slate}21 December 2026\quad/\quad StrongFace}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\LARGE\sffamily\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}}
+\newcommand{\id}[1]{{\small\texttt{#1}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\amax}{\operatorname*{arg\,max}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\loc}{\operatorname{local}}
+\newcommand{\T}{^{\mathsf T}}
+\raggedbottom
+\begin{document}
+{\color{teal}\sffamily\bfseries EXACT OPTIMIZATION \hspace{0.6em}/\hspace{0.6em} LEAN 4\par}
+{\fontsize{24}{27}\selectfont\sffamily\bfseries\color{ink}
+Real edge weights for triangle-free\\2-matchings and 2-factors\par}
+\vspace{2pt}
+\lead{Theorem 1.} On any finite simple undirected graph with $n$ vertices and $m$
+edges, one can maximize an arbitrary signed real edge weighting over triangle-free
+simple 2-matchings or triangle-free 2-factors. In the factor case the algorithm
+also detects infeasibility. It takes polynomially many bit operations on discrete
+data and polynomially many exact additions, subtractions and comparisons on the
+weights, with both counts bounded in terms of $n+m$ alone. For rational inputs
+this gives a strongly polynomial algorithm in the arithmetic model.
+
+A 2-matching here is a set of edges that meets each vertex at most twice.
+A 2-factor meets every vertex exactly twice. Both must avoid triangles.
+The algorithm outputs an incidence vector. It can recover the optimum value
+by summing the selected weights.
+
+\subsection*{A reduction for arbitrary binary families}
+\lead{Theorem 2.} Let $X\subseteq\{0,1\}^m$. On input $r\in\Z^m$ an oracle
+returns a maximizer of $r\T x$ over $X$, or reports emptiness. For nonempty
+$X$ and any $w\in\R^m$, one can compute $b\in\Z^m$ such that
+\[
+  \boxed{\quad \amax_{x\in X} b\T x=\amax_{x\in X} w\T x .\quad}
+\]
+The reduction uses $O(1+m^3)$ integer optimization calls with $O((m+1)^4)$
+bits per coordinate. Its other work is polynomial in $m$ in the model of
+Theorem 1. The oracle can use any fixed rule to break ties.
+
+In particular, the integer prices expose the entire optimal face of
+$\operatorname{conv} X$. They may depend on $X$. The existing
+\id{short\_integral\_prices} theorem gives a different guarantee. It proves
+existence of one vector bounded by $(m+1)!$ preserving \emph{all} subset
+comparisons. Here the algorithm constructs prices for a prescribed family.
+Comparisons between two losing solutions may change.
+
+\subsection*{Why a rounding step needs a second step}
+On $X=\{0,1\}^2$ take $w=(1,-2^{-1024})$. Replacing the second weight
+by zero ties the correct word $(1,0)$ with $(1,1)$. The algorithm uses
+the rounded objective to identify a face containing all true optima. On
+that face it retains the exact objective differences up to a common positive
+factor, with strictly fewer active coordinates. Thus even a gap far below
+the rounding scale is eventually resolved.
+
+\subsection*{Proof guide}
+Sections 1 and 2 give the face reduction. Sections 3 and 4 prove the
+resource bounds and apply the result to the graph problems. Section 5
+identifies the Lean statements and what is counted in each model.
+Section 6 gives two optional refinements, including a common integer
+weight vector for both graph problems.
+
+\newpage
+\section{Finding a smaller objective}
+Query zero for feasibility. If $X$ is empty, stop. For $m=0$ the unique
+feasible word and the empty objective suffice. Assume $m\ge 1$.
+Let $D=m!$ and $C=2^{(m+2)^2}$. Then $C\ge m+2$ and $C\ge D$, since
+$m!\le m^m\le 2^{m^2}$. Fix
+\[
+ T_i=C^{6i+1},\quad B_i=C^4 T_i,\quad L=C^3 T_m,\quad
+ R=C^6 T_m,\quad S=mR+1 .
+\]
+Maintain $F=\amax_{x\in X} b\T x$, containing every $w$-maximizer.
+For $\norm r\le R$, let $\loc(r)$ be the answer for $Sb+r$.
+This maximizes $r$ on $F$. A loss of one unit in $b$ outweighs any
+gain in the secondary objective, which is at most $mR$.
+
+Maintain a second objective $c$ supported on $J\subseteq[m]$, with
+$c\T(x-y)=\lambda w\T(x-y)$ on $F$ for some $\lambda>0$.
+Initially $b=0$, $c=w$ and $J=[m]$. If $c=0$, all of $F$ is optimal.
+Return $b$ and the oracle's answer for $b$.
+
+\subsection*{Round once and bound the loss}
+Let $H=\norm c>0$. For each $j$ find the largest integer $t_j\in[0,L]$
+with $t_j H\le L|c_j|$ by binary search. Set $p_j=\sgn(c_j)t_j$.
+Then $\norm p=L$, $p$ is supported on $J$, and $\norm{Lc-Hp}<H$.
+Choose $x_0=\loc(p)$ and put $g(x)=p\T(x_0-x)\ge0$ on $F$.
+For any true optimum $x$, let $d=x-x_0$. Since $c\T d\ge0$ and
+$\norm d\le1$,
+\[
+ Hg(x)\ \le\ (Lc-Hp)\T d\ \le\ mH .
+\]
+Thus every true optimum has rounded loss at most $m$.
+
+\subsection*{Build a basis from witnesses of small loss}
+Start with the $m\times m$ identity matrix $N$ and $I=\varnothing$.
+Replace rows indexed by $I\subseteq J$ by differences $y-x_0$ of
+feasible words. At stage $i=|I|$ require $\det N\ne0$ and
+$|N_k p|\le T_i$ for $k\in I$, with $N_k$ the $k$th row.
+Write $s=\det N$, $\epsilon=\sgn s$, $\Delta=|s|$ and let $v_j$ be
+column $j$ of $\adj N$. All entries of $N$ are ternary. Determinant
+expansion gives $1\le\Delta\le D$ and $\norm{v_j}\le D$.
+Define
+\[
+ Pz=\epsilon\sum_{k\in I}v_k(N_k z).
+\]
+Since $\adj(N)N=s\,\mathrm{Id}$ and all unselected rows are unit rows,
+every $z$ supported on $J$ satisfies
+\begin{equation}
+ \Delta z-Pz=\epsilon\sum_{j\in J\setminus I} z_jv_j .
+ \label{eq:key}
+\end{equation}
+Moreover $\norm{Pp}\le mDT_i<L$. If $I=J$, equation~\eqref{eq:key}
+would give $\norm{Pp}=\Delta L\ge L$. Hence $I$ is always a proper
+subset of $J$.
+
+This is the progress argument. The algorithm can add a row only by
+identifying a direction in which a small change of prices reveals
+a competing solution. It cannot collect a full basis of such directions
+because the rounded objective has one coordinate of magnitude $L$.
+
+\newpage
+\section{Exposing the next face}
+For each $j\in J\setminus I$ test $r=p\pm B_i v_j$ in both signs by
+calling $\loc(r)$. These prices fit because $L+B_iD\le R$.
+
+\subsection*{A successful test adds an independent row}
+If the answer $y$ strictly beats $x_0$ for $r$, let $d=y-x_0$.
+The test gives
+\[
+ 0\le g(y)<B_i|d\T v_j|\le B_i mD\le C^6T_i=T_{i+1}.
+\]
+Replacing row $j$ by $d\T$ gives determinant $d\T v_j\ne0$ by cofactor
+expansion. Insert $j$ into $I$ and restart the tests. The bounds for old
+rows persist and the new row has the required small loss. Since $I$ stays
+proper in $J$, at most $|J|-1$ successful tests occur in a pass.
+
+\subsection*{When all tests fail, the remaining directions are harmless}
+Both signs certify $g(x)\ge B_i|v_j\T(x-x_0)|$ for every $x\in F$ and
+every $j\in J\setminus I$. Define
+\[
+ F'=\{x\in F: v_j\T(x-x_0)=0\ \text{for all }j\in J\setminus I\}.
+\]
+Outside $F'$ some scalar product is a nonzero integer. Thus $g(x)\ge
+B_i>m$, and the rounding bound implies that every true optimum lies in
+$F'$. The anchor $x_0$ belongs to $F'$ as well.
+
+Use the integer objective $h=\Delta p-Pp$. By~\eqref{eq:key},
+$h\T(x-x_0)=0$ on $F'$. For every $x\in F\setminus F'$,
+\[
+ h\T(x-x_0)\le-\Delta B_i + m\norm{Pp}
+ \le -B_i+m^2DT_i < 0 .
+\]
+We have $\norm h\le DL+mDT_i\le R$. Therefore $b\gets Sb+h$
+exposes exactly $F'$ in $X$.
+
+\subsection*{Carry all ties into the next pass}
+If $\ell\notin I$, then $N_\ell=e_\ell\T$, so $N\adj N=s\,\mathrm{Id}$
+implies $(v_k)_\ell=0$ for $k\in I$. Thus $Pc$ is supported on $I$.
+For $x,y\in F'$, applying~\eqref{eq:key} to $c$ gives
+\[
+  (Pc)\T(x-y)=\Delta c\T(x-y)=\Delta\lambda w\T(x-y).
+\]
+Update $c\gets Pc$ and $J\gets I$. This preserves the invariant and
+strictly decreases $|J|$, even when $F'=F$. After at most $m$ passes
+the current objective vanishes. The feasible family exposed by the final
+$b$ contains every original maximizer, and all its elements have the
+same real value. This proves equality of the two optimal sets.
+
+\subsection*{The two-coordinate example revisited}
+For $w=(1,-2^{-1024})$ the first pass has $L=2^{256}$ and $p=(L,0)$.
+Suppose the anchor is $(1,1)$. The test $p-B_0 e_2$ returns $(1,0)$.
+The pivot gives $N=\operatorname{diag}(1,-1)$ and $I=\{2\}$. Neither
+sign on the remaining column improves the anchor, since $B_1<L$.
+Thus $h=p$ exposes the two words with first coordinate one. On them
+$Pc=(0,-2^{-1024})$ retains exactly the missing comparison. The next
+pass rounds to $(0,-L)$ and selects $(1,0)$ uniquely.
+
+\newpage
+\section{Arithmetic and encoding lengths}
+\subsection*{Updating the determinant without enumerating permutations}
+Store $s$ and the columns $v_k$. When replacing the unit row $j$ by
+$d\T$, compute $u_k=d\T v_k$ for all $k$. The updated determinant and
+columns are
+\[
+ s'=u_j,\qquad
+ v'_k=\frac{s'v_k+(s\,\mathbf{1}_{j=k}-u_k)v_j}{s}.
+\]
+For each unchanged row $\ell$, multiplication by the displayed numerator
+gives $s's\,\mathbf{1}_{\ell=k}$. The new row gives the same formula
+with $\ell=j$ because $d\T v_j=s'$. Hence the divided vector is the
+corresponding adjugate column of the updated matrix. Division is exact.
+All $m$ dot products and $m^2$ entries need $O(m^2)$ integer operations.
+The largest partial sum in a dot product is bounded in absolute value by
+$mD$. Products and numerator sums are bounded by $(2m+1)D^2$.
+
+\subsection*{Integer storage and the number of requests}
+The batched algorithm tests both signs for every index, ignoring answers
+outside $J\setminus I$. With an anchor per pass, up to $m+1$ batches
+per pass allowed by the Lean counter, and two endpoint calls, its bound is
+\[
+ Q=2+m\bigl(1+2m(m+1)\bigr).
+\]
+The proof above even permits $m$ batches per pass. The compiled scan
+can stop a batch at the first successful test.
+
+Set $A=C^2R$ and $d_*=(m+2)^2(6m+9)(m+2)$, so
+$A^{m+2}=2^{d_*}$. After $t$ passes $\norm b\le A^t$ because
+$SA^t+R\le A^{t+1}$. Every next query satisfies the latter bound as well.
+Represent $c=Uw$ throughout, initially with $U=\mathrm{Id}$.
+For $U'=PU$, the maximum absolute entry grows by a factor at most
+$m^2D\le A$. Thus each entry of $U$ is also bounded by $A^t$.
+For each column the inner dot products use partial sums of magnitude at
+most $mA^t$, and the outer weighted sums at most $m^2DA^t$. These
+bounds apply also to $Pp$ with $L$ in place of $A^t$. Even a direct
+evaluation of the full transform takes only $O(m^4)$ arithmetic operations.
+
+For the comparison phase let $k=\log_2 L+1$. The search uses at most
+$k$ bits per coordinate. A doubled row has coefficients at most $2^k A^t$,
+a tested prefix is at most $2^k$, and the comparison subtracts its scaled
+row from a row scaled by $L$. Even the loose bound
+$(L+2^{2k})A^t$ has $O((m+1)^4)$ bits. A scan score uses at most $mR$
+in absolute value. These estimates cover the integer temporaries in
+the controller, including partial sums before cancellation. The constants
+can be constructed by repeated doubling in polynomial time.
+No integer used for control depends in bit length on the input precision.
+
+\subsection*{From integer operations to bit operations}
+With $u=O((m+1)^4)$ bits per operand, ordinary multiplication and long
+division take $O(u^2)$ bit operations each. Array indices, masks, and
+addresses in the polynomial-size execution also have polynomial binary
+length. A sequential implementation may scan the arrays for each access
+and still needs only polynomially many bit operations.
+
+\newpage
+\section{Real operations and the graph algorithm}
+The largest magnitude coordinate is selected by comparing signed rows
+of $U$. Each search comparison also asks only whether $z\T w\ge0$
+for an integer vector $z$. A pass uses two comparisons per coordinate
+to select the largest magnitude, one zero test, and one sign and $k$
+digit tests per rounded coefficient. With $\ell=(m+2)^2(6m+4)$, the
+number of sign tests is at most
+\[
+ T=m\bigl(m(\ell+4)+1\bigr).
+\]
+At recursion depth $j$, the scale is multiplied by $2^j$ and the remaining
+prefix uses at most $k-j$ bits. Together these give a
+multiplier at most $2^{k-j}2^j=2^k$. Each comparison vector thus has
+magnitude at most $(L+2^k)A^t=3LA^t\le 2^{d_*}$ per coordinate.
+
+\subsection*{Two work registers suffice}
+Start with two zeros. For each $i$, form $|z_i|w_i$ in the second register
+by doubling and adding $w_i$ according to the binary digits of $|z_i|$.
+Add or subtract it from the first register, then clear the second for
+the next term. Compare the first register with zero. This uses at most
+$m(2d_*+4)+1$ instructions per test after initialization. At every
+prefix both registers are linear forms with coefficients bounded by $2^{d_*}$.
+
+For rational inputs let $B$ be the sum of the signed rational encoding
+lengths used by the graph proof. The product $D_0$ of the reduced
+denominators satisfies $0<D_0\le 2^B$ and
+$\sum_i |D_0 w_i|<2^B$. For the latter bound, expand the product of
+$|a_i|+b_i$ for $w_i=a_i/b_i$. It dominates the sum, and each factor
+fits within the corresponding signed bit budget. The empty sum is zero.
+Every register value therefore has the form $a/D_0$ with
+$|a|<2^{d_*+B}$. In reduced form it needs at most $1+2(d_*+B+1)$ bits.
+This completes the proof of Theorem 2.
+
+\subsection*{From prices to incidence vectors}
+Use the verified integer optimizer for the chosen graph family, with
+denominators one. The empty matching is feasible. A zero-price request
+detects factor infeasibility, including isolated vertices. The last call
+at $b$ returns a real optimum by Theorem 2. For
+$H_*=n+m+m(d_*+3)+1$ each request has length at most $3H_*^2$.
+The same deterministic multitape Turing machine handles all these
+requests in time and space at most $c_0 H_*^{d_0}$ each for fixed
+$c_0,d_0$. Constructing the graph words and decoding the incidence
+bits take polynomial work by scanning the bounded fields.
+Together with the preceding estimates this proves Theorem 1.
+
+The exact-comparison assumption is essential. On a single edge of
+weight zero, finitely many zero answers to requests for approximations
+with positive tolerances also fit small weights of either sign. No
+terminating algorithm with just that access can always decide whether
+to take the edge.
+
+\newpage
+\section{What the formalization checks}
+The Lean proofs separate the mathematical reduction, the array controller,
+and the two kinds of requests. The following declarations in the
+\id{StrongFace} namespace are entry points for inspection.
+
+\begin{tabular}{@{}p{.415\linewidth}@{\hspace{.024\linewidth}}p{.55\linewidth}@{}}
+\toprule
+\lead{Lean theorem} & \lead{Guarantee}\\
+\midrule
+\id{binary\_reduction} & Equality of optimum sets, coefficient and query bounds for every valid optimizer.\\[4pt]
+\id{graph\_exposure} & The full optimal family survives in either feasible graph problem.\\[4pt]
+\id{exact\_real\_reduction} & Bounds on the batched request sequence, additive real work and bit queries.\\[4pt]
+\id{compiled\_reduction} & Agreement of the metered array controller with the general reduction.\\[4pt]
+\id{metered\_graph\_optimization} & Optimality or justified failure, a controller clock, and uniform bounds for the bit machine and real sign program.\\[4pt]
+\id{solve\_rational}, \id{clipped\_registers} & Exact rational specialization and bit bounds after every register instruction.\\
+\bottomrule
+\end{tabular}
+
+\subsection*{The controller clock}
+The program is generated from $m$ alone. It uses typed instructions for
+integer arithmetic, finite arrays, masks, branching and the two external
+calls. Tabulation evaluates a body for all $m$ entries. Each loop has a
+single copy of its continuation. The theorem \id{Code.size\_compiled}
+gives an explicit degree-six polynomial for the expanded program size
+$P(m)$. The metered interpreter charges the executed branch and all
+tabulations. The discrete clock, counting a request as one instruction,
+is at most
+\[
+ K(m)=P(m)(2+4m+2m^2)+2.
+\]
+At the interfaces the compiled program caps each coefficient to
+$[-2^{d_*},2^{d_*}]$. The proof shows that this leaves its output unchanged.
+Consequently even a conservative allowance of one call of each kind per
+step is polynomial. The sharper $Q,T$ bounds concern the original protocol.
+
+\subsection*{Verification boundary}
+Lean verifies the controller clock in this array model, the two-register
+program, and time and space on the bit machine for the price calls.
+The integer temporary estimates in Section 3, generation of the program
+and dimension tables, and conversion of these operations to bit work are
+ordinary mathematical arguments. The code generator performs bounded
+unrollings of length $m$, $m+1$, $2m$ and $\ell+1$. Its construction time
+is polynomial in $m$ and the size of the displayed program. Each integer
+operation and each request format can be implemented by the usual binary
+operations on the polynomial lengths just proved.
+
+Only the price subroutine runs on the fixed multitape machine. Arbitrary
+real inputs use exact comparisons. For rational inputs the number of
+operations is independent of $B$, while reading and manipulating the
+rational encodings still takes time depending on $B$.
+
+\newpage
+\section{Two further consequences}
+Both variants below follow mathematically from the same invariant.
+They are separate from the checked Lean statements.
+
+\subsection*{Two perturbation queries per stage}
+The $2m$ tests can be replaced by two. With the original $C$ from
+Section 1 set $V=2mD+1$, $U_*=mD V^{m-1}$, and then replace $C$ by
+$\widehat C=C^{3m}$. Recompute the other scales before the first pass.
+Indeed $V\le C^3$ and $U_*\le C^{3m}$.
+
+List the free indices as $j_0,\ldots,j_{r-1}$. Use
+\[
+ v=\sum_{t=0}^{r-1} V^t v_{j_t}
+ \qquad\text{and test only}\qquad p\pm B_i v .
+\]
+For any ternary $d$, each $d\T v_{j_t}$ is an integer of magnitude at
+most $mD$. If $t$ is the largest index with nonzero digit, the total
+absolute contribution from earlier digits is at most
+\[
+ mD\,\frac{V^t-1}{V-1}=\frac{V^t-1}{2}<V^t .
+\]
+Thus $d\T v=0$ holds precisely when all individual scalar products
+vanish. A failed pair of tests again certifies loss at least $B_i$ off
+the same $F'$. On success the witnessing difference has a nonzero digit.
+Find one by scanning the columns and pivot at that index. The vector
+$v$ has norm at most $U_*$. The loss estimate becomes
+$g(y)<B_i mU_*\le \widehat C^6 T_i$, and $L+B_i U_*\le R$.
+All other estimates continue to hold. This gives
+$2+m(1+2m)$ calls, with $O((m+1)^5)$ bits per price coordinate.
+
+\subsection*{One price vector for both graph problems}
+More generally, suppose $q$ binary families share the same coordinates.
+Query zero in each and set aside the empty ones. If all are empty, return
+zero. Maintain common $b,J,c,p,N,I$ and choose a separate anchor $x_t$
+for each nonempty family on its current face $F_t$.
+
+Test the shared perturbations in every family against its own anchor.
+On the first success replace one row by $y-x_t$ using the same pivot rule.
+The difference is ternary, the determinant is nonzero and the same loss
+bound holds. If all tests fail, the proof of Section 2 applies within
+each $F_t$ with the common $P$ and $h$. Thus the update preserves every
+optimum in each family, and multiplies all surviving within-family
+objective differences by the same positive factor. The common support
+shrinks as before. This multiplies the query bound by at most $q$.
+
+Taking $q=2$ produces a common objective for triangle-free 2-matchings
+and 2-factors. The checked algorithm runs separately for each task.
+\end{document}

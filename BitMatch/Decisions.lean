@@ -1,5 +1,9 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.Queries
+module
+
+public import BitMatch.Queries
+
+@[expose] public section
 
 /-!
 Each accepted trial prepends one address. Even on ill-formed data, a

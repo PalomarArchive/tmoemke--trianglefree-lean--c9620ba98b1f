@@ -1,7 +1,11 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.Raw
-import BitMatch.Dense
-import BitMatch.Queries
+module
+
+public import BitMatch.Raw
+public import BitMatch.Dense
+public import BitMatch.Queries
+
+@[expose] public section
 
 /-! Complete the normalized system with the tight elementary inequalities
 and the two opposite inequalities for unit signed mass. The elementary

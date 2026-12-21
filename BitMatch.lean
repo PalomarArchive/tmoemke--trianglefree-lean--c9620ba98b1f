@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.Theorem
-import BitMatch.RankLoop
-import BitMatch.RankOracleSpec
-import BitMatch.StrongSeparation
-import BitMatch.RankTests
+module
+
+public import BitMatch.Theorem
+public import BitMatch.RankLoop
+public import BitMatch.RankOracleSpec
+public import BitMatch.StrongSeparation
+public import BitMatch.RankTests
+
+@[expose] public section

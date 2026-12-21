@@ -1,5 +1,9 @@
 -- SPDX-License-Identifier: Apache-2.0
-import RationalLP.Machine
+module
+
+public import RationalLP.Machine
+
+@[expose] public section
 
 /-!
 # Rational linear feasibility

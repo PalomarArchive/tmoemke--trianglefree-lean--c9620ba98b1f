@@ -1,5 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.SearchWeights
+module
+
+public import BitMatch.SearchWeights
+meta import BitMatch.SearchWeights
+
+@[expose] public section
 
 /-!
 Search the positive grid only. Zero denotes the absence of an improving direction,

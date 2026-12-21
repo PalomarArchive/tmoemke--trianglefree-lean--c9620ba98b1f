@@ -46,9 +46,12 @@ with objective $t$ gives an integral solution in dimension $m+1$, with
 $t>0$ and all entries of magnitude at most $(m+1)!$. Thus $p$ preserves
 strict comparisons as well as ties.
 
-The argument proves existence. The machine takes the finite price
-vector as input. Computing it from arbitrary unencoded real numbers is
-outside the statement.
+This argument proves existence. The machine takes the finite price
+vector as input. The [real-weight algorithm](StrongFace/RealOptimization.lean)
+constructs integer prices for the chosen feasible family. These prices
+preserve the entire set of maximizers. Comparisons among other solutions
+may change. The [proof note](RealObjectives.pdf) explains the exact
+arithmetic operations and the two different coefficient bounds.
 
 ## Exact optimization on arbitrary finite simple graphs
 

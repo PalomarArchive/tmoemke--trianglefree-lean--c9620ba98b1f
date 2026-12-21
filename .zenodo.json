@@ -6,19 +6,21 @@
       "affiliation": "University of Augsburg"
     }
   ],
-  "description": "<p>A triangle-free simple 2-matching is a set of edges that contains no triangle and meets each vertex at most twice. In a 2-factor every vertex has degree two. For every finite simple graph with signed rational edge weights, one deterministic multitape Turing machine finds a maximum-weight triangle-free simple 2-matching or a maximum-weight triangle-free 2-factor, according to a task bit. It reports infeasibility if no such factor exists. Lean verifies the entire algorithm and its polynomial time and space bounds, including the construction and solution of the linear systems. The package also provides a reusable proof of polynomial-time feasibility testing for rational linear inequalities in unrestricted variables. The same bounded integer formulation describes the full cone of feasible directions over the real numbers. For m edges, one integer vector with entries of magnitude at most (m+1)! preserves every comparison and tie induced by any given real weighting.</p><p>This software accompanies <em>Weighted Triangle-Free 2-Matchings</em> by Tobias Mömke. Version 2.0.0 extends the earlier proof of the reduction to linear programming. Both the feasibility algorithm and the graph algorithm are verified in the same machine model. The theorem requires no linear programming oracle. Both rational linear feasibility and strong separation use a single search for a point satisfying strict homogeneous inequalities.</p><p>A second deterministic multitape Turing machine performs strong separation for both real polytopes at any rational query point. It either certifies membership or returns a valid integer inequality that the query point violates strictly.</p>",
+  "description": "<p>On any finite simple graph with arbitrary signed real edge weights, the algorithm finds a maximum-weight triangle-free simple 2-matching or a maximum-weight triangle-free 2-factor. It detects infeasibility in the factor case. A simple 2-matching is a set of edges meeting each vertex at most twice. A 2-factor meets each vertex exactly twice.</p><p>The algorithm uses exact addition, subtraction and comparison with zero on real inputs. The arithmetic operation count is polynomial in the numbers of vertices and edges alone. A reduction for any nonempty family of binary vectors uses an integer optimization oracle to construct an integer objective with exactly the same maximizers as the real objective, including all ties.</p><p>For signed rational weights, Lean also verifies a deterministic multitape Turing machine that solves both graph problems in polynomial time and space in the input length, including rational linear feasibility. A second machine performs strong separation for both polytopes at rational query points.</p><p>This Lean development accompanies <em>Weighted Triangle-Free 2-Matchings</em> by Tobias Mömke. The accompanying research note explains the real-weight reduction and the scope of the formal operation counts.</p>",
   "license": "Apache-2.0",
   "upload_type": "software",
   "version": "2.0.0",
   "keywords": [
+    "strong separation",
     "triangle-free 2-matching",
     "triangle-free 2-factor",
     "combinatorial optimization",
     "linear programming",
     "polynomial time",
+    "exact real arithmetic",
+    "strongly polynomial algorithms",
     "Turing machines",
     "Lean",
-    "formal verification",
-    "strong separation"
+    "formal verification"
   ]
 }

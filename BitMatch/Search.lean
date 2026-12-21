@@ -1,8 +1,12 @@
 -- SPDX-License-Identifier: Apache-2.0
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Int.Binary
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat.BinaryDiv
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Iteration
+module
+
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Int.Binary
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat.BinaryDiv
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Iteration
+
+@[expose] public section
 
 /-!
 The lower endpoint zero always succeeds. The time bound requires no
@@ -11,7 +15,7 @@ monotonicity. Only the correctness theorem uses the threshold contract.
 namespace BitMatch
 open Turing.MultiTapeTM ComputableInPolyTime
 
-private def halfStep (test : ℕ → Bool) (p : ℕ × ℕ) : ℕ × ℕ :=
+def halfStep (test : ℕ → Bool) (p : ℕ × ℕ) : ℕ × ℕ :=
   let m := (p.1+p.2)/2
   if decide (m = 0) || test m then (m,p.2) else (p.1,m)
 

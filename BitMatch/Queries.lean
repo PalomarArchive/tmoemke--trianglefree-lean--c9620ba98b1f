@@ -1,7 +1,11 @@
 -- SPDX-License-Identifier: Apache-2.0
-import RationalLP.RatRows
-import BitMatch.SearchRecover
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Membership
+module
+
+public import RationalLP.RatRows
+public import BitMatch.SearchRecover
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Membership
+
+@[expose] public section
 
 /-!
 The stored problem consists of the original prices, the number of auxiliary

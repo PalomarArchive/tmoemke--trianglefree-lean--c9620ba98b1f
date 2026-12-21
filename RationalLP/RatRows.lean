@@ -1,6 +1,14 @@
 -- SPDX-License-Identifier: Apache-2.0
-import RationalLP.StrictTime
-import RationalLP.Codec
+module
+
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Int.Binary
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat
+public import RationalLP.StrictTime
+public import RationalLP.Codec
+meta import RationalLP.StrictTime
+meta import RationalLP.Codec
+
+@[expose] public section
 
 /-!
 Clear denominators independently in each weak inequality. Include the

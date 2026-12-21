@@ -1,6 +1,6 @@
 {
   "challenge_module": "Challenge",
-  "solution_module": "Solution",
+  "solution_module": "StrongFace",
   "theorem_names": [
     "TriangleFreePublication.exact_bounded_incumbent_cone",
     "TriangleFreePublication.exact_real_incumbent_cone",
@@ -8,9 +8,26 @@
     "TriangleFreePublication.exact_optimization_with_real_prices",
     "TriangleFreePublication.exact_optimization_with_lp_programs",
     "TriangleFreePublication.exact_optimization_on_turing_machine",
-    "TriangleFreePublication.strong_separation_on_turing_machine"
+    "TriangleFreePublication.strong_separation_on_turing_machine",
+    "StrongFace.binary_reduction",
+    "StrongFace.graph_exposure",
+    "StrongFace.real_optimization",
+    "StrongFace.exact_real_reduction",
+    "StrongFace.graph_registers_rational",
+    "StrongFace.optimize_rational",
+    "StrongFace.Code.eval_cost",
+    "StrongFace.Code.size_compiled",
+    "StrongFace.compiled_reduction",
+    "StrongFace.solve_correct",
+    "StrongFace.solve_rational",
+    "StrongFace.clipped_registers",
+    "StrongFace.metered_graph_optimization"
   ],
-  "definition_names": [],
+  "definition_names": [
+    "StrongFace.controller",
+    "BitMatch.machine",
+    "StrongFace.Code.compiled"
+  ],
   "permitted_axioms": [
     "propext",
     "Quot.sound",

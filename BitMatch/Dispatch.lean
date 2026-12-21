@@ -1,5 +1,9 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.OuterSpec
+module
+
+public import BitMatch.OuterSpec
+
+@[expose] public section
 
 /-! A single uniform machine. The task bit is false for a matching
 and true for a 2-factor. Its running time includes decoding the input

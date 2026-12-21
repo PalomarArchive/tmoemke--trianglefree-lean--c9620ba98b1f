@@ -1,16 +1,20 @@
 -- SPDX-License-Identifier: Apache-2.0
+module
 
-import Cslib.Computability.Machines.Turing.MultiTape.Plumbing.Tidy.Defs
-import BitMatch.Theorem
-import BitMatch.StrongSeparation
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Rat.Cast.Order
-import Mathlib.Data.Nat.Bits
-import Solution.ScalarExtension
-import TriangleFree.QueryTime
-import TriangleFree.IndexSize
+
+public import Cslib.Computability.Machines.Turing.MultiTape.Plumbing.Tidy.Defs
+public import BitMatch.Theorem
+public import BitMatch.StrongSeparation
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Rat.Cast.Order
+public import Mathlib.Data.Nat.Bits
+public import Solution.ScalarExtension
+public import TriangleFree.QueryTime
+public import TriangleFree.IndexSize
+
+@[expose] public section
 
 /-! # Exact incumbent cones for triangle-free 2-matchings
 

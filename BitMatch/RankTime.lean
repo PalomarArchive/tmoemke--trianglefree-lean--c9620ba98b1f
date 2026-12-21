@@ -1,8 +1,14 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.RankLoop
-import RationalLP.RankTime
-import BitMatch.RankOracleSpec
-import BitMatch.Length
+module
+
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Int.Binary
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat
+public import BitMatch.RankLoop
+public import RationalLP.RankTime
+public import BitMatch.RankOracleSpec
+public import BitMatch.Length
+
+@[expose] public section
 
 /-! The guard after each integer update gives a polynomial bound on
 the persistent state even for malformed graph data. The proof of

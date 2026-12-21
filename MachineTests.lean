@@ -1,5 +1,8 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.Theorem
+module
+
+public import BitMatch.Theorem
+meta import BitMatch.Theorem
 
 /-!
 This file checks both tasks on the same input graph

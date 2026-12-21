@@ -1,9 +1,13 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.Cells
-import Mathlib.Data.List.FinRange
-import Mathlib.Data.List.OfFn
-import Mathlib.Data.List.ProdSigma
-import Mathlib.Data.Finset.Card
+module
+
+public import BitMatch.Cells
+public import Mathlib.Data.List.FinRange
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Data.List.ProdSigma
+public import Mathlib.Data.Finset.Card
+
+@[expose] public section
 
 /-! Canonical ordered representations of sets and products. The key
 point is that the bounded generator starts with a duplicate-free list.

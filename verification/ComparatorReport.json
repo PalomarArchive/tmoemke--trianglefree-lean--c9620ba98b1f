@@ -1,0 +1,47 @@
+{"version": "0.1.0",
+ "sandboxed": false,
+ "report":
+ {"resolve_dependencies":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "kernel_reports":
+  {"Lean default":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"}},
+  "export_solution":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "export_challenge":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "config":
+  {"theorem_names":
+   ["TriangleFreePublication.exact_bounded_incumbent_cone",
+    "TriangleFreePublication.exact_real_incumbent_cone",
+    "TriangleFreePublication.short_integral_prices",
+    "TriangleFreePublication.exact_optimization_with_real_prices",
+    "TriangleFreePublication.exact_optimization_with_lp_programs",
+    "TriangleFreePublication.exact_optimization_on_turing_machine",
+    "TriangleFreePublication.strong_separation_on_turing_machine",
+    "StrongFace.binary_reduction",
+    "StrongFace.graph_exposure",
+    "StrongFace.real_optimization",
+    "StrongFace.exact_real_reduction",
+    "StrongFace.graph_registers_rational",
+    "StrongFace.optimize_rational",
+    "StrongFace.Code.eval_cost",
+    "StrongFace.Code.size_compiled",
+    "StrongFace.compiled_reduction",
+    "StrongFace.solve_correct",
+    "StrongFace.solve_rational",
+    "StrongFace.clipped_registers",
+    "StrongFace.metered_graph_optimization"],
+   "solution_module": "StrongFace",
+   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+   "external_kernels": {},
+   "definition_names":
+   ["StrongFace.controller", "BitMatch.machine", "StrongFace.Code.compiled"],
+   "challenge_module": "PalomarCanonicale93240520e419ba8e49e0442.Challenge"},
+  "compare_statements":
+  {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "check_axioms": {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "build_solution": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "build_challenge":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"}},
+ "judgement": "accepted"}

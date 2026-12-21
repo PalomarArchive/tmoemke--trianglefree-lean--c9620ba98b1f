@@ -1,6 +1,12 @@
 -- SPDX-License-Identifier: Apache-2.0
-import RationalLP.RankLoop
-import RationalLP.RankMatrix
+module
+
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Int.Binary
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat
+public import RationalLP.RankLoop
+public import RationalLP.RankMatrix
+
+@[expose] public section
 
 /-! The length guard bounds the persistent state, including on malformed
 inputs. The caller supplies the row query and the two unary parameters. -/

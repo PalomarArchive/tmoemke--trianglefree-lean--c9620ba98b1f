@@ -1,5 +1,8 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.RankTime
+module
+
+public import BitMatch.RankTime
+meta import BitMatch.RankTime
 
 /-! Small exact tests for the separator, including its binary interface. -/
 namespace BitMatch.Rank.Regression

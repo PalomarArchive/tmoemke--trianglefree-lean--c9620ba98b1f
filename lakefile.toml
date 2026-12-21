@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 name = "trianglefree"
 version = "2.0.0"
-defaultTargets = ["RationalLP", "TriangleFree", "BitMatch", "Solution", "Protocol", "Manuscript", "LPTests", "MachineTests", "GraphTests", "GraphAudit"]
+defaultTargets = ["RationalLP", "TriangleFree", "BitMatch", "Solution", "Protocol", "Manuscript", "LPTests", "MachineTests", "GraphTests", "GraphAudit", "StrongFace"]
 
 [leanOptions]
 autoImplicit = false
@@ -14,45 +14,39 @@ rev = "f18cfe4f675c142f9502e3cc33191ad2d4212ee0"
 
 [[lean_lib]]
 name = "RationalLP"
-allowNonModules = true
 
 [[lean_lib]]
 name = "TriangleFree"
 
 [[lean_lib]]
 name = "BitMatch"
-allowNonModules = true
 
 [[lean_lib]]
 name = "Solution"
-allowNonModules = true
 
 [[lean_lib]]
 name = "Protocol"
-allowNonModules = true
 
 [[lean_lib]]
 name = "Manuscript"
 
 [[lean_lib]]
 name = "LPTests"
-allowNonModules = true
 
 [[lean_lib]]
 name = "MachineTests"
-allowNonModules = true
 
 [[lean_lib]]
 name = "GraphTests"
-allowNonModules = true
 
 [[lean_lib]]
 name = "GraphAudit"
-allowNonModules = true
+
+[[lean_lib]]
+name = "StrongFace"
 
 # Independent Challenge statements contain the comparator's deliberate holes.
 # No verification target imports them.
 [[lean_lib]]
 name = "Challenge"
 leanOptions = {warningAsError = false}
-allowNonModules = true

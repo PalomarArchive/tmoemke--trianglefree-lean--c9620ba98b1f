@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import RationalLP.Feasibility
-import TriangleFree.LpCorrect
+module
+
+public import RationalLP.Feasibility
+public import TriangleFree.LpCorrect
+
+@[expose] public section
 
 /-! The row interface of the graph proof, including zero-dimensional systems. -/
 namespace BitMatch

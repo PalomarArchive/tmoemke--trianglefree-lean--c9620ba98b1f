@@ -1,8 +1,12 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.ScreenBase
-import BitMatch.ScreenRange
-import BitMatch.CellsSpec
-import TriangleFree.FilterBase
+module
+
+public import BitMatch.ScreenBase
+public import BitMatch.ScreenRange
+public import BitMatch.CellsSpec
+public import TriangleFree.FilterBase
+
+@[expose] public section
 
 /-! Agreement of the indexed graph tables with the finite graph. -/
 namespace BitMatch.Scan

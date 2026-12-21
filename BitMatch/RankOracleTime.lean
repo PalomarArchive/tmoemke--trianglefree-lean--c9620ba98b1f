@@ -1,7 +1,12 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.RankOracleCore
-import BitMatch.Raw
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat.ListProd
+module
+
+public import BitMatch.RankOracleCore
+public import BitMatch.Raw
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Int.Binary
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat.ListProd
+
+@[expose] public section
 
 /-! Polynomial time for computing a strict row and preparing a new
 weighted instance. All lists have total semantics even if malformed. -/

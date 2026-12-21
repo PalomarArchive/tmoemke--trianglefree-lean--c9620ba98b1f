@@ -1,7 +1,11 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.Dispatch
-import BitMatch.Update
-import BitMatch.Screen
+module
+
+public import BitMatch.Dispatch
+public import BitMatch.Update
+public import BitMatch.Screen
+
+@[expose] public section
 
 /-!
 The graph, the prices, and a single task bit are the entire input.

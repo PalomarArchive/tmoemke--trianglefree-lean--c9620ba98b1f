@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.ScreenBase
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.EraseDupsBy
+module
+
+public import BitMatch.ScreenBase
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.EraseDupsBy
+
+@[expose] public section
 
 /-! Scan both colours by edge index. Every triangle is represented by its
 increasing list of vertices. Deduplication removes the six

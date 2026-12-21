@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import RationalLP.StrictRows
-import CslibFrontier.Foundations.LinearAlgebra.Matrix.BasicSolution
+module
+
+public import RationalLP.StrictRows
+public import CslibFrontier.Foundations.LinearAlgebra.Matrix.BasicSolution
+
+@[expose] public section
 
 /-! A single strict feasibility problem suffices for arbitrary weak
 inequalities. The extra coordinate is a positive common denominator.

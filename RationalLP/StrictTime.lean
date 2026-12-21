@@ -1,5 +1,11 @@
 -- SPDX-License-Identifier: Apache-2.0
-import RationalLP.StrictRows
+module
+
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Int.Binary
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat
+public import RationalLP.StrictRows
+
+@[expose] public section
 
 /-! The two bounds and the tilted rows are computed in binary. Only their
 bit length and the dimension are passed to the strict solver in unary. -/
@@ -8,7 +14,7 @@ open Turing.MultiTapeTM ComputableInPolyTime
 
 namespace Inequality
 
-private abbrev rowEnc := encList encIntBin
+abbrev rowEnc := encList encIntBin
 
 private theorem largest_time :
     ComputableInPolyTime largest (encList rowEnc) encNat :=

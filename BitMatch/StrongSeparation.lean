@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.RankTime
-import BitMatch.RankOracle
+module
+
+public import BitMatch.RankTime
+public import BitMatch.RankOracle
+
+@[expose] public section
 
 /-! A common polynomial bit bound for strong separation of the two real
 hulls. Only the test point is required to have a finite rational input.

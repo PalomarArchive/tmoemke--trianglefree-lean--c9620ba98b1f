@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.Decisions
-import BitMatch.QuerySpec
+module
+
+public import BitMatch.Decisions
+public import BitMatch.QuerySpec
+
+@[expose] public section
 
 /-! The adaptive face scan realizes the graph proof's recovery map. -/
 namespace BitMatch.Caller

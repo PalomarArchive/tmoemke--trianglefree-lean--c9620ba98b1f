@@ -1,7 +1,16 @@
 -- SPDX-License-Identifier: Apache-2.0
-import RationalLP.RankMatrixData
-import RationalLP.Codec
-import Mathlib.Data.Rat.Floor
+module
+
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Int.Binary
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat
+public import RationalLP.RankMatrixData
+public import RationalLP.Codec
+public import Mathlib.Data.Rat.Floor
+meta import RationalLP.RankMatrixData
+meta import RationalLP.Codec
+meta import Mathlib.Data.Rat.Floor
+
+@[expose] public section
 
 /-! Polynomial bit cost of one integer contraction and the transposed
 matrix product. The output sizes over many steps are bounded separately. -/
@@ -9,8 +18,8 @@ namespace RationalLP.Strict
 open Turing.MultiTapeTM ComputableInPolyTime
 
 abbrev stateEnc := encProd (encList (encList encIntBin)) (encList encIntBin)
-private abbrev rowEnc := encList encIntBin
-private abbrev arrayEnc := encList rowEnc
+abbrev rowEnc := encList encIntBin
+abbrev arrayEnc := encList rowEnc
 
 theorem start_time : ComputableInPolyTime start encUnary stateEnc := by
   have p := fst (encProd encUnary encUnary) encUnary

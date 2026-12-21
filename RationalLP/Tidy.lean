@@ -1,8 +1,12 @@
 -- SPDX-License-Identifier: Apache-2.0
-import Cslib.Computability.Encoding.Basic
-import CslibFrontier.Computability.Machines.Turing.MultiTape.PolyTime
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Combinators.TidyNormalForm
-import CslibFrontier.Foundations.Data.Nat.PolynomialBound.Closure
+module
+
+public import Cslib.Computability.Encoding.Basic
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.PolyTime
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Combinators.TidyNormalForm
+public import CslibFrontier.Foundations.Data.Nat.PolynomialBound.Closure
+
+@[expose] public section
 
 /-!
 A uniform machine for unframed bit strings can return all work tapes

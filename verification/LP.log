@@ -1,31 +1,5 @@
-Output directory: isolated-lp-build
 Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
-RationalLP modules: 21
-22 local modules, 24 direct external Lean imports
-[1/22] RationalLP.Tidy
-[2/22] RationalLP.RankCore
-[3/22] RationalLP.RankRound
-[4/22] RationalLP.RankMatrixData
-[5/22] RationalLP.RankSize
-[6/22] RationalLP.RankLimit
-[7/22] RationalLP.RankDet
-[8/22] RationalLP.RankCredit
-[9/22] RationalLP.RankBox
-[10/22] RationalLP.RankProgress
-[11/22] RationalLP.RankLoop
-[12/22] RationalLP.Codec
-[13/22] RationalLP.RankMatrix
-[14/22] RationalLP.RankTime
-[15/22] RationalLP.StrictRows
-[16/22] RationalLP.StrictTime
-[17/22] RationalLP.RatRows
-[18/22] RationalLP.StrictSpec
-[19/22] RationalLP.Feasibility
-[20/22] RationalLP.Machine
-[21/22] RationalLP
-[22/22] LPTests
 Audited 177 theorem declarations across 22 local modules
 'RationalLP.qfeas_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RationalLP.qfeas_time' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RationalLP.turing_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified RationalLP

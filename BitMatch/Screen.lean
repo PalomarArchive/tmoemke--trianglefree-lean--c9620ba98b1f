@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.ScreenGroup
-import BitMatch.ScreenShort
+module
+
+public import BitMatch.ScreenGroup
+public import BitMatch.ScreenShort
+
+@[expose] public section
 
 /-! A multitape program for the bounded transcript test. Edge and vertex
 indices are unary. Every constituent runs in polynomial time for each fixed

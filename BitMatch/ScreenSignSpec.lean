@@ -1,7 +1,11 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.ScreenSign
-import BitMatch.ScreenBaseSpec
-import TriangleFree.FilterSign
+module
+
+public import BitMatch.ScreenSign
+public import BitMatch.ScreenBaseSpec
+public import TriangleFree.FilterSign
+
+@[expose] public section
 
 /-! Indexed retrieval of entry labels agrees with the support order used
 in the graph proof, including slack positions and unused labels. -/

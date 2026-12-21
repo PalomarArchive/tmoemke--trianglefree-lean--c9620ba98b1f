@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import RationalLP.Feasibility
-import RationalLP.Tidy
+module
+
+public import RationalLP.Feasibility
+public import RationalLP.Tidy
+
+@[expose] public section
 
 /-!
 The bit interface for rational linear feasibility. The number of

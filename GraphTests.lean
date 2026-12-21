@@ -1,5 +1,8 @@
 -- SPDX-License-Identifier: Apache-2.0
-import TriangleFree
+module
+
+public import TriangleFree
+meta import TriangleFree
 
 /-! Executable sanity checks on small binary families. -/
 open TriangleFree

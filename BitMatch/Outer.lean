@@ -1,9 +1,14 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.Raw
-import BitMatch.SearchBounds
-import TriangleFree.Uniform
-import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat.Log
-import RationalLP.Tidy
+module
+
+public import BitMatch.Raw
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Encodings.Length
+public import BitMatch.SearchBounds
+public import TriangleFree.Uniform
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat.Log
+public import RationalLP.Tidy
+
+@[expose] public section
 
 /-!
 Run the normalized direction step for the uniform number of rounds.

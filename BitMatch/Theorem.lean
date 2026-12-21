@@ -1,9 +1,13 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.Machine
-import BitMatch.DenseSpec
-import BitMatch.ScreenSpec
-import BitMatch.Length
-import BitMatch.Regressions
+module
+
+public import BitMatch.Machine
+public import BitMatch.DenseSpec
+public import BitMatch.ScreenSpec
+public import BitMatch.Length
+public import BitMatch.Regressions
+
+@[expose] public section
 
 /-!
 # Weighted triangle-free 2-matchings and 2-factors in deterministic polynomial bit time

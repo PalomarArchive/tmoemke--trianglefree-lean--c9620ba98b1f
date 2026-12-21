@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.Outer
-import Mathlib.Tactic.Linarith
+module
+
+public import BitMatch.Outer
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! Exact length of the graph input, including a one-bit task selector.
 Vertex labels are unary. The binary cost of each reduced weight is counted

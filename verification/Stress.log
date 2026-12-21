@@ -1,0 +1,6 @@
+All checks passed for 7,070 exhaustive cases, one determinant test and 400 random cases.
+empty = 97
+tied optima = 3329
+passes = 7315
+pivots = 4388
+nonunit divisions = 3

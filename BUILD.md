@@ -1,7 +1,7 @@
-# Rebuilding version 2.0.0
+# Rebuilding the Lean proofs
 
 The graph proof, the rational linear feasibility algorithm and the
-machine proof are all included in this release. The public Lean
+machine proof are all included in this snapshot. The public Lean
 dependencies are pinned in [lake-manifest.json](lake-manifest.json).
 No other research repository is needed.
 
@@ -37,7 +37,7 @@ can be reused. It checks each dependency revision and rejects tracked
 changes. It stages the local source files and builds them directly with
 Lean, with automatic implicit variables disabled and warnings treated as
 errors. This includes the graph tests and audit, both sets of machine
-regressions, the public solution, and the two supplementary modules
+regressions, the public solution, the StrongFace extension, and the two supplementary modules
 [Protocol](Protocol.lean) and [Manuscript](Manuscript.lean).
 
 A final Lean check traverses the proof dependencies of every local
@@ -53,7 +53,7 @@ local axioms and any theorem that depends on axioms beyond `propext`,
   independent statement check,
 * `challenge/` with the isolated comparator specification.
 
-Success ends with `Verified RationalLP, triangle-free optimization and strong separation`.
+Success ends with `Verified RationalLP, triangle-free optimization, separation and StrongFace`.
 
 ## Rational LP only
 
@@ -66,23 +66,29 @@ without importing the graph or matching development. The public results
 are `RationalLP.qfeas_spec`, `RationalLP.qfeas_time` and
 `RationalLP.turing_machine`. Success ends with `Verified RationalLP`.
 
-## Independent statements
+## Statement comparison
 
-The [challenge](Challenge.lean) gives independent definitions and seven
-statements for comparison. Its seven deliberate `sorry` placeholders are
-confined to this file. No proof module imports it. The [solution](Solution.lean)
-proves all seven statements. The [comparison configuration](comparator.json)
-names the public theorems.
+The [configuration](comparator.json) pairs [Challenge.lean](Challenge.lean)
+with the proofs imported by [StrongFace.lean](StrongFace.lean). The
+challenge contains 20 theorem placeholders and three definition
+placeholders. No proof imports it. It is the only module compiled
+with warnings allowed.
 
-The full verifier compiles the challenge in isolation, separately from
-the proof. Only this step permits placeholder warnings. It then runs
-[compare.py](compare.py) on the two environments. To repeat the
-comparison directly in a Lake workspace, run
+The full verifier runs [compare.py](compare.py) on two temporary exports.
+It uses Lean 4.37's `Lake.Check.compareAt` and `Lake.Check.checkAxioms`
+to check the statements, their dependencies, the three implementation
+types and the permitted axioms. Allow approximately 0.5 GB of additional
+temporary disk space for the exports, on top of the build. To run the
+comparison in an existing Lake workspace, use
 
 ```sh
-lake build Challenge Solution
+lake build Challenge StrongFace
 python3 compare.py
 ```
+
+The [verification record](verification/README.md) describes the separate
+Lean kernel and con-ron replay. The full verifier compiles the proofs
+and compares their exports. It does not submit anything to Palomar.
 
 ## Other build options
 

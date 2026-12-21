@@ -1,7 +1,11 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.SearchRecover
-import TriangleFree.DigitsReply
-import TriangleFree.Factor
+module
+
+public import BitMatch.SearchRecover
+public import TriangleFree.DigitsReply
+public import TriangleFree.Factor
+
+@[expose] public section
 
 /-!
 The maximum of the normalized direction LP is attained at a normalized

@@ -1,5 +1,9 @@
 -- SPDX-License-Identifier: Apache-2.0
-import RationalLP.RankTime
+module
+
+public import RationalLP.RankTime
+
+@[expose] public section
 
 /-! Ordinary weak inequalities as a strict system in one extra variable.
 Use the small-solution and small-certificate bounds for the primal and

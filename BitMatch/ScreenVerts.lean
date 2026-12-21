@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BitMatch.CellsList
-import BitMatch.ScreenTime
+module
+
+public import BitMatch.CellsList
+public import BitMatch.ScreenTime
+
+@[expose] public section
 
 /-! Ordered vertex lists allow intersection sizes, degrees and signed sums
 to be computed without repeated terms even when the triangle table repeats. -/
