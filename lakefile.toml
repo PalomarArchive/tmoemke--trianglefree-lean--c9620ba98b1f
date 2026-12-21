@@ -1,33 +1,58 @@
 # SPDX-License-Identifier: Apache-2.0
 name = "trianglefree"
-version = "0.14.0"
-defaultTargets = ["TriangleFree", "Solution", "Protocol", "Manuscript"]
+version = "2.0.0"
+defaultTargets = ["RationalLP", "TriangleFree", "BitMatch", "Solution", "Protocol", "Manuscript", "LPTests", "MachineTests", "GraphTests", "GraphAudit"]
 
 [leanOptions]
 autoImplicit = false
 warningAsError = true
 
 [[require]]
-name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+name = "cslib-frontier"
+git = "https://github.com/cslib-community/cslib-frontier.git"
+rev = "f18cfe4f675c142f9502e3cc33191ad2d4212ee0"
+
+[[lean_lib]]
+name = "RationalLP"
+allowNonModules = true
 
 [[lean_lib]]
 name = "TriangleFree"
 
 [[lean_lib]]
-name = "Challenge"
-roots = ["Challenge"]
-leanOptions = { warningAsError = false }
+name = "BitMatch"
+allowNonModules = true
 
 [[lean_lib]]
 name = "Solution"
-roots = ["Solution"]
+allowNonModules = true
 
 [[lean_lib]]
 name = "Protocol"
-roots = ["Protocol"]
+allowNonModules = true
 
 [[lean_lib]]
 name = "Manuscript"
-roots = ["Manuscript"]
+
+[[lean_lib]]
+name = "LPTests"
+allowNonModules = true
+
+[[lean_lib]]
+name = "MachineTests"
+allowNonModules = true
+
+[[lean_lib]]
+name = "GraphTests"
+allowNonModules = true
+
+[[lean_lib]]
+name = "GraphAudit"
+allowNonModules = true
+
+# Independent Challenge statements contain the comparator's deliberate holes.
+# No verification target imports them.
+[[lean_lib]]
+name = "Challenge"
+leanOptions = {warningAsError = false}
+allowNonModules = true

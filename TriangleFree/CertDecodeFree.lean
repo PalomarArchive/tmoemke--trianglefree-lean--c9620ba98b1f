@@ -64,7 +64,7 @@ theorem GateExposure.freedom (ex : Z.GateExposure v (π v)) :
     fun L => this _ L le_rfl
   intro b
   induction b using Nat.strong_induction_on with
-  | h b ih =>
+  | ind b ih =>
     intro L hb X Y k T r B step keys tail single ready top s hs off out
     obtain ⟨E,sub,he,unique⟩ := expose L B ready top ⟨_,keys _ hs,out⟩
     have more := Finset.card_lt_card sub

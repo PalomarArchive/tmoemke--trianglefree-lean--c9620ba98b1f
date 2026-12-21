@@ -17,25 +17,24 @@ open Finset Query Counted
 variable {n m k : ℕ} (G : Graph n m)
 set_option synthInstance.maxSize 1024
 
-def filterBudget (n m k : ℕ) :=
-  8*k^3 + 8*k^3 + k*(6*(m+2)+2+k*(2*m)) + k*(m*(m*(2*n^3))) + 2^(k*k)*(2*m^3)
+def filterBudget (m k : ℕ) :=
+  8*k^3 + 8*k^3 + k*(6*(m+2)+2+k*(2*m))
 
 def buildBudget (n m k : ℕ) :=
   (8*26245*26244^(2*k)) * (n+m+1)^(10*k+5) +
-    26244^k * (n+m+1)^(5*k) * (filterBudget n m k + (shortBudget n + groupBudget n m k))
+    26244^k * (n+m+1)^(5*k) * (filterBudget m k + (n^3 + groupBudget n m k))
 
 def buildCandidates (k : ℕ) (M : Word m) :=
   (Table.fin n).comparisons (starTable m) (G.starSpec (G.Screen M)) M k (G.accept M) +
   ((∑ t ∈ filterCells n m k, (sideTriples t.val (fun a => a.1) +
-      sideTriples t.val (fun a => a.2.1) + signPositions t.val +
-      G.squareTests M t.val + G.splitTriples M t.val)) +
-    ∑ t ∈ filterCells n m k, (G.shortPositions M (scanN t.val) + G.groupPositions M t.val))
+      sideTriples t.val (fun a => a.2.1) + signPositions t.val)) +
+    ∑ t ∈ filterCells n m k, (tipPositions n + G.groupPositions M t.val))
 
 theorem buildCandidates_bound (M : Word m) (hk : 0 < k) :
     G.buildCandidates k M ≤ buildBudget n m k := by
   rw [buildBudget,mul_add]
   exact Nat.add_le_add (G.indexedComparisons_poly M (G.accept M) hk)
-    (Nat.add_le_add (G.filter_candidates M k) (G.inspection_candidates M k))
+    (Nat.add_le_add (filter_candidates n m k) (G.inspection_candidates M k))
 
 def callCandidates (k : ℕ) : Call m → ℕ
   | .sectionLP M => G.buildCandidates k M

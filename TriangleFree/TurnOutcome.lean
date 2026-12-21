@@ -14,7 +14,7 @@ variable {n m k : ℕ} {G : Graph n m} {M : Word m} {w : Vec m}
     {D : Panel n} {Z : D.State} {L : D.Layout G w}
 
 theorem Removed.nonpos (done : G.Removed M w T) (hm : G.Feasible M)
-    (ne : T.Nonempty) (f : G.PricedForest M w T) (hk : 3391 ≤ k)
+    (ne : T.Nonempty) (f : G.PricedForest M w T) (hk : 462 ≤ k)
     {P : Law (Fin n) (Star m) k} (sound : Sound (G.starSpec (G.Screen M)) P) :
     dot w (gain (G.starSpec (G.Screen M)) M P.mass) ≤ 0 := by
   obtain ⟨_,_,_,ok,works⟩ := done.plan hm ne f
@@ -24,7 +24,7 @@ theorem Removed.nonpos (done : G.Removed M w T) (hm : G.Feasible M)
 /-- An obstruction requires a shared edge in *every* nonempty
 ready priced family for this objective, even if the underlying graph
 has many other triangles. No choice of path admits the reduced data. -/
-theorem Violation.overlap (bad : G.Violation k M) (hk : 3391 ≤ k) :
+theorem Violation.overlap (bad : G.Violation k M) (hk : 462 ≤ k) :
     ∃ w, G.Critical k M w ∧
       ∀ T : Finset G.Page, T.Nonempty → (Model.mk (vacuous n) T w).Ready →
         G.PricedForest M w T →
@@ -39,7 +39,7 @@ theorem Violation.overlap (bad : G.Violation k M) (hk : 3391 ≤ k) :
 /-- One successful choice per critical objective suffices. Obligations
 are restricted to overlapping families and inside those families to
 the gates and coordinates removed by books. -/
-theorem exact_of_removed (hm : G.Feasible M) (hk : 3391 ≤ k)
+theorem exact_of_removed (hm : G.Feasible M) (hk : 462 ≤ k)
     (choose : ∀ w, G.Critical k M w →
       ∃ T : Finset G.Page, T.Nonempty ∧ (Model.mk (vacuous n) T w).Ready ∧
         G.PricedForest M w T ∧ (¬(atGraph G w T).Separated → G.Removed M w T)) :
@@ -57,7 +57,7 @@ theorem exact_of_removed (hm : G.Feasible M) (hk : 3391 ≤ k)
 
 /-- Unbounded size and degree, with arbitrary sharing of vertices.
 The hypothesis here is disjointness of triangle *edges*. -/
-theorem exact_of_disjoint_pages (hm : G.Feasible M) (hk : 3391 ≤ k)
+theorem exact_of_disjoint_pages (hm : G.Feasible M) (hk : 462 ≤ k)
     (dis : ∀ P Q : G.Page, P ≠ Q → Disjoint P.val Q.val) :
     Exact G.family M (G.cone M (G.system k M)) ∧ G.ProfileTest k M ∧
       Exact G.family M (G.cone M (G.profileSystem k M)) := by

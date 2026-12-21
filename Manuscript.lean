@@ -104,13 +104,7 @@ the size of the record and no condition that the first copies differ. -/
 theorem all_restrictions (hm : G.Feasible M) (hb : G.DoubleFeasible B)
     (hi : Indecomposable G.doubleFamily (G.double M) B) :
     ∃ tags, ∀ s, Reports (G.encodeStar hb tags) s → G.starOK s ∧ G.Screen M s := by
-  have rigid := G.rigid_of_double (G.double_feasible hm) hb hi
-  rw [first_double] at rigid
-  obtain ⟨tags,replay,legal⟩ := G.first_replay hm hb hi
-  refine ⟨tags,fun s r => ⟨G.encode_ok hb tags r,?_⟩⟩
-  obtain ⟨net,pairs⟩ := G.first_tests hb tags replay r
-  exact ⟨legal s r,G.short_encode hm hb rigid tags r,
-    G.innerRigid_encode hm hb rigid tags r,G.paired_encode hm hb rigid tags r,
-    net,G.zeroOK_encode hb tags replay r,pairs⟩
+  obtain ⟨tags,h⟩ := G.screen_reports hm hb hi
+  exact ⟨tags,fun s r => ⟨G.encode_ok hb tags r,h s r⟩⟩
 
 end TriangleFree.Graph

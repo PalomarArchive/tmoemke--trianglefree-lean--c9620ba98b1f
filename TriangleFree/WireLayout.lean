@@ -17,7 +17,7 @@ at each gate. All three are chosen before the local records. -/
 structure Layout (D : Panel q) (G : Graph n m) (w : Vec m) where
   B : D.I → Finset (Fin n)
   C : D.I → Finset (Fin n)
-  bd : ∀ i, 5*(B i).card + (C i).card ≤ 10
+  bd : ∀ i, 77 * (B i).card + 25 * (C i).card ≤ 154
   coeff : D.I → Vec m
   total : ∀ e, ∑ i, coeff i e = w e
   cover : ∀ i e, coeff i e ≠ 0 → (G.edge e).1 ∈ B i ∪ C i ∨ (G.edge e).2 ∈ B i ∪ C i

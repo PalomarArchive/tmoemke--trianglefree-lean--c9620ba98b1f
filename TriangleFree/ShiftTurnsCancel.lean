@@ -2,6 +2,7 @@
 module
 
 public import TriangleFree.ShiftTurnsBase
+import Mathlib.Algebra.BigOperators.Pi
 
 @[expose] public section
 
@@ -55,7 +56,7 @@ theorem integral (G : Graph n m) (X Y : Word m) (U : Finset (Fin m)) (i : Fin n)
       ((if X e then 1 else 0) - (if Y e then 1 else 0)), ?_⟩
     simp [edgeShift,incidence,bit,apply_ite Int.cast]
   choose t ht using ex
-  exact ⟨∑ e ∈ U, t e, by simp only [sum_apply,ht,Int.cast_sum]⟩
+  exact ⟨∑ e ∈ U, t e, by simp only [Finset.sum_apply,ht,Int.cast_sum]⟩
 
 theorem short (h : G.Guard X Y E R) (cost : charge G R U ≤ 2) :
     Forest.Step (∑ e ∈ U, G.edgeShift X Y e) := by
@@ -63,7 +64,7 @@ theorem short (h : G.Guard X Y E R) (cost : charge G R U ≤ 2) :
   rw [charge,sum_comm (s := U)]
   apply sum_le_sum
   intro i _
-  rw [sum_apply,← sub_zero (∑ e ∈ U, G.edgeShift X Y e i),← h.cancel U i,← sum_sub_distrib]
+  rw [Finset.sum_apply,← sub_zero (∑ e ∈ U, G.edgeShift X Y e i),← h.cancel U i,← sum_sub_distrib]
   exact (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun e _ => h.residue U e i)
 
 end

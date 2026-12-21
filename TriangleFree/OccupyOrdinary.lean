@@ -32,11 +32,11 @@ theorem ordinary {n m : ℕ} (G : Graph n m) (T : Finset G.Page) (w : Vec m)
   refine ⟨↥B,inferInstance,d,c,h.total,fun i => h.small _ i.property,h.even,?_,?_,?_⟩
   · intro v hv i
     unfold d
-    rw [sum_apply]
+    rw [Finset.sum_apply]
     exact sum_nonpos fun e _ => mark_nonpos (lx v hv) Y e
   · intro v hv i
     unfold d
-    rw [sum_apply]
+    rw [Finset.sum_apply]
     exact sum_nonneg fun e _ => mark_nonneg (ly v hv) X e
   intro D E agree
   refine ⟨_,_,(chosen_safe h D).1,(chosen_safe h E).2,?_,?_,?_,?_,?_,?_⟩

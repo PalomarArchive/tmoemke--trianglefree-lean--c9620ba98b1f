@@ -15,7 +15,7 @@ gate names in these fields. -/
 structure Charts (P : Panel k) (G : Graph n m) (M : Word m) (w : Vec m) where
   B : P.I → Finset (Fin n)
   C : P.I → Finset (Fin n)
-  bd : ∀ i, 5*(B i).card + (C i).card ≤ 10
+  bd : ∀ i, 77 * (B i).card + 25 * (C i).card ≤ 154
   see : P.I → P.Pin → Prop
   signal : P.I → Transcript n m → P.Pin → ℚ
   reader : P.Pin → P.I

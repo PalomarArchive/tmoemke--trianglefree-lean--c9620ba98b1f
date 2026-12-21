@@ -22,7 +22,7 @@ theorem PricedForest.removed_of_step (f : G.PricedForest M w T) (hm : G.Feasible
 
 /-- All interactions between different cuts have been discharged.
 Only the single-step condition refers to gates removed at a book. -/
-theorem exact_of_step (hm : G.Feasible M) (hk : 3391 ≤ k)
+theorem exact_of_step (hm : G.Feasible M) (hk : 462 ≤ k)
     (step : ∀ W : G.TurnRule M, Assembly.StepCheck W) :
     Exact G.family M (G.cone M (G.system k M)) ∧ G.ProfileTest k M ∧
       Exact G.family M (G.cone M (G.profileSystem k M)) := by

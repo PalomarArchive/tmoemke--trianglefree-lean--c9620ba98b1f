@@ -101,7 +101,7 @@ theorem bundle_holds (L : ι → Lift m d r) (y : Vec m)
     · intro i j
       simpa only [edge,aux,Query.dot_zero,zero_add,dot_add,dot_place] using h (.inl (i,j))
     · funext e
-      rw [sum_apply]
+      rw [Finset.sum_apply]
       apply le_antisymm
       · simpa only [edge,aux,Query.dot_δ,Query.dot_neg,Query.dot_sum,
           Function.comp_apply,← sub_eq_add_neg,sub_nonpos] using h (.inr (.inl e))
@@ -109,8 +109,8 @@ theorem bundle_holds (L : ι → Lift m d r) (y : Vec m)
           Function.comp_apply,neg_add_eq_sub,sub_nonpos] using h (.inr (.inr e))
   · rintro ⟨h,rfl⟩ (⟨i,j⟩|e|e)
     · simpa only [edge,aux,Query.dot_zero,zero_add,dot_add,dot_place] using h i j
-    · simp [edge,aux,Query.dot_sum,sum_apply]
-    · simp [edge,aux,Query.dot_sum,sum_apply]
+    · simp [edge,aux,Query.dot_sum,Finset.sum_apply]
+    · simp [edge,aux,Query.dot_sum,Finset.sum_apply]
 
 theorem bundle_iff (L : ι → Lift m d r) (y : Vec m) :
     (bundle L).Projects y ↔

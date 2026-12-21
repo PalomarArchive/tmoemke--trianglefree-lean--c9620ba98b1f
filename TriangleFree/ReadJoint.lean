@@ -39,22 +39,22 @@ theorem Completed.oriented (c : G.Completed M U V s z) (hv : v ∈ G.centers M (
   exact mem_insert_of_mem (mem_union_right _ (mem_biUnion.mpr ⟨A,ha,hi⟩))
 
 variable (hm : G.Feasible M) (sound : Sound (G.starSpec (G.Screen M)) L)
-    (hk : 3391 ≤ k)
+    (hk : 462 ≤ k)
 include hm sound hk
 
 theorem chart_joint {U' V' : Finset (Fin n)} {x y : Record (Fin n) (Star m)}
-    (left : 5*U.card + V.card ≤ 10) (right : 5*U'.card + V'.card ≤ 10)
+    (left : 77 * U.card + 25 * V.card ≤ 154) (right : 77 * U'.card + 25 * V'.card ≤ 154)
     (sz : z.card ≤ k) (pos : 0 < L.mass z)
-    (a : (G.chart M U V 1130).Reports x z) (b : (G.chart M U' V' 1130).Reports y z) :
-    ∃ r ⊆ z, r.card ≤ 2260 ∧ 0 < L.mass r ∧ G.Completed M U V x r ∧ G.Completed M U' V' y r := by
+    (a : (G.chart M U V 154).Reports x z) (b : (G.chart M U' V' 154).Reports y z) :
+    ∃ r ⊆ z, r.card ≤ 308 ∧ 0 < L.mass r ∧ G.Completed M U V x r ∧ G.Completed M U' V' y r := by
   obtain ⟨r,sub,t,p,aa,bb⟩ := a.small_pair b (G.chart_depth ..) (G.chart_depth ..) sz pos
   exact ⟨r,sub,t,p,G.chart_complete hm sound (by omega) p (by omega) aa,
                    G.chart_complete hm sound (by omega) p (by omega) bb⟩
 
 theorem chart_local_agree {U' V' : Finset (Fin n)} {x y : Record (Fin n) (Star m)}
-    (left : 5*U.card + V.card ≤ 10) (right : 5*U'.card + V'.card ≤ 10)
+    (left : 77 * U.card + 25 * V.card ≤ 154) (right : 77 * U'.card + 25 * V'.card ≤ 154)
     (sz : z.card ≤ k) (pos : 0 < L.mass z)
-    (a : (G.chart M U V 1130).Reports x z) (b : (G.chart M U' V' 1130).Reports y z)
+    (a : (G.chart M U V 154).Reports x z) (b : (G.chart M U' V' 154).Reports y z)
     (vx : v ∈ G.centers M (reported x) U V) (vy : v ∈ G.centers M (reported y) U' V') :
     G.localStars M v x = G.localStars M v y := by
   obtain ⟨_,_,_,_,c,h⟩ := chart_joint hm sound hk left right sz pos a b
@@ -62,10 +62,10 @@ theorem chart_local_agree {U' V' : Finset (Fin n)} {x y : Record (Fin n) (Star m
 
 /-- All functions of a common center's completed stars have identical
 conditional integrals, including on histories of zero mass. -/
-theorem chart_conditional (left : 5*U.card + V.card ≤ 10) (hv : v ∈ U ∪ V)
-    (small : s.card ≤ 1130) (f : Record (Fin n) (Star m) → ℚ) :
-    (G.chart M U V 1130).act (f ∘ G.localStars M v) L.mass s =
-    (G.chart M ∅ {v} 1130).act (f ∘ G.localStars M v) L.mass s := by
+theorem chart_conditional (left : 77 * U.card + 25 * V.card ≤ 154) (hv : v ∈ U ∪ V)
+    (small : s.card ≤ 154) (f : Record (Fin n) (Star m) → ℚ) :
+    (G.chart M U V 154).act (f ∘ G.localStars M v) L.mass s =
+    (G.chart M ∅ {v} 154).act (f ∘ G.localStars M v) L.mass s := by
   apply after_record L small (G.chart_depth ..) (G.chart_depth ..) (by omega)
   intro z hz pos x y a b
   exact congrArg f (chart_local_agree hm sound hk left (by simp) (by omega) pos a b

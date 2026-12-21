@@ -98,9 +98,9 @@ theorem entriesAux_eq (C : Table (Cell V A k)) (Y : Table A) (D : Spec V A m)
     · exact point_eq _ _ _
   · simp only [entriesAux,aux,marginal,asSet_eq]
     split
-    · simp only [Pi.smul_apply,Pi.sub_apply,sum_apply,point_eq]
+    · simp only [Pi.smul_apply,Pi.sub_apply,Finset.sum_apply,point_eq]
     · rfl
-  · simp only [entriesAux,aux,output,asSet_eq,Pi.neg_apply,Pi.smul_apply,sum_apply,point_eq]
+  · simp only [entriesAux,aux,output,asSet_eq,Pi.neg_apply,Pi.smul_apply,Finset.sum_apply,point_eq]
 
 theorem matrix_reindex (X : Table V) (Y : Table A) (D : Spec V A m) (M : Word m)
     {accept : Finset (V × A) → Bool}

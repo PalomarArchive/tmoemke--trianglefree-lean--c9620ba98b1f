@@ -21,13 +21,13 @@ def PointwiseBooks (G : Graph n m) (M : Word m) : Prop :=
       ∃ (g j : ℕ) (D : G.ChartPlan M w g j), D.Consistent ∧ ∀ i, D.Local i
 
 theorem PointwiseBooks.compares (h : G.PointwiseBooks M) (hm : G.Feasible M)
-    (hk : 3391 ≤ k) : G.ComparesBooks M k 1130 (by omega) := by
+    (hk : 462 ≤ k) : G.ComparesBooks M k 154 (by omega) := by
   intro w T B r rep _ ne ready forest path L sound
   obtain ⟨_,_,_,ok,localData⟩ := h w T B r rep ne ready forest path
   exact ok.certificate hm sound hk _ localData
 
 theorem PointwiseBooks.exact (h : G.PointwiseBooks M) (hm : G.Feasible M)
-    (hk : 3391 ≤ k) :
+    (hk : 462 ≤ k) :
     Exact G.family M (G.cone M (G.system k M)) ∧ G.ProfileTest k M ∧
       Exact G.family M (G.cone M (G.profileSystem k M)) :=
   exact_from_books hm (by omega) (h.compares hm hk)

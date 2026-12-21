@@ -12,10 +12,10 @@ open scoped Classical
 variable {n m k g r : ℕ} {G : Graph n m} {M : Word m} {w : Vec m}
     {L : Law (Fin n) (Star m) k} {D : G.ChartPlan M w g r}
     (ok : D.Consistent) (hm : G.Feasible M)
-    (sound : Sound (G.starSpec (G.Screen M)) L) (hk : 3391 ≤ k)
+    (sound : Sound (G.starSpec (G.Screen M)) L) (hk : 462 ≤ k)
 
 include ok hm sound hk
-variable (budget : 3*1130 < k)
+variable (budget : 3*154 ≤ k)
 
 theorem Consistent.supply [Nonempty (Fin g)] {v : Fin g} (h : D.Local v) :
     ((ok.readers hm sound hk).observe budget).Witness D.S D.A D.F (D.price L) v ∨
@@ -50,7 +50,7 @@ theorem Consistent.supply [Nonempty (Fin g)] {v : Fin g} (h : D.Local v) :
       (fun x hx => pays x (pos x hx)))
 
 theorem Consistent.certificate (localData : ∀ i, D.Local i) :
-    Nonempty (G.BookComparison M w L 1130 budget) := by
+    Nonempty (G.BookComparison M w L 154 budget) := by
   let := D.inhabited
   exact ⟨{ gates := g
            arity := r

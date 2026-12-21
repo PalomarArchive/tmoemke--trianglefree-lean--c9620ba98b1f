@@ -31,15 +31,15 @@ theorem scanN_eq : scanN s = reported s := by
   · rintro ⟨v,a,ha,h⟩
     exact ⟨(v,a),ha,h⟩
 
-def scanM (M : Word m) : Word m := fun e =>
-  if (G.edge e).1 ∈ queries s ∨ (G.edge e).2 ∈ queries s then M e else false
+/-- Verify a full word independently of the transcript. -/
+def checkWord (U : Word m) : Bool :=
+  decide ((∀ v, G.degree U v ≤ 2) ∧ ∀ i j k,
+    ((G.edge i).1 = (G.edge j).1 ∧ (G.edge i).2 = (G.edge k).1 ∧
+     (G.edge j).2 = (G.edge k).2) → U i = true → U j = true → U k = false)
 
-theorem scanM_eq (M : Word m) : G.scanM s M = G.innerView s M := by
-  funext e
-  classical
-  unfold scanM innerView
-  apply ite_congr _ (fun _ => rfl) (fun _ => rfl)
-  simp only [innerTouch, mem_queries]
+theorem checkWord_iff (U : Word m) : G.checkWord U = true ↔ G.Feasible U := by
+  rw [checkWord, decide_eq_true_eq]
+  rfl
 
 /-- Quantify over the supplied data even when a full `Fintype` instance exists. -/
 def scanAll {α : Type} (t : Finset α) (f : α → Bool) : Bool :=

@@ -41,7 +41,7 @@ theorem branch (shape : LocalShape S F f t a)
     ∃ B, MaxWord S K B ∧ f B = f A ∧ z B ∧ p.1 B = r := by
   generalize size : t.keys.card = n
   induction n using Nat.strong_induction_on generalizing t F h f a A i p z with
-  | h n ih =>
+  | ind n ih =>
     obtain ⟨g,u,b,s,rfl,rfl,rfl,below,_,_,child⟩ := shape.strip i ⟨p,z,path⟩
     let G := fun U => F U - a s.i * asScalar (s.project (g U) s.i)
     let d := fun V => h (s.project V) + a s.i * asScalar (s.project V s.i)

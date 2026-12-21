@@ -11,25 +11,25 @@ open scoped Classical
 variable {n m k g r : ℕ} {G : Graph n m} {M : Word m} {w : Vec m}
     {L : Law (Fin n) (Star m) k} {D : G.ChartPlan M w g r}
     (ok : D.Consistent) (hm : G.Feasible M)
-    (sound : Sound (G.starSpec (G.Screen M)) L) (hk : 3391 ≤ k)
+    (sound : Sound (G.starSpec (G.Screen M)) L) (hk : 462 ≤ k)
 
 include sound hk in
-theorem admissible {z : Transcript n m} (size : z.card ≤ 2260) (pos : 0 < L.mass z) :
+theorem admissible {z : Transcript n m} (size : z.card ≤ 308) (pos : 0 < L.mass z) :
     G.Admissible M z :=
   ⟨size,L.coherent_positive (by omega) pos,(sound _ (by omega) pos).1,
     G.report_ok sound (by omega) pos,(sound _ (by omega) pos).2⟩
 
 include hm sound hk in
-theorem sees_of_reports {i : Fin g} {x z : Transcript n m} (size : z.card ≤ 2260)
-    (pos : 0 < L.mass z) (r : (G.chart M (D.B i) (D.C i) 1130).Reports x z) :
+theorem sees_of_reports {i : Fin g} {x z : Transcript n m} (size : z.card ≤ 308)
+    (pos : 0 < L.mass z) (r : (G.chart M (D.B i) (D.C i) 154).Reports x z) :
     D.Sees i x z := by
   have := D.bd i
   exact G.chart_complete hm sound (by omega) pos (by omega) r
 
 include ok hm sound hk
 
-noncomputable def Consistent.readers : Readers D.W L 1130 (Fin g) (Transcript n m) where
-  tree i := G.chart M (D.B i) (D.C i) 1130
+noncomputable def Consistent.readers : Readers D.W L 154 (Fin g) (Transcript n m) where
+  tree i := G.chart M (D.B i) (D.C i) 154
   depth _ := G.chart_depth ..
   see := D.see
   signal := D.signal
@@ -45,7 +45,7 @@ noncomputable def Consistent.readers : Readers D.W L 1130 (Fin g) (Transcript n 
     (sees_of_reports hm sound hk sz pos a) (sees_of_reports hm sound hk sz pos b)
 
 noncomputable def price (D : G.ChartPlan M w g r) (L : Law (Fin n) (Star m) k) (v : Fin g) : ℚ :=
-  (G.chart M (D.B v) (D.C v) 1130).act (D.credit v) L.mass ∅
+  (G.chart M (D.B v) (D.C v) 154).act (D.credit v) L.mass ∅
 
 theorem Consistent.total_bound :
     dot w (gain (G.starSpec (G.Screen M)) M L.mass) ≤ ∑ v, D.price L v :=
@@ -53,7 +53,7 @@ theorem Consistent.total_bound :
     (fun z sz pos i x c => ok.pay i x ⟨z,admissible sound hk sz pos,c⟩)
     (fun z sz pos => ok.reverse z (admissible sound hk sz pos))
 
-variable (budget : 3*1130 < k)
+variable (budget : 3*154 ≤ k)
 theorem Consistent.price_eq (v : Fin g) :
     D.price L v = ∑ x, ((ok.readers hm sound hk).observe budget).mass v x * D.credit v x :=
   act_split _ _ _ _

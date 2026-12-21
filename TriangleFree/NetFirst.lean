@@ -63,16 +63,4 @@ theorem first_cases (e : DLink n m) :
     · exact .inl (G.first_trivial M N rfl)
   · exact .inl (G.first_trivial M N rfl)
 
-theorem first_singleton (i : Fin m)
-    (no : ¬∃ A, Tri (G.unionAdj (first M) (first N)) A ∧
-      (G.edge i).1 ∈ A ∧ (G.edge i).2 ∈ A) :
-    ∀ e, G.firstPartition M N e = G.firstPartition M N (.inl (false,i)) → e = .inl (false,i) := by
-  apply G.first_trivial M N
-  rw [firstPartition,partitionNet]
-  split
-  · rename_i h
-    obtain ⟨_,_,_,A,g,x,y⟩ := h
-    exact (no ⟨A,g.end_tri,x,y⟩).elim
-  · rfl
-
 end TriangleFree.Graph

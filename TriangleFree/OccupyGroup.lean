@@ -28,7 +28,7 @@ private theorem balanced_sum (h : Columns r s X Y d tag)
   choose t ht using (show ∀ i, ∃ t : ℤ, (∑ v, d i v) + ((tag i).card : ℚ) = 2 * (t : ℚ)
     from h.even hr hs)
   refine ⟨∑ i ∈ U, t i,?_⟩
-  simp only [sum_apply]
+  simp only [Finset.sum_apply]
   rw [tag_count h,sum_comm,Nat.cast_sum,← sum_add_distrib,Int.cast_sum,mul_sum]
   exact sum_congr rfl fun i _ => ht i
 
@@ -36,7 +36,7 @@ private theorem visible (h : Columns r s X Y d tag) {v : Fin n} {U : Finset ι}
     {i : ι} (sat : r v = 2 ∨ s v = 2) (hi : i ∈ U) (active : d i v ≠ 0) :
     (∑ j ∈ U, d j) v ≠ 0 := by
   classical
-  rw [sum_apply,← sum_erase_add _ _ hi]
+  rw [Finset.sum_apply,← sum_erase_add _ _ hi]
   rcases sat with left|right
   · have a := h.left v left
     have one : d i v < 0 := lt_of_le_of_ne (a i) active
@@ -100,11 +100,11 @@ theorem group (h : Columns r s X Y d tag) (o : Decode P r s x y S F X Y d tag c)
   · exact fun hr hs U => balanced_sum h hr hs U.val
   · intro v sat U
     unfold e
-    rw [sum_apply]
+    rw [Finset.sum_apply]
     exact sum_nonpos fun i _ => h.left v sat i
   · intro v sat U
     unfold e
-    rw [sum_apply]
+    rw [Finset.sum_apply]
     exact sum_nonneg fun i _ => h.right v sat i
   · intro D
     have sub : D.image Subtype.val ⊆ B := by

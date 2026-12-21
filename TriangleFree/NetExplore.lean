@@ -37,14 +37,14 @@ theorem component_grows {u v : Finset (Fin n × Star m)} (h : u ⊆ v)
 
 variable (hm : G.Feasible M) (sound : Sound (G.starSpec test) P)
     (short : ∀ t, test t → G.Short M (reported t)) (pos : 0 < P.mass s)
-    (budget : s.card + 57 < k) (tri : Tri (G.unionAdj M (reported s)) A)
+    (budget : s.card + 13 < k) (tri : Tri (G.unionAdj M (reported s)) A)
 include hm sound short pos budget tri
 
 theorem explore_induction (Goal : StarTest n m)
-    (leaves : ∀ t, s ⊆ t → t.card ≤ s.card + 57 → 0 < P.mass t →
+    (leaves : ∀ t, s ⊆ t → t.card ≤ s.card + 13 → 0 < P.mass t →
       Tri (G.unionAdj M (reported t)) A →
       (∀ v ∈ component (G.unionAdj M (reported t)) A, innerQuery t v) → Goal t)
-    (step : ∀ t, s ⊆ t → t.card < s.card + 57 → 0 < P.mass t →
+    (step : ∀ t, s ⊆ t → t.card < s.card + 13 → 0 < P.mass t →
       Tri (G.unionAdj M (reported t)) A →
       ∀ v ∈ component (G.unionAdj M (reported t)) A, ¬ innerQuery t v →
       (∀ a, 0 < P.mass (insert (v,a) t) → Goal (insert (v,a) t)) → Goal t) :
@@ -53,16 +53,16 @@ theorem explore_induction (Goal : StarTest n m)
   let H (t : Finset (Fin n × Star m)) := (C t).filter (innerQuery t)
   have aux (d : ℕ) (t : Finset (Fin n × Star m)) (st : s ⊆ t)
       (mass : 0 < P.mass t) (a : Tri (G.unionAdj M (reported t)) A)
-      (time : t.card ≤ s.card + 57) (used : t.card ≤ s.card + (H t).card)
-      (fuel : 57 ≤ d + (H t).card) : Goal t := by
+      (time : t.card ≤ s.card + 13) (used : t.card ≤ s.card + (H t).card)
+      (fuel : 13 ≤ d + (H t).card) : Goal t := by
     induction d using Nat.strong_induction_on generalizing t with
-    | h d ih =>
+    | ind d ih =>
       by_cases done : ∀ v ∈ C t, innerQuery t v
       · exact leaves t st time mass a done
       push Not at done
       obtain ⟨v,hv,nv⟩ := done
       have tk := time.trans_lt budget
-      have bound : (C t).card ≤ 57 :=
+      have bound : (C t).card ≤ 13 :=
         (short t (sound t tk.le mass).2).bound hm (G.report_ok sound tk mass) a
       have strict : (H t).card < (C t).card := card_lt_card
         ⟨filter_subset _ _,fun h => nv (mem_filter.mp (h hv)).2⟩
@@ -82,14 +82,14 @@ theorem explore_induction (Goal : StarTest n m)
           exact nv (mem_filter.mp (sub query)).2
       have add : u.card ≤ t.card + 1 := card_insert_le _ _
       exact ih (d-1) (by omega) u (st.trans grow) p au (by omega) (by omega) (by omega)
-  exact aux 57 s (Subset.refl _) pos tri (by omega) (by omega) (by omega)
+  exact aux 13 s (Subset.refl _) pos tri (by omega) (by omega) (by omega)
 
 theorem explore_positive :
-    ∃ t, s ⊆ t ∧ t.card ≤ s.card + 57 ∧ 0 < P.mass t ∧
+    ∃ t, s ⊆ t ∧ t.card ≤ s.card + 13 ∧ 0 < P.mass t ∧
       Tri (G.unionAdj M (reported t)) A ∧
       ∀ v ∈ component (G.unionAdj M (reported t)) A, innerQuery t v := by
   refine G.explore_induction hm sound short pos budget tri (fun _ =>
-    ∃ t, s ⊆ t ∧ t.card ≤ s.card + 57 ∧ 0 < P.mass t ∧
+    ∃ t, s ⊆ t ∧ t.card ≤ s.card + 13 ∧ 0 < P.mass t ∧
       Tri (G.unionAdj M (reported t)) A ∧
       ∀ v ∈ component (G.unionAdj M (reported t)) A, innerQuery t v)
     (fun t sub time p a done => ⟨t,sub,time,p,a,done⟩) ?_

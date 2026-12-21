@@ -14,12 +14,12 @@ variable {n m k : ℕ} (G : Graph n m) {M : Word m}
     {U V : Finset (Fin n)} {L : Law (Fin n) (Star m) k}
 
 theorem chart_edge (hm : G.Feasible M) (sound : Sound (G.starSpec (G.Screen M)) L)
-    (hk : 3391 ≤ k) (left : 5*U.card + V.card ≤ 10) (i : Fin m)
+    (hk : 462 ≤ k) (left : 77 * U.card + 25 * V.card ≤ 154) (i : Fin m)
     (hit : (G.edge i).1 ∈ U ∪ V ∨ (G.edge i).2 ∈ U ∪ V) :
-    (G.chart M U V 1130).act (fun s => bit (reported s i) - bit (M i)) L.mass ∅ =
+    (G.chart M U V 154).act (fun s => bit (reported s i) - bit (M i)) L.mass ∅ =
       gain (G.starSpec (G.Screen M)) M L.mass i := by
   let direct : Probe (Fin n) (Star m) (Star m) := .ask (G.edge i).1 Probe.done
-  have depth : direct.Within 1130 := fun _ => trivial
+  have depth : direct.Within 154 := fun _ => trivial
   change _ = direct.act (fun a => bit (decide (i ∈ a.1.val)) - bit (M i)) L.mass ∅
   apply after_record L (by simp) (G.chart_depth ..) depth (by omega)
   intro z hz pos s a rs ra

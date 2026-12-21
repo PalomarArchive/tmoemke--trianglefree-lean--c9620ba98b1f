@@ -50,6 +50,6 @@ theorem transfer_joint (a b : Fin n) (R : H.TurnRule B)
     P.transfer T a b (B ∘ ι) (reported r ∘ ι) (tipAgree ι R r) i j =
       -P.transfer T a b (B ∘ ι) (reported s ∘ ι) (tipAgree ι R s) j i := by
   rw [transfer_read a b R same ok left,transfer_read a b R same ok right]
-  exact P.transfer_reverse .. 
+  exact P.transfer_reverse ..
 
 end TriangleFree.Forest.Model

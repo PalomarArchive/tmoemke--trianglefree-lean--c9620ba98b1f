@@ -47,7 +47,7 @@ omit [DecidableEq ι] in
 theorem Groups.negative (h : Groups r s X Y d tag)
     (lt : s v < r v) : ∃ i, d i v < 0 := by
   by_contra! no
-  have pos : 0 ≤ (∑ i, d i) v := by rw [sum_apply]; exact sum_nonneg fun i _ => no i
+  have pos : 0 ≤ (∑ i, d i) v := by rw [Finset.sum_apply]; exact sum_nonneg fun i _ => no i
   rw [h.total,Pi.sub_apply] at pos
   linarith
 

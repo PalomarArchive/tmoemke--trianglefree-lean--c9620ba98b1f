@@ -13,8 +13,8 @@ open Service
 variable {n m k : ℕ} (G : Graph n m) (s : Service) (w : Vec m)
 
 /-- The effective reduction with bounds on both binary transcripts.
-Use any fixed k at least 3391, independent of the input. -/
-theorem binary_reduction (hk : 3391 ≤ k) (ok : ExactLP s) :
+Use any fixed k at least 462, independent of the input. -/
+theorem binary_reduction (hk : 462 ≤ k) (ok : ExactLP s) :
     (Best G.family w (G.matching (oracle s) w k).1 ∧
       G.TraceBound w s k w (G.matching (oracle s) w k).2) ∧
     (G.FactorResult w (G.factor (oracle s) w k).1 ∧
@@ -26,9 +26,9 @@ theorem binary_reduction (hk : 3391 ≤ k) (ok : ExactLP s) :
     ⟨res,G.trace_bound w hk ok _ _ f (G.factor_calls _ w hk good)
       (G.factor_output _ w hk good)⟩⟩
 
-def maximumMatching : Word m := (G.matching (oracle s) w 3391).1
+def maximumMatching : Word m := (G.matching (oracle s) w 462).1
 
-def maximumFactor : Option (Word m) := (G.factor (oracle s) w 3391).1
+def maximumFactor : Option (Word m) := (G.factor (oracle s) w 462).1
 
 /-- User-facing specification on the original edge weights. Every
 unsaturated matching competes in the first problem. In the second,
@@ -39,7 +39,7 @@ theorem optimize_graph (ok : ExactLP s) :
     ((G.maximumFactor s w = none ↔ ¬ ∃ X, G.Factor X) ∧
       ∀ X, G.maximumFactor s w = some X →
         G.Factor X ∧ ∀ Y, G.Factor Y → value w Y ≤ value w X) := by
-  obtain ⟨⟨⟨feas,best⟩,_⟩,⟨res,_⟩⟩ := G.binary_reduction s w (k := 3391) le_rfl ok
+  obtain ⟨⟨⟨feas,best⟩,_⟩,⟨res,_⟩⟩ := G.binary_reduction s w (k := 462) le_rfl ok
   refine ⟨⟨(G.mem_family _).mp feas,fun X hx => best X ((G.mem_family _).mpr hx)⟩,?_⟩
   change G.FactorResult w (G.maximumFactor s w) at res
   cases h : G.maximumFactor s w with

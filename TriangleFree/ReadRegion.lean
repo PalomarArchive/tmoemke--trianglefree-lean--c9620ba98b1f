@@ -19,17 +19,52 @@ noncomputable def centers (M N : Word m) (U V : Finset (Fin n)) : Finset (Fin n)
 noncomputable def region (M N : Word m) (U V : Finset (Fin n)) : Finset (Fin n) :=
   (G.centers M N U V).biUnion (G.around M N)
 
-theorem centers_bound (hm : G.Feasible M) (hn : G.Feasible N) (U V : Finset (Fin n)) :
-    (G.centers M N U V).card ≤ 5 * U.card + V.card := by
-  refine le_trans (card_union_le _ _) ?_
-  have h := card_biUnion_le_card_mul U (G.nearby M N) 4 (fun v _ => G.nearby_card hm hn v)
-  have := card_union_le U V
-  omega
-
+/-- The first center costs at most 25 stars. Visiting a neighboring
+center afterwards costs at most 13, since the common edge has been read. -/
 theorem region_bound (h : G.Short M N) (hm : G.Feasible M) (hn : G.Feasible N)
-    (U V : Finset (Fin n)) : (G.region M N U V).card ≤ (5 * U.card + V.card) * 113 :=
-  (card_biUnion_le_card_mul _ (G.around M N) 113 (fun v _ => h.around_bound hm hn v)).trans
-    (Nat.mul_le_mul_right _ (G.centers_bound hm hn U V))
+    (U V : Finset (Fin n)) :
+    (G.region M N U V).card ≤ 77 * U.card + 25 * V.card := by
+  let A := G.around M N
+  let D := G.nearby M N
+  have root (u : Fin n) : (A u).card ≤ 25 := by
+    have step := h.around_step hm hn u ∅
+    simp only [biUnion_empty,sdiff_empty] at step
+    exact step.trans (by have := G.nearby_card hm hn u
+                         have := card_insert_le u (G.nearby M N u)
+                         omega)
+  have child (u v : Fin n) (hv : v ∈ D u) : (A v \ A u).card ≤ 13 := by
+    have hu : u ∈ D v := by
+      have := G.mem_nearby.mp hv
+      apply G.mem_nearby.mpr
+      rwa [unionAdj,G.paint_symm M v u,G.paint_symm N v u]
+    have step := h.around_step hm hn v {u}
+    simp only [singleton_biUnion,sdiff_singleton_eq_erase] at step
+    have va : v ∈ A u := mem_insert_of_mem (mem_union_left _ hv)
+    have cover : ({u} : Finset _) ⊆ A u := singleton_subset_iff.mpr (mem_insert_self ..)
+    have size : (D v).card ≤ 4 := G.nearby_card hm hn v
+    rw [insert_sdiff_of_mem _ va] at step
+    apply step.trans
+    have le := card_le_card (sdiff_subset_sdiff (Subset.refl (D v)) cover)
+    rw [sdiff_singleton_eq_erase] at le
+    change (D v \ A u).card + 10 * (((D v).erase u).card / 2) ≤ 13
+    have := card_erase_of_mem hu
+    omega
+  have hub (u : Fin n) : (A u ∪ (D u).biUnion A).card ≤ 77 := by
+    rw [union_comm,← card_sdiff_add_card]
+    have sub : (D u).biUnion A \ A u ⊆ (D u).biUnion (fun v => A v \ A u) := by
+      intro i hi
+      obtain ⟨inc,avoid⟩ := mem_sdiff.mp hi
+      obtain ⟨v,hv,vi⟩ := mem_biUnion.mp inc
+      exact mem_biUnion.mpr ⟨v,hv,mem_sdiff.mpr ⟨vi,avoid⟩⟩
+    have bound := card_biUnion_le_card_mul (D u) (fun v => A v \ A u) 13 (child u)
+    apply (Nat.add_le_add ((card_le_card sub).trans bound) (root u)).trans
+    have : (D u).card ≤ 4 := G.nearby_card hm hn u
+    omega
+  rw [region,centers,union_biUnion,union_biUnion,biUnion_biUnion,
+      union_right_comm,← biUnion_union,Nat.mul_comm 77,Nat.mul_comm 25]
+  exact (card_union_le _ _).trans (Nat.add_le_add
+    (card_biUnion_le_card_mul _ _ 77 (fun u _ => hub u))
+    (card_biUnion_le_card_mul _ A 25 (fun v _ => root v)))
 
 theorem region_mono (M : Word m) (U V : Finset (Fin n)) :
     Monotone (fun s : Record (Fin n) (Star m) => G.region M (reported s) U V) := by

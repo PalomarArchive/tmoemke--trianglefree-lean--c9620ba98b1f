@@ -1,0 +1,17 @@
+Audited 10765 theorem declarations across 1325 local modules
+'RationalLP.qfeas_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalLP.qfeas_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalLP.turing_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitMatch.turing_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitMatch.unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitMatch.Rank.separator_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitMatch.Rank.separator_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFreePublication.exact_bounded_incumbent_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFreePublication.exact_real_incumbent_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFreePublication.short_integral_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFreePublication.exact_optimization_with_real_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFreePublication.exact_optimization_with_lp_programs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleFreePublication.exact_optimization_on_turing_machine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TriangleFreePublication.strong_separation_on_turing_machine' depends on axioms: [propext, Classical.choice, Quot.sound]

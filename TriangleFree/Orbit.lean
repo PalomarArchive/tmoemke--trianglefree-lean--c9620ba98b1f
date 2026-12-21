@@ -57,7 +57,7 @@ private theorem orbit_separate (L D : ℕ → P) (mate : P → P)
     (swap : ∀ i j, L i = D j → L j = D i) : ∀ i j, L i ≠ D j := by
   have gap (d : ℕ) (i : ℕ) : L i ≠ D (i+d) := by
     induction d using Nat.strong_induction_on generalizing i with
-    | h d ih =>
+    | ind d ih =>
       intro e
       have back := swap _ _ e
       match d with

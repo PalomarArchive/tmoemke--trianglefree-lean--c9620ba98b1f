@@ -3,7 +3,12 @@
   "solution_module": "Solution",
   "theorem_names": [
     "TriangleFreePublication.exact_bounded_incumbent_cone",
-    "TriangleFreePublication.exact_optimization_with_lp_programs"
+    "TriangleFreePublication.exact_real_incumbent_cone",
+    "TriangleFreePublication.short_integral_prices",
+    "TriangleFreePublication.exact_optimization_with_real_prices",
+    "TriangleFreePublication.exact_optimization_with_lp_programs",
+    "TriangleFreePublication.exact_optimization_on_turing_machine",
+    "TriangleFreePublication.strong_separation_on_turing_machine"
   ],
   "definition_names": [],
   "permitted_axioms": [

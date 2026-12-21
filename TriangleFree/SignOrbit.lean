@@ -74,6 +74,7 @@ theorem base_congr {x y : P} (h : f.circuit g x = f.circuit g y) :
     f.base g x = f.base g y := by
   unfold base
   congr 1
+  rw [h]
 
 noncomputable def orient (x : P) : ℤ := by
   classical

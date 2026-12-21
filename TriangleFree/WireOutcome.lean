@@ -41,14 +41,14 @@ theorem WiredBooks.pointwise (route : G.WiredBooks M) (hm : G.Feasible M) :
   obtain ⟨R,ok⟩ := route w T B r rep ne ready f path D Z L h
   exact ⟨_,_,f.plan hm ne h ok⟩
 
-theorem WiredBooks.exact (route : G.WiredBooks M) (hm : G.Feasible M) (hk : 3391 ≤ k) :
+theorem WiredBooks.exact (route : G.WiredBooks M) (hm : G.Feasible M) (hk : 462 ≤ k) :
     Exact G.family M (G.cone M (G.system k M)) ∧ G.ProfileTest k M ∧
       Exact G.family M (G.cone M (G.profileSystem k M)) :=
   (route.pointwise hm).exact hm hk
 
 /-- Alternatively it suffices to find just one successful assembly per
 critical objective. This allows choices made for the turn construction. -/
-theorem exact_of_one_routing (hm : G.Feasible M) (hk : 3391 ≤ k)
+theorem exact_of_one_routing (hm : G.Feasible M) (hk : 462 ≤ k)
     (choose : ∀ w, G.Critical k M w →
       ∃ (T : Finset G.Page) (B : Stage n) (r : ℕ)
         (rep : (Model.mk (vacuous n) T w).Replacement B.model)
@@ -57,7 +57,7 @@ theorem exact_of_one_routing (hm : G.Feasible M) (hk : 3391 ≤ k)
         R.Checked L M Z) :
     Exact G.family M (G.cone M (G.system k M)) ∧ G.ProfileTest k M ∧
       Exact G.family M (G.cone M (G.profileSystem k M)) := by
-  refine exact_from_books (d := 1130) (budget := by omega) hm (by omega) ?_
+  refine exact_from_books (d := 154) (budget := by omega) hm (by omega) ?_
   intro w _ _ _ _ crit _ _ _ _ law sound
   obtain ⟨_,_,_,_,_,_,_,_,ne,f,h,ok⟩ := choose w crit
   obtain ⟨J,good,works⟩ := f.plan hm ne h ok

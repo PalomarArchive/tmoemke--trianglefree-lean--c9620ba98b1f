@@ -45,6 +45,7 @@ variable (M N : DoubleWord n m)
 theorem partition_self (e : DLink n m) : e ∈ G.partitionNet M N e := by
   rcases e with ⟨b,i⟩|⟨v,t⟩
   · rw [partitionNet]
+    dsimp only
     split
     · rename_i h
       exact (G.block_mem _ _ _ _ _).mpr ⟨rfl,h.choose_spec.2⟩
@@ -100,6 +101,7 @@ theorem partition_singleton (i : Fin m)
     ∀ e, G.partitionNet M N e = G.partitionNet M N (.inl (false,i)) → e = .inl (false,i) := by
   apply G.partition_trivial M N
   rw [partitionNet]
+  dsimp only
   split
   · rename_i h
     obtain ⟨_,_,_,A,g,x,y⟩ := h

@@ -62,7 +62,7 @@ theorem conditional_mix (hm : M ∈ S) (C : Finset V) (s : Finset (V × A))
       simp only [total, P.step s (by omega) v]
     · rw [← P.conditional_step D M (by omega) v]
       funext i
-      simp only [sum_apply, decomp, mix, sum_mul]
+      simp only [Finset.sum_apply, decomp, mix, sum_mul]
       rw [sum_comm]
 
 theorem gain_mix (hm : M ∈ S) (C : Finset V) (size : C.card < k)

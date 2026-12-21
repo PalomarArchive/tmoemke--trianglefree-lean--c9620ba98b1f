@@ -31,8 +31,8 @@ structure Readers (W : Wires n m) (L : Law V A k) (d : ℕ) (C X : Type) where
 
 variable {W : Wires n m} {L : Law V A k}
 
-def Readers.observe (r : Readers W L d C X) (budget : 3*d < k) : Observations W C X := by
-  refine observations W L r.tree r.depth budget.le r.see r.signal r.reader ?_ ?_ ?_
+def Readers.observe (r : Readers W L d C X) (budget : 3*d ≤ k) : Observations W C X := by
+  refine observations W L r.tree r.depth budget r.see r.signal r.reader ?_ ?_ ?_
   · intro z hz pos p c seen x y hx hy
     obtain ⟨s,_,sz,ps,a,b⟩ := hx.small_pair hy (r.depth _) (r.depth _) hz pos
     exact r.agree s (by omega) ps p c seen x y a b
@@ -44,7 +44,7 @@ def Readers.observe (r : Readers W L d C X) (budget : 3*d < k) : Observations W 
     (fun i x => r.signal (r.reader (v,i)) x (v,i)) (r.part v)
     (fun z hz pos => r.split z hz pos v) (fun z hz pos => r.cancel z hz pos v)
 
-theorem Readers.outcome (r : Readers W L d C X) (budget : 3*d < k) {c : C} {x : X}
+theorem Readers.outcome (r : Readers W L d C X) (budget : 3*d ≤ k) {c : C} {x : X}
     (pos : 0 < (r.observe budget).mass c x) :
     ∃ z, z.card ≤ d ∧ 0 < L.mass z ∧ (r.tree c).Reports x z := by
   obtain ⟨z,_,sz,p,h⟩ := (r.tree c).positive L ∅ (r.depth c) x pos

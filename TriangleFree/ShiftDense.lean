@@ -39,7 +39,7 @@ theorem area_mark (X Y : Word m) (A : Finset (Fin n)) (x : Fin n) :
     let S := component R A
     (∑ e ∈ G.area X Y A, G.edgeShift X Y e) x =
       (Visible.count (G.paint X) (Link R A) S x : ℚ) - Visible.count (G.paint Y) (Link R A) S x := by
-  simp only [area,edgeShift,sum_apply,mul_sub,sum_sub_distrib,G.link_paint]
+  simp only [area,edgeShift,Finset.sum_apply,mul_sub,sum_sub_distrib,G.link_paint]
 
 theorem area_out (X Y : Word m) (A : Finset (Fin n)) {x : Fin n}
     (outside : x ∉ component (G.unionAdj X Y) A) :

@@ -33,7 +33,7 @@ theorem marginal_entry (hs : s.card < k) (v : V) (j : Fin (dim V A k)) :
   let b := (univ.filter (fun a : A => index k (insert (v,a) s) = j)).card
   have hb : b ≤ k := marginal_multiplicity hs v j
   have eq : marginal k s v j = (b : ℚ) - if index k s = j then 1 else 0 := by
-    simp only [marginal,Pi.sub_apply,sum_apply,δ,sum_boole,b]
+    simp only [marginal,Pi.sub_apply,Finset.sum_apply,δ,sum_boole,b]
   rw [eq]
   split
   · exact ⟨(b : ℤ)-1,by push_cast; rfl,by rw [abs_le]; omega⟩
@@ -41,7 +41,7 @@ theorem marginal_entry (hs : s.card < k) (v : V) (j : Fin (dim V A k)) :
 
 theorem output_entry (hk : 0 < k) (i : Fin m) (j : Fin (dim V A k)) :
     SmallEntry 1 (output D M k i j) := by
-  rw [output,sum_apply]
+  rw [output,Finset.sum_apply]
   by_cases h : ∃ a : A, index k {(D.read i,a)} = j
   · obtain ⟨a,rfl⟩ := h
     rw [sum_eq_single_of_mem a (mem_univ _)]

@@ -32,7 +32,7 @@ private theorem lift_step {z : Vec n} {k : ℕ} : Step (lift z k) ↔ Short z k 
 private theorem lift_sum (U : Finset ι) :
     (∑ a ∈ U, lift (d a) (q a)) = lift (∑ a ∈ U, d a) (∑ a ∈ U, q a) := by
   funext i
-  refine Fin.cases ?_ (fun j => ?_) i <;> simp [lift,sum_apply]
+  refine Fin.cases ?_ (fun j => ?_) i <;> simp [lift,Finset.sum_apply]
 
 variable [DecidableEq ι] [Fintype ι]
 
@@ -51,13 +51,13 @@ theorem round (small : ∀ a, Short (d a) (q a)) :
     fun _ hu _ hv ne => p.separate (sub hu) (sub hv) ne
   let f (U : Finset ι) : ℚ := (∑ a ∈ U, d a) i
   have eq : (∑ U ∈ B \ D, f U) + (∑ U ∈ D, f U) = (∑ a, d a) i := by
-    rw [sum_sdiff sub,← p.cover,sum_biUnion p.separate,sum_apply]
+    rw [sum_sdiff sub,← p.cover,sum_biUnion p.separate,Finset.sum_apply]
     rfl
   have ok (U : Finset ι) (hu : U ∈ B) :
       min 0 ((∑ a, d a) i) ≤ f U ∧ f U ≤ max 0 ((∑ a, d a) i) := by
-    simpa only [sum_apply,lift,Fin.cons_succ,f] using fits U hu i.succ
+    simpa only [Finset.sum_apply,lift,Fin.cons_succ,f] using fits U hu i.succ
   have selected : (∑ a ∈ D.biUnion id, d a) i = ∑ U ∈ D, f U := by
-    rw [sum_biUnion part,sum_apply]
+    rw [sum_biUnion part,Finset.sum_apply]
     rfl
   rw [selected]
   rcases le_total 0 ((∑ a, d a) i) with pos|neg

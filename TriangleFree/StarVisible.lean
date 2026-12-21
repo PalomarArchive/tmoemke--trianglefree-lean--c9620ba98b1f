@@ -5,13 +5,11 @@ public import TriangleFree.StarLift
 public import TriangleFree.DoubleRead
 public import TriangleFree.VisibleSpine
 public import TriangleFree.VisibleLayer
+public import TriangleFree.VisibleThirteen
 
 @[expose] public section
 
-/-! Reject two kinds of local evidence against rigidity. Subgraphs of
-the true visible union inherit both exclusions. Consequently the
-bounds hold whenever the reported edges are feasible. One spare
-query suffices for feasibility on a positive transcript. -/
+/-! A restriction can only split visible components, so the two size bounds survive. -/
 namespace TriangleFree.Graph
 open Query DoubleWord Finset
 open scoped Classical
@@ -19,11 +17,12 @@ variable {n m : ℕ} (G : Graph n m) {M : Word m} {B : DoubleWord n m}
 
 structure Short (M N : Word m) : Prop where
   tips : ∀ x y, G.unionAdj M N x y → (G.tips M N x y).card ≤ 2
-  stop : ∀ T, ¬Visible.Chain (G.unionAdj M N) T
+  bound13 : ∀ A, Visible.Tri (G.unionAdj M N) A → (Visible.component (G.unionAdj M N) A).card ≤ 13
 
 theorem short_of_rigid {N : Word m} (hm : G.Feasible M) (hn : G.Feasible N)
     (r : G.Rigid M N) : G.Short M N :=
-  ⟨fun _ _ => G.at_most_two hm hn r, G.no_chain hm hn r⟩
+  ⟨fun _ _ => G.at_most_two hm hn r,
+    fun _ => G.visible_thirteen hm hn r⟩
 
 theorem Short.restrict {G : Graph n m} {N X : Word m} (h : G.Short M N)
     (sub : ∀ i, X i = true → N i = true) : G.Short M X := by
@@ -39,9 +38,16 @@ theorem Short.restrict {G : Graph n m} {N X : Word m} (h : G.Short M N)
     intro z hz
     obtain ⟨a,b⟩ := (mem_filter.mp hz).2
     exact mem_filter.mpr ⟨mem_univ _,up _ _ a,up _ _ b⟩
-  · intro T c
-    exact h.stop T ⟨c.card,fun i hi x hx y hy d => up _ _ (c.clique i hi x hx y hy d),
-      c.next,c.far⟩
+  · have liftTri (A) (t : Visible.Tri (G.unionAdj M X) A) :
+        Visible.Tri (G.unionAdj M N) A :=
+      ⟨t.1,fun x hx y hy d => up _ _ (t.2 x hx y hy d)⟩
+    intro A t
+    apply le_trans _ (h.bound13 A (liftTri A t))
+    apply card_le_card
+    intro x hx
+    obtain ⟨B,⟨k,T,r⟩,hx⟩ := (mem_filter.mp hx).2
+    exact mem_filter.mpr ⟨mem_univ _,B,⟨k,T,r.src,r.dst,
+      fun i hi => liftTri _ (r.all i hi),r.next⟩,hx⟩
 
 theorem short_encode (hm : G.Feasible M) (hb : G.DoubleFeasible B)
     (rigid : G.Rigid M (first B)) (tags : Fin n → Fin 8 → Fin 3)
@@ -54,11 +60,9 @@ theorem short_encode (hm : G.Feasible M) (hb : G.DoubleFeasible B)
   exact ((G.mem_starEdges (first B) v i).mp sel).2
 
 theorem Short.bound {G : Graph n m} {N : Word m} (h : G.Short M N)
-    (hm : G.Feasible M) (hn : G.Feasible N) {A : Finset (Fin n)}
+    (_hm : G.Feasible M) (_hn : G.Feasible N) {A : Finset (Fin n)}
     (tri : Visible.Tri (G.unionAdj M N) A) :
-    (Visible.component (G.unionAdj M N) A).card ≤ 57 :=
-  (Visible.full_component
-    (fun x s r => (Visible.union_card (G.paint_good hm) (G.paint_good hn) x s r).2)
-    h.stop tri).2
+    (Visible.component (G.unionAdj M N) A).card ≤ 13 :=
+  h.bound13 A tri
 
 end TriangleFree.Graph

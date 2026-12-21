@@ -17,7 +17,7 @@ variable {n m : ℕ} {G : Graph n m} {T : Finset G.Page} {X Y : Word m}
 theorem mark_total (G : Graph n m) (X Y : Word m) :
     (∑ e, G.edgeShift X Y e) = G.degree X - G.degree Y := by
   funext v
-  simp [edgeShift,degree,value,sum_apply,mul_sub,sum_sub_distrib]
+  simp [edgeShift,degree,value,Finset.sum_apply,mul_sub,sum_sub_distrib]
 
 theorem mark_even (G : Graph n m) (X Y : Word m) (U : Finset (Fin m)) :
     Forest.EvenStep (∑ e ∈ U, G.edgeShift X Y e) := by
@@ -32,7 +32,7 @@ theorem mark_even (G : Graph n m) (X Y : Word m) (U : Finset (Fin m)) :
       · simp [h]
     norm_num [hi,sum_add_distrib]
   refine ⟨∑ e ∈ U, (((X e).toNat : ℤ) - (Y e).toNat),?_⟩
-  simp only [sum_apply,edgeShift]
+  simp only [Finset.sum_apply,edgeShift]
   rw [sum_comm,Int.cast_sum,mul_sum]
   apply sum_congr rfl
   intro i _
@@ -55,7 +55,7 @@ theorem patch_split (X Y : Word m) (U : Finset (Fin m)) :
 theorem degree_patch (G : Graph n m) (X Y : Word m) (U : Finset (Fin m)) :
     G.degree (patch X Y U) = G.degree X - ∑ e ∈ U, G.edgeShift X Y e := by
   funext v
-  rw [Pi.sub_apply,sum_apply,eq_sub_iff_add_eq]
+  rw [Pi.sub_apply,Finset.sum_apply,eq_sub_iff_add_eq]
   have sub : ∑ e ∈ U, G.edgeShift X Y e v =
       ∑ e, (G.incidence v e * bit (X e) - G.incidence v e * bit (patch X Y U e)) := by
     rw [← sum_subset (subset_univ U) (fun e _ h => by simp [patch,h])]

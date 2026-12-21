@@ -13,7 +13,7 @@ namespace TriangleFree.Graph
 open Counted Service
 variable {n m k : ℕ} (G : Graph n m) {s : Service} (w : Vec m)
 
-theorem served_call (hk : 3391 ≤ k) (ok : ExactLP s) (c : Call m)
+theorem served_call (hk : 462 ≤ k) (ok : ExactLP s) (c : Call m)
     (legal : c.Legal G.family (G.driver (oracle s) w k)) :
     s (G.callBits (G.build k) w c) = G.replyCode (G.build k) (oracle s) w c := by
   cases c with
@@ -33,7 +33,7 @@ structure TraceBound (s : Service) (k : ℕ) (u : Vec m) (log : List (Call m)) :
     40 * (n+m+weightBits w+1)^4
   candidates : (log.map (G.callCandidates k)).sum ≤ (m+1)*rounds m * buildBudget n m k
 
-theorem trace_bound (hk : 3391 ≤ k) (ok : ExactLP s) (u : Vec m) (log : List (Call m))
+theorem trace_bound (hk : 462 ≤ k) (ok : ExactLP s) (u : Vec m) (log : List (Call m))
     (bounds : G.WithinBound w k u log)
     (legal : log.length ≤ (m+1)*rounds m ∧ ∀ c ∈ log, c.Legal G.family (G.driver (oracle s) u k))
     (responses : (log.flatMap (G.replyCode (G.build k) (oracle s) u)).length ≤

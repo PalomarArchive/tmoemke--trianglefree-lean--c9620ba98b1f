@@ -95,7 +95,7 @@ theorem round (small : ∀ a, Step (d a)) :
   refine ⟨B,p,?_⟩
   intro U hu i
   change min 0 ((∑ a, d a) i) ≤ f U i ∧ f U i ≤ max 0 ((∑ a, d a) i)
-  rw [eq,sum_apply,← sum_erase_add _ _ hu]
+  rw [eq,Finset.sum_apply,← sum_erase_add _ _ hu]
   rcases lt_trichotomy (f U i) 0 with neg | zero | pos
   · have le : ∑ V ∈ B.erase U, f V i ≤ 0 := sum_nonpos fun V hv =>
       le_of_not_gt (same U hu V (mem_erase.mp hv).2 i neg)
@@ -117,14 +117,14 @@ theorem fuse (small : ∀ a, Step (d a)) (i : Fin n) (neg : (∑ a, d a) i < 0) 
   have ex : ∃ U ∈ B, (∑ a ∈ U, d a) i < 0 := by
     by_contra! no
     apply neg.not_ge
-    rw [← p.cover, sum_biUnion p.separate, sum_apply]
+    rw [← p.cover, sum_biUnion p.separate, Finset.sum_apply]
     exact sum_nonneg no
   obtain ⟨U,hu,lt⟩ := ex
   refine ⟨U,p.short _ hu,lt,all _ hu,?_⟩
   intro even
   choose t ht using (show ∀ a, ∃ t : ℤ, ∑ v, d a v = 2 * (t : ℚ) from even)
   refine ⟨∑ a ∈ U, t a,?_⟩
-  simp only [sum_apply]
+  simp only [Finset.sum_apply]
   rw [sum_comm]
   simp only [ht,Int.cast_sum,mul_sum]
 

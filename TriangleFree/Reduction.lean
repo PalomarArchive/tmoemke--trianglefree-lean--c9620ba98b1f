@@ -28,7 +28,7 @@ theorem within_of_payload {log : List (Counted.Call m)} {objective : Vec m}
 
 /-- The same polynomial applies to each of the two runs, measured with
 the initial signed rational weights in both cases. -/
-theorem lp_reduction (hk : 3391 ≤ k) (ok : o.Sound) :
+theorem lp_reduction (hk : 462 ≤ k) (ok : o.Sound) :
     (Best G.family w (G.matching o w k).1 ∧
       G.WithinBound w k w (G.matching o w k).2) ∧
     (G.FactorResult w (G.factor o w k).1 ∧
@@ -38,7 +38,7 @@ theorem lp_reduction (hk : 3391 ≤ k) (ok : o.Sound) :
    ⟨G.factor_best o w hk ok,G.within_of_payload w (by omega)
     (G.factor_calls o w hk ok).1 (G.factor_cost o w hk ok)⟩⟩
 
-theorem matching_of_trace (hk : 3391 ≤ k)
+theorem matching_of_trace (hk : 462 ≤ k)
     (ans : ∀ c ∈ (G.matching o w k).2, G.AnsweredCall (G.build k) w o c) :
     Best G.family w (G.matching o w k).1 ∧ G.WithinBound w k w (G.matching o w k).2 := by
   obtain ⟨b,ok⟩ := Oracle.exists_sound
@@ -47,7 +47,7 @@ theorem matching_of_trace (hk : 3391 ≤ k)
   rw [eq]
   exact (G.lp_reduction b w hk ok).1
 
-theorem factor_of_trace (hk : 3391 ≤ k)
+theorem factor_of_trace (hk : 462 ≤ k)
     (ans : ∀ c ∈ (G.factor o w k).2, G.AnsweredCall (G.build k) (G.factorWeights w) o c) :
     G.FactorResult w (G.factor o w k).1 ∧
       G.WithinBound w k (G.factorWeights w) (G.factor o w k).2 := by

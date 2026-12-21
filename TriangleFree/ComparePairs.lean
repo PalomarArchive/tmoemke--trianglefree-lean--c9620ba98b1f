@@ -15,7 +15,7 @@ variable {V A X Y : Type} [DecidableEq V] [DecidableEq A] [Fintype A]
 
 theorem after_record {t : Probe V A X} {u : Probe V A Y}
     (L : Law V A k) {s : Record V A} (small : s.card ≤ d)
-    (ht : t.Within d) (hu : u.Within d) (budget : 3*d < k)
+    (ht : t.Within d) (hu : u.Within d) (budget : 3*d ≤ k)
     (f : X → ℚ) (g : Y → ℚ)
     (same : ∀ z, z.card ≤ 2*d → 0 < L.mass z →
        ∀ x y, t.Reports x z → u.Reports y z → f x = g y) :
@@ -27,7 +27,7 @@ theorem after_record {t : Probe V A X} {u : Probe V A Y}
 
 theorem paired_balance {ι : Type} [Fintype ι]
     (L : Law V A k) (t : ι → Probe V A X) (ht : ∀ i, (t i).Within d)
-    (budget : 3*d < k) (f : ι → X → ℚ) (part : ι → ι → X → ℚ)
+    (budget : 3*d ≤ k) (f : ι → X → ℚ) (part : ι → ι → X → ℚ)
     (split : ∀ z, z.card ≤ 2*d → 0 < L.mass z → ∀ i x,
       (t i).Reports x z → f i x = ∑ j, part i j x)
     (cancel : ∀ z, z.card ≤ 2*d → 0 < L.mass z → ∀ i j x y,

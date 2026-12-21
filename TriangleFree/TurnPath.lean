@@ -43,7 +43,7 @@ theorem Partial.reverse (h : Partial S) : Partial (Function.swap S) := ⟨h.pred
 
 theorem Partial.from_start (h : Partial S) (hi : Start S i) (path : EqvGen S i j) :
     ReflTransGen S i j := by
-  rw [← EqvGen.reflTransGen_symmGen] at path
+  rw [← reflTransGen_symmGen] at path
   induction path with
   | refl => exact .refl
   | @tail x y _ step ih =>
@@ -57,7 +57,7 @@ theorem Partial.to_finish (h : Partial S) (hj : Finish S j) (path : EqvGen S i j
     ReflTransGen S i j := by
   apply reflTransGen_swap.mp
   apply h.reverse.from_start hj
-  rw [← EqvGen.reflTransGen_symmGen, symmGen_swap, EqvGen.reflTransGen_symmGen]
+  rw [← reflTransGen_symmGen, symmGen_swap, reflTransGen_symmGen]
   exact .symm _ _ path
 
 theorem Partial.unique_start (h : Partial S) (eq : tag S i = tag S j)

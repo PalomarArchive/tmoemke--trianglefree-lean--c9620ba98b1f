@@ -122,7 +122,7 @@ theorem exchange_of_twoMax (h : TwoMax S F) : Exchange S F := by
   have step (i : Fin m) (d : ℕ) : ∀ X ∈ S, ∀ Y ∈ S,
       dist X Y = d → X i ≠ Y i → ExchangeAt S F X Y i := by
     induction d using Nat.strong_induction_on with
-    | h d ih =>
+    | ind d ih =>
       intro X hx Y hy hd hi
       subst d
       exact Exposure.induction_step h hx hy hi (fun A ha B hb lt => ih _ lt A ha B hb rfl)

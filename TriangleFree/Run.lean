@@ -65,6 +65,7 @@ theorem untilFixed_eq (solve : Solver m) (k : ℕ) (x : Vector Bool m) :
   | zero => rfl
   | succ k ih =>
     rw [untilFixed]
+    dsimp only
     split
     next fixed =>
       have stable (t : ℕ) : Nat.repeat (update solve) t x = x := by

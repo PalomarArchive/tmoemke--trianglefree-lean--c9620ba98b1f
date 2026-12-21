@@ -39,7 +39,7 @@ theorem oracleWork_le (cost : List Bool → ℕ) {a d : ℕ}
 
 /-- A polynomial-time LP algorithm spends polynomial total time in
 each of the two adaptive sequences of calls. -/
-theorem oracle_time (hk : 3391 ≤ k) (ok : ExactLP s) (cost : List Bool → ℕ) {a d : ℕ}
+theorem oracle_time (hk : 462 ≤ k) (ok : ExactLP s) (cost : List Bool → ℕ) {a d : ℕ}
     (time : ∀ msg, cost msg ≤ a * (msg.length+1)^d) :
     G.oracleWork cost k w (G.matching (oracle s) w k).2 ≤
         oracleBudget k n m (weightBits w) a d ∧

@@ -14,7 +14,7 @@ variable {n m : ℕ} (G : Graph n m) (M N : Word m) (A : Finset (Fin n))
 
 def seedData (ts : Finset (Finset (Fin n))) (A : Finset (Fin n)) :
     Finset (Fin n) × (Fin n → Fin n → Bool) :=
-  let reached := reachRounds ts A 18
+  let reached := reachRounds ts A 38
   (reached.biUnion id,fun x y => decide (x ≠ y ∧ ∃ B ∈ reached, x ∈ B ∧ y ∈ B))
 
 theorem seedData_eq : seedData (G.checkTriangles M N) A = (G.checkComp M N A,G.checkLink M N A) :=

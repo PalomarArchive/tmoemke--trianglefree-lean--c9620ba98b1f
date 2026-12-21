@@ -47,7 +47,7 @@ theorem bitDelta_unit (f : Fin l → Fin n) (X Y : Word l) (a : Fin l) :
 theorem bitDelta_sum (f : Fin l → Fin n) (X Y : Word l) :
     ∑ i, bitDelta f X Y i = load f X - load f Y := by
   funext v
-  simp [bitDelta,load,sum_apply,mul_sub,sum_sub_distrib]
+  simp [bitDelta,load,Finset.sum_apply,mul_sub,sum_sub_distrib]
 
 theorem bitDelta_changed (f : Fin l → Fin n) {X Y A C : Word l} {D E : Finset (Fin l)}
     (h : Changed (bitTag X Y) X Y A C D E) :

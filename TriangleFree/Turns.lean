@@ -78,7 +78,7 @@ theorem tight_turn_decomposition (h : Exchange S F) (hx : MaxWord S F X)
     subst A
     by_cases h0 : Changes X Y = ∅
     · rw [h0]; exact .empty
-    obtain ⟨i, hi⟩ := Finset.nonempty_iff_ne_empty.mpr h0
+    obtain ⟨i, hi⟩ := Finset.ne_empty_iff_nonempty.mp h0
     rw [mem_changes] at hi
     obtain ⟨j, hj, ht, ht'⟩ := tight_exchange h hx hy hi
     obtain ⟨hn, hn', he⟩ := changes_delete_pair hi hj
@@ -213,7 +213,7 @@ theorem max_splice {C : Finset (Fin m)} (h : Exchange S F) (hx : MaxWord S F X)
           simp [splice, hi, e]
         · simp [splice, hi]
       rwa [heq]
-    obtain ⟨i, hi⟩ := Finset.nonempty_iff_ne_empty.mpr h0
+    obtain ⟨i, hi⟩ := Finset.ne_empty_iff_nonempty.mp h0
     rw [Finset.mem_inter, mem_changes] at hi
     obtain ⟨j, hj, _, ht⟩ := tight_exchange h hy hx hi.1
     have hcj := (hc i j ht).mp hi.2

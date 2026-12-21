@@ -21,7 +21,9 @@ theorem scan_read (P : Call m → Prop) (M : Word m) (v : ℚ)
     rw [scan] at h
     obtain ⟨prev,eq⟩ := ih _ _ h
     refine ⟨fun c hc => prev c (List.mem_cons_of_mem _ hc), ?_⟩
-    rw [scan,scan,← agree (insert i Z) (prev _ List.mem_cons_self)]
+    rw [scan,scan]
+    dsimp only
+    rw [← agree (insert i Z) (prev _ List.mem_cons_self)]
     exact eq
 
 theorem untilFixed_read (P : Call m → Prop) (a b : Solver m)

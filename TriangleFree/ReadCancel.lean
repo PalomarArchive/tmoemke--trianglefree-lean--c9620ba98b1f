@@ -12,7 +12,7 @@ open Finset
 
 theorem cancel_payments {V A X ι : Type} [DecidableEq V] [DecidableEq A] [Fintype A]
     [Fintype X] [DecidableEq X] [Fintype ι] {d k : ℕ} (L : Law V A k)
-    (t : ι → Probe V A X) (ht : ∀ i, (t i).Within d) (budget : 3*d < k)
+    (t : ι → Probe V A X) (ht : ∀ i, (t i).Within d) (budget : 3*d ≤ k)
     (base adj : ι → X → ℚ) (part : ι → ι → X → ℚ)
     (split : ∀ z, z.card ≤ 2*d → 0 < L.mass z → ∀ i x,
       (t i).Reports x z → base i x + ∑ j, part i j x ≤ adj i x)

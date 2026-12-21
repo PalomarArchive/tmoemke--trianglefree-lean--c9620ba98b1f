@@ -41,6 +41,7 @@ theorem untilFixed_sections (solve : Solver m) (k : ℕ) (x : Vector Bool m)
   | zero => simp [untilFixed]
   | succ k ih =>
     rw [untilFixed]
+    dsimp only
     split
     · simp only [update_sections]
       omega

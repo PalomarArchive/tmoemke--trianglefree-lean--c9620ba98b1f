@@ -27,7 +27,7 @@ theorem EvenStep.negate (h : EvenStep a) : EvenStep (-a) := by
 
 theorem fill_bounds (nn : ∀ j v, 0 ≤ d j v) (total : ∑ j, d j = a)
     (U : Finset ι) (v : Fin n) : 0 ≤ (∑ j ∈ U, d j) v ∧ (∑ j ∈ U, d j) v ≤ a v := by
-  rw [← total,sum_apply,sum_apply]
+  rw [← total,Finset.sum_apply,Finset.sum_apply]
   exact ⟨sum_nonneg fun j _ => nn j v,
     sum_le_sum_of_subset_of_nonneg (subset_univ _) fun j _ _ => nn j v⟩
 

@@ -44,7 +44,7 @@ theorem Net.flip (hu : Net f u) (hw : Net f w) (small : (univ.filter fun v => Od
       · exact ne ▸ eq
       rw [hu.opposite small hv hx ne, hw.opposite small hv hx ne, ← eq, mul_neg]
     rw [hu.off x hx,hw.off x hx,neg_zero,mul_zero]
-  · push Not at h
+  · rw [not_exists] at h
     exact ⟨1,Or.inl rfl,fun x => by rw [hu.off x (h x),hw.off x (h x),neg_zero,mul_zero]⟩
 
 variable [Fintype A] [Fintype C] [DecidableEq C] (π : A → C)

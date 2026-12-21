@@ -40,6 +40,6 @@ theorem HubPlan.red_test
     exact (Bool.false_ne_true (blue.2.2.2.2.2.1.symm.trans on)).elim
   intro empty
   rw [only] at empty
-  exact (singleton_ne_empty _ empty).elim
+  exact ((singleton_nonempty _).ne_empty empty).elim
 
 end TriangleFree.Forest.Model

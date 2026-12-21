@@ -38,7 +38,7 @@ theorem primitive_kernel {V E : Type*} [Fintype V] [Fintype E] (A : V → E → 
   obtain ⟨z,hz,zi,least⟩ := Nat.find_spec witness
   refine ⟨z, fun v => congrFun hz v, ?_⟩
   by_contra! h
-  have he (e : E) : Even (z e) := Int.not_odd_iff_even.mp (h e)
+  have he (e : E) : Even (z e) := h e
   choose y hy using he
   have eq : z = y + y := funext hy
   have ly : L y = 0 := by

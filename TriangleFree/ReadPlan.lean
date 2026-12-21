@@ -16,7 +16,7 @@ open TriangleFree.Dual
 /-- Admissibility uses only the contents of the record. There is no
 assumption that a global labeled solution extends it. -/
 structure Admissible (M : Word m) (z : Record (Fin n) (Star m)) : Prop where
-  size : z.card ≤ 2260
+  size : z.card ≤ 308
   coherent : Coherent z
   legal : G.starOK z
   feasible : G.Feasible (reported z)
@@ -37,7 +37,7 @@ structure ChartPlan (G : Graph n m) (M : Word m) (w : Vec m) (g r : ℕ) where
   optimal : ∀ B, Dual.Feasible W S B → eval B F ≤ eval A F
   B : Fin g → Finset (Fin n)
   C : Fin g → Finset (Fin n)
-  bd : ∀ i, 5*(B i).card + (C i).card ≤ 10
+  bd : ∀ i, 77 * (B i).card + 25 * (C i).card ≤ 154
   see : Fin g → Finset (Port g r)
   signal : Fin g → Transcript n m → Port g r → ℚ
   reader : Port g r → Fin g

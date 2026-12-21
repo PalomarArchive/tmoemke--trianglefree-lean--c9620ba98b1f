@@ -37,7 +37,7 @@ theorem conditional_empty : P.conditional D M ∅ = gain D M P.mass := by
 theorem conditional_step {s : Finset (V × A)} (hs : s.card + 1 < k) (v : V) :
     (∑ a, P.conditional D M (insert (v,a) s)) = P.conditional D M s := by
   funext i
-  simp only [conditional, sum_apply]
+  simp only [conditional, Finset.sum_apply]
   rw [sum_comm]
   apply sum_congr rfl
   intro b _

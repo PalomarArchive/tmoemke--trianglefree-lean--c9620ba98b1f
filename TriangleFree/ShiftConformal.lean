@@ -19,8 +19,8 @@ theorem Conformal.fits_subset (h : G.Conformal T X Y C) (sub : F ⊆ C) :
   intro v
   have fit (U) (hu : U ∈ C) := (h.small U hu).2.2 v
   have sum : (∑ U ∈ C \ F, d U v) + (∑ U ∈ F, d U v) = (G.degree X - G.degree Y) v := by
-    rw [sum_sdiff sub,← sum_apply,h.total]
-  rw [h.sum_mark sub,sum_apply]
+    rw [sum_sdiff sub,← Finset.sum_apply,h.total]
+  rw [h.sum_mark sub,Finset.sum_apply]
   rcases le_total 0 ((G.degree X - G.degree Y) v) with hi | lo
   · have pos (U) (hu : U ∈ C) : 0 ≤ d U v := by
       simpa only [min_eq_left hi] using (fit U hu).1

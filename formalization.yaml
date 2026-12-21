@@ -3,16 +3,22 @@ version: "v0.4"
 project:
   name: "Weighted triangle-free 2-matchings and 2-factors in Lean"
   description: >-
-    A triangle-free 2-matching is a set of edges that contains no triangle and
-    meets each vertex at most twice. For every such matching in any finite
-    simple graph, we describe its cone of feasible directions as the
-    projection of a polynomial-size rational linear system. Lean verifies the
-    cone equality for the six-test system with k ≥ 3391 and the reduction to
-    rational linear programming for signed rational edge weights. The two
-    specified LP-query programs find an optimal matching and an optimal factor,
-    with detection of factor infeasibility. The formal proof bounds the
-    number of LP calls and lengths of their executed requests and replies. The polynomial-time LP
-    theorem and the caller's bit complexity are external to Lean.
+    A triangle-free simple 2-matching is a set of edges that contains no
+    triangle and meets each vertex at most twice. In a 2-factor every
+    vertex has degree two. For every finite simple graph with signed rational
+    edge weights, one deterministic multitape Turing machine finds a
+    maximum-weight triangle-free simple 2-matching or a maximum-weight
+    triangle-free 2-factor, according to a task bit. It reports infeasibility
+    if no such factor exists. Lean verifies the entire algorithm and its
+    polynomial time and space bounds, including the construction and
+    solution of the linear systems. The package also provides a reusable
+    proof of polynomial-time feasibility testing for rational linear
+    inequalities in unrestricted variables.
+    The same bounded integer formulation describes the full cone of feasible
+    directions over the real numbers. Every real weighting admits integral
+    prices of magnitude at most (m+1)! preserving all comparisons and ties between edge sets, where m is the number of edges. A second
+    machine solves strong separation for both real polytopes at rational
+    points and returns an integer inequality for every exterior point.
   authors: ["Tobias Mömke"]
   license: Apache-2.0
   responsible_maintainers: ["Tobias Mömke"]
@@ -23,8 +29,9 @@ sources:
   - title: "Weighted Triangle-Free 2-Matchings"
     authors: ["Tobias Mömke"]
     type: original-proof
-    relationship: other
-    note: "Original mathematical development and formalization. The accompanying manuscript describes the six-test construction and gives a further four-test refinement proved by hand."
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The formalization verifies the four-test construction in the appendix and signed-weight optimization algorithms."
   - title: "Triangle-free 2-matchings"
     authors: ["Katarzyna Paluch"]
     id: "https://arxiv.org/abs/2311.13590v9"
@@ -33,81 +40,155 @@ sources:
   - title: "Theory of Linear and Integer Programming"
     authors: ["Alexander Schrijver"]
     type: book
-    location: "Theorem 13.4 (1986)"
+    location: "Sections 3.2, 3.3 and 10.1 and Theorem 13.4 (Wiley, 1986)"
     relationship: background
-    note: "External exact rational LP theorem; not asserted as a formalized solver."
+    note: "Background for bit lengths, elimination and polynomial-time rational linear programming. The machine proof discharges the feasibility subroutine in Lean."
+  - title: "A polynomial projection algorithm for linear feasibility problems"
+    authors: ["Sergei Chubanov"]
+    id: "https://doi.org/10.1007/s10107-014-0823-8"
+    type: article
+    relationship: background
+    note: "Background on rescaling. Both feasibility and strong separation use a direct integer update proved in this package."
+  - title: "CSLib Frontier"
+    id: "https://github.com/cslib-community/cslib-frontier/tree/f18cfe4f675c142f9502e3cc33191ad2d4212ee0"
+    type: software
+    relationship: other
+    license: Apache-2.0
+    note: "Imported Lean libraries for machine complexity, binary arithmetic, small solutions, bounded Farkas certificates and Cramer’s rule. DEPENDENCIES.md gives the source files and their provenance."
 status:
   scope: >-
-    The original library proves exact incumbent cones, explicit construction
-    bounds, and the correctness, reconstruction, infeasibility and polynomial
-    communication bounds of the reduction for arbitrary finite simple graphs
-    with signed rational weights. It also proves construction test counts and
-    conditional oracle-time bounds. No complete machine-level polynomial-time
-    implementation or LP solver is formalized. Challenge contains two
-    intentional theorem holes excluded from the proof count; Solution proves
-    both with only standard Lean axioms. The selected optimization theorem
-    specifies a bounded exact lift builder depending on the graph and incumbent
-    alone, not the weights or service, and relates outputs and communication
-    bounds to the execution of the independently defined adaptive programs.
-    The four-test refinement with k >= 751 (Proposition 43, Appendix D.3)
-    and the optimization-separation equivalence used in the paper are
-    outside the formalization; the Lean construction uses k >= 3391.
+    Lean verifies equality of the real incumbent cone with the
+    projection of the four-test system for every fixed k at least 462.
+    The two adaptive LP-query programs have verified correctness and
+    polynomial communication bounds. The machine theorem separately
+    verifies the entire computation for k = 462, including rational LP
+    feasibility, with no oracle assumption. The separation machine has
+    verified polynomial time and space bounds on all inputs.
+    The counts exclude the seven
+    deliberate statement placeholders in Challenge.lean. Solution.lean
+    proves all seven theorems.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "TriangleFreePublication.exact_real_incumbent_cone"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "TriangleFreePublication.short_integral_prices"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "TriangleFreePublication.exact_optimization_with_real_prices"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "TriangleFreePublication.exact_optimization_on_turing_machine"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "TriangleFreePublication.strong_separation_on_turing_machine"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "TriangleFreePublication.exact_bounded_incumbent_cone"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "TriangleFreePublication.exact_optimization_with_lp_programs"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
 automation:
   methods:
     - method: agent
-      models: ["OpenAI ChatGPT (GPT-6 family; exact model versions not consistently recorded)"]
-      framework: "ChatGPT and Codex"
-      tool_setup: "AI-assisted research, iterative Lean proof development, tactics, local Lake/Lean builds and axiom audits."
-      cost:
-        wall_time: "Not tracked"
-        spend_usd: "Subscription-based; project-specific spend not tracked"
-        hardware: "Cloud execution"
-      prompting_notes: "Target-driven exploration, proof decomposition, repeated local verification and repair."
+      models: ["OpenAI ChatGPT"]
+      framework: "ChatGPT"
+      tool_setup: "Lean, Lake, local builds, regression tests and transitive axiom audits."
+      prompting_notes: "Tobias Mömke directed the investigation, provided mathematical input and coordinated the verification."
   spend_usd: "Not tracked"
-  notes: "Tobias Mömke directed the research project. AI substantially assisted the mathematics, formalization, verification, and documentation."
+  notes: "AI assistance was substantial in the mathematical development, Lean formalization, verification and documentation."
 fidelity:
   divergences: >-
-    Challenge specifies a graph/incumbent lift builder with exact cone
-    equality and size and coefficient bounds. Correctness, infeasibility
-    and communication are properties of the deterministic adaptive
-    programs in Driver; the interpreter generates their request logs
-    from their own questions. This replaces the original existential
-    formulation, in which outputs and a short list were not linked to
-    actual execution. Protocol.correct and Protocol.faithful concern the
-    original executable drivers. The classical LP algorithm, the caller's
-    bit complexity and the optimization–separation equivalence are external
-    to Lean. The paper proves Proposition 43 (four tests, k >= 751) by hand.
-    The formalized cone theorem uses six tests and k >= 3391.
-
+    The graph construction uses the four tests of the appendix. The
+    separation proof uses integer rescaling with the verified optimizer.
+    The optimization machine recovers the optimal objective by testing rational thresholds.
+    The bounds for the earlier LP-query programs apply to those programs.
+    The machine theorem gives polynomial time and space without specifying
+    a numerical degree. It guarantees optimal answers on valid graph
+    encodings and polynomial running time on all raw bit strings.
 review:
   status: "self-assessed"
   reviewers: []
   notes: >-
-    Release 74 passed two local builds and full source theorem audits.
-    The initial Palomar mechanical verification passed; editorial review
-    requested replacing the selected optimization statement with one tied
-    to specified LP-query program execution. The updated independent
-    statement is prepared for renewed verification and review.
-
+    The verification procedure checks proof dependencies transitively.
+    The comparison file pairs the seven independent statements in
+    Challenge.lean with the proofs in Solution.lean.
 alignment:
   namespace: "TriangleFreePublication"
   statements:
-    - source: "Exact lifted incumbent-cone theorem"
+    - source: "Integer representation of all subset comparisons"
+      lean: "TriangleFreePublication.short_integral_prices"
+      module: Solution
+      status: proved
+      note: "One integer vector with entries of magnitude at most (m+1)! preserves every comparison, including ties."
+    - source: "Strong separation for both real polytopes"
+      lean: "TriangleFreePublication.strong_separation_on_turing_machine"
+      module: Solution
+      status: proved
+      note: "The machine takes a rational point and returns an empty word for membership or an encoded integer separator."
+    - source: "Full real cone of feasible directions"
+      lean: "TriangleFreePublication.exact_real_incumbent_cone"
+      module: Solution
+      status: proved
+      note: "The same bounded integer matrix describes the real and rational cones."
+    - source: "Real edge weights"
+      lean: "TriangleFreePublication.exact_optimization_with_real_prices"
+      module: Solution
+      status: proved
+      note: "One rational vector preserves all comparisons and ties. The time bound is on the rational encoding."
+    - source: "Polynomial-time optimization of both graph problems"
+      lean: "TriangleFreePublication.exact_optimization_on_turing_machine"
+      module: Solution
+      status: proved
+      note: "A single finite machine and common polynomial bounds apply to both tasks. The input and output are bit strings."
+    - source: "Exact rational lifted incumbent cone"
       lean: "TriangleFreePublication.exact_bounded_incumbent_cone"
       module: Solution
       status: proved
-      note: "Independent graph and cone definitions; polynomial bounds for fixed k >= 3391."
-    - source: "Corollary 2, specified LP-query program execution"
+      note: "The size bounds are polynomial for each fixed k at least 462."
+    - source: "Optimization by adaptive LP queries"
       lean: "TriangleFreePublication.exact_optimization_with_lp_programs"
       module: Solution
       status: proved
-      note: "The independently defined adaptive driver uses a bounded exact cone lift; outputs and communication bounds concern the interpreter's actual request log."
-    - source: "Corollary 2, reduction to rational linear programming"
+      note: "The theorem concerns the outputs and communication of the specified executions."
+    - source: "Correctness of the LP-query protocol"
       lean: "TriangleFreePublication.Protocol.correct"
       module: Protocol
       status: proved
-      note: "Correctness and communication for two specified programs. Protocol.faithful proves equality to the original drivers for every service."
-acknowledgements: "Lean, Mathlib and their contributors; OpenAI ChatGPT and Codex for substantial AI assistance."
+      note: "Protocol.faithful relates execution of the two programs to the original drivers."
+    - source: "Feasibility of rational linear inequalities"
+      lean: "RationalLP.turing_machine"
+      module: RationalLP.Machine
+      status: proved
+      note: "The one-bit answer decides feasibility in unrestricted rational variables in every dimension, including empty systems."
+    - source: "Time, space and correctness of the bit machine"
+      lean: "BitMatch.turing_machine"
+      module: BitMatch.Theorem
+      status: proved
+      note: "The same constants bound time and space in terms of raw length and in terms of graph size plus signed binary weight length."
+acknowledgements: "Thanks to the Lean, Mathlib, CSLib and CSLib Frontier contributors. DEPENDENCIES.md records the relevant software and mathematical sources."

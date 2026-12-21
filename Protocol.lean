@@ -1,14 +1,12 @@
 -- SPDX-License-Identifier: Apache-2.0
-module
 
-public import Solution
-
-@[expose] public section
+import Solution
 
 /-!
 Expose the concrete graph algorithm and its bit streams in the notation
-of the public challenge. The service contract is satisfiable. The costs
-of the LP implementation and elementary operations remain external.
+of the public challenge. This module records the original LP-query bounds. The
+separate Turing-machine theorem in Solution.lean accounts for a concrete
+implementation of the optimization tasks using feasibility queries.
 -/
 
 namespace TriangleFreePublication
@@ -80,14 +78,14 @@ theorem exists_exactService : ∃ s, exactService s := by
 /-- The actual matching and its encoded requests in order. -/
 def matchingRun (G : TriangleFree.Graph n m) (s : Service) (w : Vec m) :
     Word m × List (List Bool) :=
-  let run := G.matching (TriangleFree.Service.oracle s) w 3391
-  (run.1, run.2.map (G.callBits (G.build 3391) w))
+  let run := G.matching (TriangleFree.Service.oracle s) w 462
+  (run.1, run.2.map (G.callBits (G.build 462) w))
 
 /-- The factor, if one exists, and the requests for the shifted objective. -/
 def factorRun (G : TriangleFree.Graph n m) (s : Service) (w : Vec m) :
     Option (Word m) × List (List Bool) :=
-  let run := G.factor (TriangleFree.Service.oracle s) w 3391
-  (run.1, run.2.map (G.callBits (G.build 3391) (G.factorWeights w)))
+  let run := G.factor (TriangleFree.Service.oracle s) w 462
+  (run.1, run.2.map (G.callBits (G.build 462) (G.factorWeights w)))
 
 /-- Correctness and communication bounds for these particular runs. -/
 theorem concrete_optimization (G : TriangleFree.Graph n m) (s : Service)
@@ -102,7 +100,7 @@ theorem concrete_optimization (G : TriangleFree.Graph n m) (s : Service)
       traceBounds n s w F.2) := by
   have service := (exactService_iff s).mp h
   have opt := G.optimize_graph s w service
-  obtain ⟨⟨_, ht⟩, ⟨_, hf⟩⟩ := G.binary_reduction s w (k := 3391) le_rfl service
+  obtain ⟨⟨_, ht⟩, ⟨_, hf⟩⟩ := G.binary_reduction s w (k := 462) le_rfl service
   refine ⟨⟨opt.1.1, opt.1.2, ?_⟩, ⟨opt.2.1, opt.2.2, ?_⟩⟩
   · refine ⟨?_, ?_, ?_⟩
     · simpa only [matchingRun, List.length_map] using ht.calls
@@ -161,7 +159,7 @@ theorem replay (p : Protocol α) (s t : Service)
 
 variable (G : TriangleFree.Graph n m) (w : Vec m)
 
-def code := G.callBits (G.build 3391) w
+def code := G.callBits (G.build 462) w
 
 /-- Try to keep the current coordinate fixed. Record negative answers too. -/
 def sweep (M : Word m) (v : ℚ) (finish : Finset (Fin m) → Protocol α) :
@@ -209,7 +207,7 @@ private theorem sweep_run (s : Service) (M : Word m) (v : ℚ)
 private theorem step_run (s : Service) (x : Vector Bool m)
     (finish : Vector Bool m → Protocol α) (log : List (TriangleFree.Counted.Call m)) :
     run s (step G w x finish) (log.map (code G w)) =
-      let r := TriangleFree.Counted.update (G.driver (TriangleFree.Service.oracle s) w 3391) x log
+      let r := TriangleFree.Counted.update (G.driver (TriangleFree.Service.oracle s) w 462) x log
       run s (finish r.1) (r.2.map (code G w)) := by
   let M := x.get
   let q := code G w (.sectionLP M)
@@ -231,7 +229,7 @@ private theorem step_run (s : Service) (x : Vector Bool m)
 private theorem loop_run (s : Service) (finish : Vector Bool m → Protocol α) (k : ℕ)
     (x : Vector Bool m) (log : List (TriangleFree.Counted.Call m)) :
     run s (loop G w finish k x) (log.map (code G w)) =
-      let r := TriangleFree.Counted.untilFixed (G.driver (TriangleFree.Service.oracle s) w 3391)
+      let r := TriangleFree.Counted.untilFixed (G.driver (TriangleFree.Service.oracle s) w 462)
         k x log
       run s (finish r.1) (r.2.map (code G w)) := by
   induction k generalizing x log with
@@ -320,12 +318,12 @@ theorem correct (s : Service) (h : exactService s) :
 per-request costs over the questions recorded by the interpreter. -/
 theorem service_cost (s : Service) (h : exactService s) (cost : Bits → ℕ) {a d : ℕ}
     (time : ∀ msg, cost msg ≤ a * (msg.length + 1)^d) :
-    let budget := TriangleFree.Graph.oracleBudget 3391 n m (weightBits w) a d
+    let budget := TriangleFree.Graph.oracleBudget 462 n m (weightBits w) a d
     (((matching G w).execute s).2.map cost).sum ≤ budget ∧
     (((factor G w).execute s).2.map cost).sum ≤ budget := by
   rw [(faithful G w s).1,(faithful G w s).2]
   simp only [matchingRun,factorRun,List.map_map]
-  exact G.oracle_time w (k := 3391) le_rfl ((exactService_iff s).mp h) cost time
+  exact G.oracle_time w (k := 462) le_rfl ((exactService_iff s).mp h) cost time
 
 end Protocol
 end TriangleFreePublication

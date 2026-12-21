@@ -28,7 +28,7 @@ theorem slack_partition (a : Vec n) (ha : ∀ v, ∃ t : ℕ, a v = t) :
       (∀ i, Step (d i)) ∧ (EvenStep a → ∀ i, EvenStep (d i)) := by
   obtain ⟨k,hk⟩ := slack_total ha
   induction k using Nat.strong_induction_on generalizing a with
-  | h k ih =>
+  | ind k ih =>
     by_cases small : k ≤ 2
     · have h := slack_piece ha (hk.trans_le (by exact_mod_cast small))
       exact ⟨1,fun _ => a,by rw [Fin.sum_univ_one],fun _ => h.1,fun _ => h.2,fun e _ => e⟩

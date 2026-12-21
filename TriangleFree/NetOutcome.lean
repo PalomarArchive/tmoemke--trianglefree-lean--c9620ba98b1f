@@ -61,8 +61,8 @@ theorem oriented_of_screen (h : G.Screen M s) (t : Tri (G.unionAdj M (reported s
 
 theorem system_explore {P : Law (Fin n) (Star m) k} (hm : G.Feasible M)
     (sound : Sound (G.starSpec (G.Screen M)) P) (pos : 0 < P.mass s)
-    (budget : s.card + 57 < k) (t : Tri (G.unionAdj M (reported s)) A) :
-    ∃ u, s ⊆ u ∧ u.card ≤ s.card + 57 ∧ 0 < P.mass u ∧
+    (budget : s.card + 13 < k) (t : Tri (G.unionAdj M (reported s)) A) :
+    ∃ u, s ⊆ u ∧ u.card ≤ s.card + 13 ∧ 0 < P.mass u ∧
       Tri (G.unionAdj M (reported u)) A ∧
       (∀ v ∈ component (G.unionAdj M (reported u)) A, innerQuery u v) ∧ G.Oriented M A u := by
   obtain ⟨u,sub,time,p,tri,done⟩ := G.explore_positive hm sound (fun _ h => h.short) pos budget t

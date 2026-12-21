@@ -3,7 +3,6 @@ module
 
 public import TriangleFree.NetFit
 public import TriangleFree.NetFirst
-public import TriangleFree.NetSquare
 public import TriangleFree.NetTest
 
 @[expose] public section
@@ -33,19 +32,16 @@ theorem first_replay (a : G.Feasible M) (d : G.DoubleFeasible B)
       ∀ s, Query.Reports (G.encodeStar d tags) s → G.signOK (G.double M) s :=
   G.replay_encode _ (G.double_feasible a) d (G.first_small (G.double_feasible a) d hi)
 
-theorem first_tests (hb : G.DoubleFeasible B) (tags : Fin n → Fin 8 → Fin 3)
+theorem first_net (hb : G.DoubleFeasible B) (tags : Fin n → Fin 8 → Fin 3)
     (replay : G.Replay (G.firstPartition (G.double M) B) (G.double M) B
       (G.decoded (G.double M) (G.encodeStar hb tags)))
     {s : Finset (Fin n × Star m)} (r : Query.Reports (G.encodeStar hb tags) s) :
-    G.netOK M s ∧ G.squareOK M s := by
+    G.netOK M s := by
   have fiber : ∀ A, let R := G.unionAdj M (first B)
       Tri R A → ∀ e, G.firstPartition (G.double M) B e = G.block false R A ↔
         e ∈ G.block false R A := by
     intro A
     simpa only [first_double] using G.first_fiber (G.double M) B A
-  refine ⟨G.netOK_of_fibers hb tags replay (G.fit_degree _ fiber) fiber r,
-    G.squareOK_encode_of_single hb tags replay ?_ r⟩
-  intro i
-  simpa only [first_double] using G.first_singleton (G.double M) B i
+  exact G.netOK_of_fibers hb tags replay (G.fit_degree _ fiber) fiber r
 
 end TriangleFree.Graph

@@ -35,7 +35,7 @@ theorem marked_at_deleted {e : Fin m} {U : Finset (Fin m)} (hu : e ∈ U)
   have nonzero : G.edgeShift X Y e v ≠ 0 := by
     rw [edgeShift,he,one_mul]
     cases a : X e <;> cases b : Y e <;> simp [bit,a,b] at diff ⊢
-  rw [sum_apply,← add_sum_erase _ _ hu]
+  rw [Finset.sum_apply,← add_sum_erase _ _ hu]
   rcases h with hx|hy
   · have neg := lt_of_le_of_ne (mark_nonpos hx Y e) nonzero
     exact (add_neg_of_neg_of_nonpos neg (sum_nonpos fun i _ => mark_nonpos hx Y i)).ne

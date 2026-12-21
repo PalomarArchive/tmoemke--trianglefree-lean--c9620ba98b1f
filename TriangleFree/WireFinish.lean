@@ -35,12 +35,12 @@ noncomputable def finish (L : D.Layout G w) : (D.complete G).Layout G w where
   B := Sum.elim (Sum.elim L.B (fun _ => ∅)) (fun _ => ∅)
   C := Sum.elim (Sum.elim L.C (auxSites G)) (fun i => {site i})
   bd := by
-    have singleton (v : Fin n) : 5 * (∅ : Finset (Fin n)).card + ({v} : Finset _).card ≤ 10 := by simp
+    have singleton (v : Fin n) : 77 * (∅ : Finset (Fin n)).card + 25 * ({v} : Finset _).card ≤ 154 := by simp
     rintro ((i|e|v|v)|v)
     · exact L.bd i
-    · change 5 * (∅ : Finset (Fin n)).card + ({(G.edge e).1,(G.edge e).2} : Finset _).card ≤ 10
+    · change 77 * (∅ : Finset (Fin n)).card + 25 * ({(G.edge e).1,(G.edge e).2} : Finset _).card ≤ 154
       simp only [card_empty,mul_zero,zero_add]
-      exact card_le_two.trans (by decide)
+      exact (Nat.mul_le_mul_left 25 card_le_two).trans (by decide)
     · exact singleton v
     · exact singleton v
     · exact singleton (site v)

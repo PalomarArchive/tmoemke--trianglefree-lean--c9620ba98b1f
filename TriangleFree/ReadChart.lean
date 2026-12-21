@@ -38,7 +38,7 @@ structure Completed (M : Word m) (U V : Finset (Fin n)) (s z : Record (Fin n) (S
 variable {L : Law (Fin n) (Star m) k}
 
 theorem chart_complete (hm : G.Feasible M) (sound : Sound (G.starSpec (G.Screen M)) L)
-    (budget : z.card < k) (pos : 0 < L.mass z) (depth : (5*U.card + V.card)*113 ≤ d)
+    (budget : z.card < k) (pos : 0 < L.mass z) (depth : 77 * U.card + 25 * V.card ≤ d)
     (r : (G.chart M U V d).Reports s z) : G.Completed M U V s z := by
   obtain ⟨ok,test⟩ := sound _ budget.le pos
   have coh := L.coherent_positive budget.le pos

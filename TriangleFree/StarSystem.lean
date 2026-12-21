@@ -23,26 +23,46 @@ variable {n m k : ℕ} (G : Graph n m) {M : Word m}
 structure Screen (M : Word m) (s : Finset (Fin n × Star m)) : Prop where
   signed : G.signOK (G.double M) s
   short : G.Short M (reported s)
-  rigid : G.innerRigid M s
   paired : G.Paired M s
   nets : G.netOK M s
   zero : G.zeroOK M s
-  pairs : G.squareOK M s
+
+/-- The four tests on a transcript. In particular every visible
+component is counted, whether or not its vertices have all been queried. -/
+structure FourTests (M : Word m) (s : Finset (Fin n × Star m)) : Prop where
+  stars : G.starOK s
+  signs : G.signOK (G.double M) s
+  visible : (∀ x y, G.unionAdj M (reported s) x y → (G.tips M (reported s) x y).card ≤ 2) ∧
+    ∀ A, Visible.Tri (G.unionAdj M (reported s)) A →
+      (Visible.component (G.unionAdj M (reported s)) A).card ≤ 13
+  components : G.Paired M s ∧ G.netOK M s ∧ G.zeroOK M s
+
+theorem allow_iff_four {s : Finset (Fin n × Star m)} :
+    (G.starSpec (G.Screen M)).allow s ↔ G.FourTests M s := by
+  constructor
+  · rintro ⟨ok,h⟩
+    exact ⟨ok,h.signed,⟨h.short.tips,h.short.bound13⟩,h.paired,h.nets,h.zero⟩
+  · rintro ⟨ok,signs,⟨tips,bound⟩,paired,net,zero⟩
+    exact ⟨ok,signs,⟨tips,bound⟩,paired,net,zero⟩
 
 noncomputable def system (k : ℕ) (M : Word m) : Lift m (starDim n m k) (starRows n m k) :=
   G.starLift M k (G.Screen M)
 
-theorem system_labels (hm : G.Feasible M) (k : ℕ) : G.Labels M k (G.Screen M) := by
-  intro B hb _ hi
-  have ha := G.double_feasible hm
-  have rigid := G.rigid_of_double ha hb hi
+/-- The same choice of labels works simultaneously for every restriction. -/
+theorem screen_reports {B : DoubleWord n m} (hm : G.Feasible M) (hb : G.DoubleFeasible B)
+    (hi : Indecomposable G.doubleFamily (G.double M) B) :
+    ∃ tags, ∀ s, Reports (G.encodeStar hb tags) s → G.Screen M s := by
+  have rigid := G.rigid_of_double (G.double_feasible hm) hb hi
   rw [first_double] at rigid
   obtain ⟨tags,replay,legal⟩ := G.first_replay hm hb hi
-  refine ⟨tags,fun s _ r => ?_⟩
-  obtain ⟨net,pairs⟩ := G.first_tests hb tags replay r
-  exact ⟨legal s r,G.short_encode hm hb rigid tags r,
-    G.innerRigid_encode hm hb rigid tags r,G.paired_encode hm hb rigid tags r,
-    net,G.zeroOK_encode hb tags replay r,pairs⟩
+  exact ⟨tags,fun s r => ⟨legal s r,G.short_encode hm hb rigid tags r,
+    G.paired_encode hm hb rigid tags r,G.first_net hb tags replay r,
+    G.zeroOK_encode hb tags replay r⟩⟩
+
+theorem system_labels (hm : G.Feasible M) (k : ℕ) : G.Labels M k (G.Screen M) := by
+  intro B hb _ hi
+  obtain ⟨tags,h⟩ := G.screen_reports hm hb hi
+  exact ⟨tags,fun s _ => h s⟩
 
 theorem system_extends (hm : G.Feasible M) (hk : 0 < k) :
     (G.system k M).Extends G.family M :=

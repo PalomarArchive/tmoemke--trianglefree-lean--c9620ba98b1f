@@ -14,12 +14,12 @@ variable {n m k : ℕ} (G : Graph n m) {M : Word m}
 
 /-- Exactness on the original edge coordinates, both before and after
 the degree-profile refinement. -/
-theorem fixed_budget (hm : G.Feasible M) (hk : 3391 ≤ k) :
+theorem fixed_budget (hm : G.Feasible M) (hk : 462 ≤ k) :
     Exact G.family M (G.cone M (G.system k M)) ∧ G.ProfileTest k M ∧
       Exact G.family M (G.cone M (G.profileSystem k M)) :=
   exact_of_step hm hk (Assembly.books_checked hm)
 
-theorem fixed_valid (w : Vec m) (solve : Solver m) (hk : 3391 ≤ k)
+theorem fixed_valid (w : Vec m) (solve : Solver m) (hk : 462 ≤ k)
     (lp : ∀ X ∈ G.family, Correct X (G.cone X (G.system k X)) w (solve X)) :
     Valid G.family w solve := by
   intro X hx
@@ -27,13 +27,13 @@ theorem fixed_valid (w : Vec m) (solve : Solver m) (hk : 3391 ≤ k)
 
 /-- At most rounds m normalized queries suffice. Every improving
 answer needs at most one further feasibility query per original edge. -/
-theorem fixed_matching (w : Vec m) (solve : Solver m) (hk : 3391 ≤ k)
+theorem fixed_matching (w : Vec m) (solve : Solver m) (hk : 462 ≤ k)
     (lp : ∀ X ∈ G.family, Correct X (G.cone X (G.system k X)) w (solve X)) :
     Best G.family w (optimize solve emptyWord (rounds m)) := by
   rw [optimize_eq]
   exact run_uniform (G.fixed_valid w solve hk lp) ((G.mem_family _).mpr G.empty_feasible)
 
-theorem fixed_factor (w : Vec m) (solve : Solver m) (hk : 3391 ≤ k)
+theorem fixed_factor (w : Vec m) (solve : Solver m) (hk : 462 ≤ k)
     (lp : ∀ X ∈ G.family, Correct X (G.cone X (G.system k X)) (G.factorWeights w) (solve X)) :
     let X := optimize solve emptyWord (rounds m)
     (G.Factor X ∧ ∀ N, G.Factor N → value w N ≤ value w X) ∨ ¬ ∃ N, G.Factor N :=

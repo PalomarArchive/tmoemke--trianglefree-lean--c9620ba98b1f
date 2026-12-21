@@ -14,7 +14,7 @@ variable {n m k d : ℕ} (G : Graph n m) {M N : Word m}
 
 variable {ι : Type} [Fintype ι] {L : Law (Fin n) (Star m) k} {w : Vec m}
     (hm : G.Feasible M) (sound : Sound (G.starSpec (G.Screen M)) L)
-    (hk : 3391 ≤ k) (B C : ι → Finset (Fin n)) (bd : ∀ i, 5*(B i).card + (C i).card ≤ 10)
+    (hk : 462 ≤ k) (B C : ι → Finset (Fin n)) (bd : ∀ i, 77 * (B i).card + 25 * (C i).card ≤ 154)
     (a : ι → Vec m) (total : ∀ e, ∑ i, a i e = w e)
     (cover : ∀ i e, a i e ≠ 0 → (G.edge e).1 ∈ B i ∪ C i ∨ (G.edge e).2 ∈ B i ∪ C i)
 
@@ -22,9 +22,9 @@ include hm sound hk bd total cover
 
 theorem chart_linear :
     dot w (gain (G.starSpec (G.Screen M)) M L.mass) =
-      ∑ i, (G.chart M (B i) (C i) 1130).act (fun x => ∑ e, a i e *
+      ∑ i, (G.chart M (B i) (C i) 154).act (fun x => ∑ e, a i e *
         (bit (reported x e) - bit (M e))) L.mass ∅ := by
-  let t (i : ι) := G.chart M (B i) (C i) 1130
+  let t (i : ι) := G.chart M (B i) (C i) 154
   let f (i : ι) (e : Fin m) (x : Record (Fin n) (Star m)) :=
     a i e * (bit (reported x e) - bit (M e))
   have edge (i : ι) (e : Fin m) :
@@ -45,16 +45,16 @@ endpoint. Any later reassignment and transfers need only cancel between
 the two affected charts on a common positive record. -/
 theorem chart_pays (credit : ι → Record (Fin n) (Star m) → ℚ)
     (transfer : ι → ι → Record (Fin n) (Star m) → ℚ)
-    (localBound : ∀ z, z.card ≤ 2260 → 0 < L.mass z → ∀ i x,
+    (localBound : ∀ z, z.card ≤ 308 → 0 < L.mass z → ∀ i x,
       G.Completed M (B i) (C i) x z →
       (∑ e, a i e * (bit (reported x e) - bit (M e))) + ∑ j, transfer i j x ≤ credit i x)
-    (paired : ∀ z, z.card ≤ 2260 → 0 < L.mass z → ∀ i j x y,
+    (paired : ∀ z, z.card ≤ 308 → 0 < L.mass z → ∀ i j x y,
       G.Completed M (B i) (C i) x z → G.Completed M (B j) (C j) y z →
       transfer i j x = -transfer j i y) :
     dot w (gain (G.starSpec (G.Screen M)) M L.mass) ≤
-      ∑ i, (G.chart M (B i) (C i) 1130).act (credit i) L.mass ∅ := by
+      ∑ i, (G.chart M (B i) (C i) 154).act (credit i) L.mass ∅ := by
   rw [G.chart_linear hm sound hk B C bd a total cover]
-  apply cancel_payments L _ (fun i => G.chart_depth M (B i) (C i) 1130) (by omega) _ _ transfer
+  apply cancel_payments L _ (fun i => G.chart_depth M (B i) (C i) 154) (by omega) _ _ transfer
   · intro z hz pos i x rep
     have := bd i
     exact localBound z hz pos i x (G.chart_complete hm sound (by omega) pos (by omega) rep)

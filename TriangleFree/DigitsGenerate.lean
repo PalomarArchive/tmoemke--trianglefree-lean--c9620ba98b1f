@@ -47,6 +47,7 @@ theorem countedAux_spec (k : ℕ) (l : List α) (f : List α → β) (r : List �
       · exact eq'.trans (congrArg (List.sublistsLenAux (k+1) l f) eq)
       rw [List.length_cons, show l.length + 1 + 1 = l.length + 2 from rfl]
       have := next_power l.length k
+      dsimp only
       omega
 
 variable [DecidableEq α]

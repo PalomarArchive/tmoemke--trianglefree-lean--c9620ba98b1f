@@ -88,7 +88,7 @@ theorem row_iff (D : Spec V A m) (M : Word m) (k : ℕ) (y : Vec m) (z : Vec (di
 omit [DecidableEq A] in
 theorem dot_sum {d : ℕ} (x : A → Vec d) (y : Vec d) :
     dot (∑ a, x a) y = ∑ a, dot (x a) y := by
-  simp only [dot, sum_apply, sum_mul]
+  simp only [dot, Finset.sum_apply, sum_mul]
   rw [sum_comm]
 
 @[simp] theorem dot_marginal (s : Finset (V × A)) (v : V) (z : Vec (dim V A k)) :

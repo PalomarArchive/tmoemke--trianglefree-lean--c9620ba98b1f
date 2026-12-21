@@ -19,7 +19,7 @@ variable {n m k d : ℕ} {G : Graph n m} {M : Word m}
 /-- All reader equalities in this certificate concern at most 2d
 answers, including on affine gates of unbounded arity. -/
 structure BookComparison (G : Graph n m) (M : Word m) (w : Vec m)
-    (L : Law (Fin n) (Star m) k) (d : ℕ) (budget : 3*d < k) where
+    (L : Law (Fin n) (Star m) k) (d : ℕ) (budget : 3*d ≤ k) where
   gates : ℕ
   arity : ℕ
   W : Dual.Wires gates arity
@@ -41,7 +41,7 @@ structure BookComparison (G : Graph n m) (M : Word m) (w : Vec m)
     PairMass.AffineGate W S A F (readers.observe budget).length price v
   pays : dot w (gain (G.starSpec (G.Screen M)) M L.mass) ≤ ∑ v, price v
 
-theorem BookComparison.nonpos {w : Vec m} {L : Law (Fin n) (Star m) k} {budget : 3*d < k}
+theorem BookComparison.nonpos {w : Vec m} {L : Law (Fin n) (Star m) k} {budget : 3*d ≤ k}
     (c : G.BookComparison M w L d budget) :
     dot w (gain (G.starSpec (G.Screen M)) M L.mass) ≤ 0 := by
   let := c.finiteC
@@ -52,7 +52,7 @@ theorem BookComparison.nonpos {w : Vec m} {L : Law (Fin n) (Star m) k} {budget :
     (Search.resolve_of_continuation c.exchange c.feasible
       (Search.finish_after_first c.exchange c.feasible)) c.feasible c.optimal c.data)
 
-def ComparesBooks (G : Graph n m) (M : Word m) (k d : ℕ) (budget : 3*d < k) : Prop :=
+def ComparesBooks (G : Graph n m) (M : Word m) (k d : ℕ) (budget : 3*d ≤ k) : Prop :=
   ∀ (w : Vec m) (T : Finset G.Page) (B : Stage n) (r : ℕ)
     (rep : (Model.mk (vacuous n) T w).Replacement B.model),
     G.Critical k M w → T.Nonempty → (Model.mk (vacuous n) T w).Ready → G.PricedForest M w T →
@@ -60,7 +60,7 @@ def ComparesBooks (G : Graph n m) (M : Word m) (k d : ℕ) (budget : 3*d < k) : 
     ∀ L : Law (Fin n) (Star m) k, Sound (G.starSpec (G.Screen M)) L →
       Nonempty (G.BookComparison M w L d budget)
 
-theorem exact_from_books (hm : G.Feasible M) (hk : 3 ≤ k) {budget : 3*d < k}
+theorem exact_from_books (hm : G.Feasible M) (hk : 3 ≤ k) {budget : 3*d ≤ k}
     (data : G.ComparesBooks M k d budget) :
     Exact G.family M (G.cone M (G.system k M)) ∧ G.ProfileTest k M ∧
       Exact G.family M (G.cone M (G.profileSystem k M)) := by

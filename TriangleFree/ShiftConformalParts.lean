@@ -45,7 +45,7 @@ theorem Packets.conformal (h : G.Packets T X Y B) : ∃ C, G.Conformal T X Y C :
         mem_filter.mpr ⟨mem_biUnion.mpr ⟨i,di,eu⟩,(mem_filter.mp he).2⟩
       have ne : (regroup X Y D).Nonempty := ⟨e,em⟩
       exact mem_biUnion.mpr ⟨_,mem_erase.mpr ⟨ne.ne_empty,mem_image_of_mem _ hd⟩,em⟩
-  · exact fun _ hu => nonempty_iff_ne_empty.mpr (mem_erase.mp hu).1
+  · exact fun _ hu => ne_empty_iff_nonempty.mp (mem_erase.mp hu).1
   · intro U hu V hv ne
     obtain ⟨D,hd,rfl⟩ := mem_image.mp (sub hu)
     obtain ⟨E,he,rfl⟩ := mem_image.mp (sub hv)
