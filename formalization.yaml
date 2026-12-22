@@ -19,6 +19,11 @@ project:
     time and space in the input length, including rational linear
     feasibility. A second machine performs strong separation for both
     polytopes at rational query points.
+    For each fixed integer k ≥ 462 and every feasible incumbent of the
+    triangle-free simple 2-matching polytope, a single polynomial-size
+    lifted linear system with integer coefficients of absolute value at
+    most k describes the feasible-direction cone over both the rationals
+    and the reals.
   authors: ["Tobias Mömke"]
   license: Apache-2.0
   responsible_maintainers: ["Tobias Mömke"]
